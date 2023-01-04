@@ -112,8 +112,6 @@ Route::post('/FormSample/FileUpload/FormUploader', 'FormSample\FileUploadControl
 // **************************************************************************************************************************
 // PHYSICAL DOCUMENT ARCHIVE (AUDIT) Routes waks
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-Route::post('/audit/archive/documents/{type?}', [Audit\DocumentController::class, 'index']);
-
 Route::post('/audit/archive/groups/{status?}', [Audit\GroupController::class, 'index']);
 
 Route::post('/audit/archive/transactions', [Audit\TransactionController::class, 'index']);
@@ -131,6 +129,9 @@ Route::post('/audit/archive/external/business_units', [Audit\External\BusinessUn
 Route::post('/audit/archive/external/business_unit/show/{bu_code?}', [Audit\External\BusinessUnitController::class, 'show']);
 Route::post('/audit/archive/external/business_unit/attachDoctypes', [Audit\External\BusinessUnitController::class, 'attach_doctypes']);
 
+Route::post('/audit/archive/locations', function () {
+  return view('in_house.DocumentArchive.Audit.Location.locations');
+})->middleware('auth')->name('home');
 
 // **************************************************************************************************************************
 // (End Of) => PHYSICAL DOCUMENT ARCHIVE (AUDIT) Routes
