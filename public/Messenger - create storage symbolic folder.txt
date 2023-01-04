@@ -1,0 +1,15 @@
+1.) storage/app
+ln -s /mnt/nas/PortalV2.0/web_files/xxxx_storage_xxxx/messenger  /var/www/apps.lyr.com.ph/web/portal.v8/storage/app
+
+
+2.) public/storage
+ln -s /var/www/apps.lyr.com.ph/web/portal.v8/storage/app /var/www/apps.lyr.com.ph/web/portal.v8/public/storage
+
+
+3.) portal-gql-api
+ln -s /var/www/apps.lyr.com.ph/web/portal-gql-api  /var/www/apps.lyr.com.ph/web/portal.v8/public/portal-gql-api
+
+4.) GQL_Files
+ln -s /mnt/nas/PortalV2.0/web_files/xxxx_storage_xxxx/GQL_Files /var/www/apps.lyr.com.ph/web/portal.v8/public/GQL_Files
+ 
+

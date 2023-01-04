@@ -1,0 +1,209 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+use App\Models\DocumentArchive\IncomingModel;
+
+use App\Http\Controllers\Admin\BranchDirectory\BranchController;
+
+use App\Http\Controllers\InHouse\DocumentArchive\DocumentController;
+use App\Http\Controllers\InHouse\DocumentArchive\OutgoingController;
+use App\Http\Controllers\InHouse\DocumentArchive\IncomingController;
+
+use App\Http\Controllers\InHouse;
+use App\Http\Controllers\InHouse\DocumentArchive;
+use App\Http\Controllers\InHouse\DocumentArchive\Audit;
+ 
+
+Route::get('/phpmyinfo', function () {
+    phpinfo();
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+Auth::routes(
+	[
+	 'register' => false, // Registration Routes...
+	  'reset' => false, // Password Reset Routes...
+	  'verify' => false, // Email Verification Routes...
+	]
+);
+
+Route::post('keep-alive', 'HomeController@keep_alive');
+Route::post('/ajax/404', 'HomeController@ajax_404')->name('ajax_404');
+Route::post('/reports/public documents/pdf', 'PublicDocumentController@index_pdfviewer');
+Route::post('/reports/public documents/images', 'PublicDocumentController@index_imageviewer');
+Route::post('/reports/public documents/images/dl', 'PublicDocumentController@index_imageviewer_dl');
+
+Route::post('/dashboard', 'DashBoardController@dashboard');
+
+Route::get('/', 'HomeController@index')->name('public_index');
+Route::get('/home', 'HomeController@index')->name('home');
+
+Route::post('tools/geomas_phil_list_v2', 'Admin\SPTools@geomas_phil_list_v2');
+
+
+Route::post('administration/GraphQL/Query', 'Admin\TestGraphQLController@index_query');
+Route::post('administration/GraphQL/Mutation', 'Admin\TestGraphQLController@index_mutation');
+
+
+Route::post('/administration/role', 'Admin\RoleController@index')->name('index_role');
+Route::post('/administration/role/new', 'Admin\RoleController@new_role')->name('new_role');
+Route::post('/administration/role/update', 'Admin\RoleController@update_role')->name('update_role');
+Route::post('/administration/role/get_users_list', 'Admin\RoleController@get_users_list')->name('get_users_list');
+
+// Sample With Password Confirmation
+//Route::post('/admin/employee', 'Admin\EmplyeeController@index')->middleware(['auth', 'password.confirm']);
+Route::post('/administration/employee', 'Admin\EmplyeeController@index')->name('employee_index');
+Route::post('/administration/employee/new', 'Admin\EmplyeeController@new_employee')->name('employee_new');
+Route::post('/administration/employee/download/excel', 'Admin\EmplyeeController@download_excel')->name('employee_download_excel');
+Route::post('/administration/employee/download/pdf', 'Admin\EmplyeeController@download_pdf')->name('employee_download_pdf');
+Route::post('/administration/employee/update', 'Admin\EmplyeeController@update_employee')->name('employee_update');
+Route::post('/administration/employee/upload/photo', 'Admin\EmplyeeController@upload_photo')->name('employee_upload_photo');
+Route::post('/administration/employee/get/photo', 'Admin\EmplyeeController@get_photo')->name('employee_get_photo');
+Route::post('/administration/employee/search/4/modal', 'Admin\EmplyeeController@search_4_modal')->name('employee_search_4_modal');
+
+Route::post('/administration/user', 'Admin\UserController@index')->name('user_index');
+Route::post('/administration/user/reset/password', 'Admin\UserController@reset_password')->name('reset_password');
+Route::post('/administration/user/register', 'Admin\UserController@new_user1')->name('user_new1');
+Route::post('/administration/user/new', 'Admin\UserController@new_user')->name('user_new');
+Route::post('/administration/user/update', 'Admin\UserController@update_user')->name('user_update');
+Route::post('/administration/user/myprofile', 'Admin\UserController@myprofile')->name('user_myprofile');
+Route::post('/administration/user/update_password', 'Admin\UserController@update_password')->name('user_update_password');
+Route::post('/administration/user/get_profile_image/base64', 'Admin\UserController@user_get_profile_image_base64')->name('user_get_profile_image_base64');
+
+Route::post('/administration/surepay', 'Admin\SurePayController@index')->name('surepay_index');
+Route::post('/administration/surepay/GetBilling', 'Admin\SurePayController@GetBilling')->name('surepay_get_billing');
+
+// **************************************************************************************************************************
+// Application Routes
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Route::post('{Mod_App}/Administration/File/Customer', 'Application\Admin\File\CustomerController@index')->name('customer_index');
+Route::post('{Mod_App}/Administration/File/Customer/new', 'Application\Admin\File\CustomerController@new_customer')->name('new_customer');
+Route::post('{Mod_App}/Administration/File/Customer/update', 'Application\Admin\File\CustomerController@update_customer')->name('update_customer');
+
+Route::post('{Mod_App}/Administration/File/Supplier', 'Application\Admin\File\SupplierController@index')->name('supplier_index');
+Route::post('{Mod_App}/Administration/File/Supplier/new', 'Application\Admin\File\SupplierController@new_supplier')->name('new_supplier');
+
+// **************************************************************************************************************************
+// (End Of) => Application Routes
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// **************************************************************************************************************************
+// Form Sample
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Route::post('/FormSample/FileUpload', 'FormSample\FileUploadController@index');
+Route::post('/FormSample/FileUpload/FormUploader', 'FormSample\FileUploadController@FormUploader');
+
+// **************************************************************************************************************************
+// (End Of) => Form Sample
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+// **************************************************************************************************************************
+// PHYSICAL DOCUMENT ARCHIVE (AUDIT) Routes waks
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Route::post('/audit/archive/documents/{type?}', [Audit\DocumentController::class, 'index']);
+
+Route::post('/audit/archive/groups/{status?}', [Audit\GroupController::class, 'index']);
+
+Route::post('/audit/archive/transactions', [Audit\TransactionController::class, 'index']);
+Route::post('/audit/archive/transaction/store/{type}', [Audit\TransactionController::class, 'store']);
+Route::post('/audit/archive/transaction/show', [Audit\TransactionController::class, 'show']);
+Route::post('/audit/archive/transaction/insertDocument/{transaction_id}', [Audit\TransactionController::class, 'insert_document']);
+Route::post('/audit/archive/transaction/receipt', [Audit\TransactionController::class, 'receipt']);
+Route::post('/audit/archive/transaction/dayEndReport', [Audit\TransactionController::class, 'day_end_report']);
+
+Route::post('/audit/archive/library/documentTypes', [Audit\LibraryController::class, 'document_types']);
+
+Route::post('/audit/archive/external/branch/branches', [Audit\External\BranchController::class, 'branches']);
+
+Route::post('/audit/archive/external/business_units', [Audit\External\BusinessUnitController::class, 'index']);
+Route::post('/audit/archive/external/business_unit/show/{bu_code?}', [Audit\External\BusinessUnitController::class, 'show']);
+Route::post('/audit/archive/external/business_unit/attachDoctypes', [Audit\External\BusinessUnitController::class, 'attach_doctypes']);
+
+
+// **************************************************************************************************************************
+// (End Of) => PHYSICAL DOCUMENT ARCHIVE (AUDIT) Routes
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// --------------------------------------------------------------------------------------------------------------------------
+
+// **************************************************************************************************************************
+// PHYSICAL DOCUMENT ARCHIVE (HEAD OFFICE) Routes waks
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Route::post('headOffice/archive/documents', [InHouse\DocumentArchive\HeadOffice\DocumentController::class, 'index']);
+Route::post('headOffice/archive/document/show/{document_id}', [InHouse\DocumentArchive\HeadOffice\DocumentController::class, 'show']);
+Route::post('headOffice/archive/transaction/store/{document_id?}', [InHouse\DocumentArchive\HeadOffice\TransactionController::class, 'store']);
+
+Route::post('headOffice/archive/documents/print/summaryReport', [InHouse\DocumentArchive\HeadOffice\DocumentController::class, 'print_summary_report']);
+Route::post('headOffice/archive/document/print/details', [InHouse\DocumentArchive\HeadOffice\DocumentController::class, 'print_details']);
+
+// **************************************************************************************************************************
+// (End Of) => PHYSICAL DOCUMENT ARCHIVE (HEAD OFFICE) Routes
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// --------------------------------------------------------------------------------------------------------------------------
+
+// **************************************************************************************************************************
+// PHYSICAL DOCUMENT ARCHIVE (LEGAL) Routes waks
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Route::post('/legal/archive/documents', [InHouse\DocumentArchive\Legal\DocumentController::class, 'index']);
+
+Route::post('/legal/archive/folders', [InHouse\DocumentArchive\Legal\FolderController::class, 'index']);
+Route::post('/legal/archive/folder/show/{folder_id}', [InHouse\DocumentArchive\Legal\FolderController::class, 'show']);
+
+Route::post('/legal/archive/transactions', [InHouse\DocumentArchive\Legal\TransactionController::class, 'index']);
+Route::post('/legal/archive/transaction/store/{type}', [InHouse\DocumentArchive\Legal\TransactionController::class, 'store']);
+// **************************************************************************************************************************
+// (End Of) => PHYSICAL DOCUMENT ARCHIVE (LEGAL) Routes
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// --------------------------------------------------------------------------------------------------------------------------
+
+// **************************************************************************************************************************
+// BRANCH DIRECTORY Routes waks
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Route::post('/administration/branch_directory/dashboard', [BranchController::class, 'index']);
+
+// **************************************************************************************************************************
+// (End Of) => BRANCH DIRECTORY Routes
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// --------------------------------------------------------------------------------------------------------------------------
+
+// **************************************************************************************************************************
+// Manufacturing [PRODUCTION] waks
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+  // ALLAN
+Route::post('/Manufacturing/Production/item_entry', 'Manufacturing\Production\Item\ItemController@summary');
+Route::post('/Manufacturing/Production/item_entry/new', 'Manufacturing\Production\Item\ItemController@new_record');
+Route::post('/Manufacturing/Production/item_entry/update', 'Manufacturing\Production\Item\ItemController@update_record');
+
+Route::post('/Manufacturing/Production/wood_material_request', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'summary']);
+Route::post('/Manufacturing/Production/wood_material_request/new', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'new_record']);
+Route::post('/Manufacturing/Production/wood_material_request/update', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'update_record']);
+
+  // FRANKLIN
+Route::post('/mf/manufacturing/parts_catalogues', [InHouse\Manufacturing\PartsCatalogueController::class, 'index']);
+Route::post('/mf/manufacturing/parts_catalogue/show/{catalogue_id}', [InHouse\Manufacturing\PartsCatalogueController::class, 'show']);
+
+Route::post('/mf/manufacturing/job_order/requests', [InHouse\Manufacturing\JobOrderController::class, 'index']);
+
+
+// ************************************************************************************************************************
+// (End Of) => Manufacturing [PRODUCTION]
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+

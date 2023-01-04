@@ -1,0 +1,1 @@
+<?php header('location:/portal.v8/public/'); ?>

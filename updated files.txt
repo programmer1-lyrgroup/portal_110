@@ -1,0 +1,33 @@
+1.) View:
+	a.) layout\partials\extras\dropdown\_notifications.blade.php
+	b.) layout\partials\extras\offcanvas\_quick-user.blade.php
+	c.) layout\partials\extras\_topbar.blade.php
+	d.) layout\base\_header.blade.php
+    e.) layout\base\_header-mobile.blade.php
+	f.) layout\partials\extras\_toolbar.blade.php
+	g.) layout\base\_footer.blade.php
+	
+2.) Classes:
+	app\Classes\Theme\Menu.php
+
+3.) Auth Controler
+	a.) app\Http\Controllers\Auth\LoginController.php
+         => (Old Portal) - Source to :=> Z:\dev.lyrportal\web\lyrportal\vendor\laravel\framework\src\Illuminate\Foundation\Auth\AuthenticatesUsers.php
+        
+        b.) config\session.php
+
+4.) app\Classes\Theme\Metronic.php
+	/**
+     * Prints Google Fonts
+    */
+    public static function getGoogleFontsInclude() 
+    {
+        if(config('layout.resources.fonts.offline') == true){
+            echo '<link rel="stylesheet" href="/portal.v8/public/custom/css/fonts/Poppins.css">';
+        }
+        elseif (config('layout.resources.fonts.google.families')) {
+            $fonts = config('layout.resources.fonts.google.families');
+            echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=' . implode('|', $fonts) . '">';
+        }
+        echo '';
+    }

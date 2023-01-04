@@ -1,0 +1,139 @@
+.container{
+  margin-right: 10px !important;
+  margin-left: 10px !important;
+}
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 100% !important; 
+  }
+}
+
+@media (min-width: 1400px) {
+  .header-menu .menu-nav > .menu-item .menu-submenu.menu-submenu-fixed-xxl {
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 1400px) {
+  .container-xxl, .container-xl, .container-lg, .container-md, .container-sm, .container {
+    max-width: 100% !important;
+  }
+}
+
+#kt_content{
+	padding-left: 6px !important;
+    padding-right: 6px !important;
+}
+
+.hide_column{display : none;}
+.col_text_left{text-align: left !important;}
+.td_border_left{
+	border-left: 1px solid silver;
+}
+
+
+.pagination{
+	margin-top:0px;
+	margin-bottom:0px;
+}
+
+.table thead tr th{
+	font-size: 11px;
+	text-align:center;
+	font-weight:normal;
+}
+
+table.dataTable tbody td{
+	padding: 4px 6px !important;
+	font-weight:normal;
+}
+
+table.dataTable tfoot td {
+	padding: 4px 8px !important;
+	font-weight:normal;
+}
+
+table.dataTable tbody tr, table.dataTable tbody td{
+	text-align:center;
+	font-weight:normal;
+}
+
+.form-control {font-size: 12px !important;}
+.col-form-label {cursor: pointer;}
+
+.select2-selection__placeholder, textarea ,input[type="text"].form-control, input[type="datetime"].form-control, input[type="datetime-local"].form-control, input[type="date"].form-control, input[type="month"].form-control, input[type="time"].form-control, input[type="week"].form-control, input[type="number"].form-control, input[type="url"].form-control, input[type="search"].form-control, input[type="tel"].form-control, input[type="color"].form-control {
+  font-size: 12px;
+  text-transform: uppercase !important;
+}
+
+.daterangepicker .ranges li {
+	padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+.datepicker tbody tr > td.day.old{
+	color:red !important;
+}
+
+.datepicker tbody tr > td.day.new{
+	color:#4e0dd0 !important;
+}
+
+.datepicker table tr td.disabled, .datepicker table tr td.disabled:hover{
+	text-decoration: line-through;
+	cursor:not-allowed !important;
+}
+
+.datepicker table tr td span.disabled, .datepicker table tr td span.disabled:hover{
+	text-decoration: line-through;
+	cursor:not-allowed !important;
+}
+
+.daterangepicker .ranges ul{
+	border-right:0.5px solid silver;
+}
+
+option:disabled {
+	color:#e2e4e8 !important;
+}
+
+/*** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ***/
+/***   modal-header Custom                   ***/
+.modal-header.violet{
+	background: violet !important;
+}
+/***   (End Of) => modal-header Custom                   ***/
+/*** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ***/
+
+/*** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ***/
+/***   datetimepicker Custom                   ***/
+.datetimepicker table tr td.disabled, .datetimepicker table tr td.disabled:hover{
+	background-color:#b7acac4d;
+	cursor:not-allowed !important;
+}
+/***   datetimepicker Custom                   ***/
+/*** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ***/
+
+/*** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ***/
+/***   Card Custom                   ***/
+.accordion.accordion-solid .card .card-header .card-title.card-custom-tittle-01{
+    background-color: dimgray;
+    color: white;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+/***   Card Custom                  ***/
+/*** ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ***/
+
+.text-lightgray {
+    color:lightgray !important;
+}
+
+.modal.modal-sticky.modal-sticky-bottom-right .modal-dialog{
+    max-width: 800px !important;
+}
+
+.modal.modal-sticky.modal-sticky-bottom-right {
+    max-width: 800px !important;
+}

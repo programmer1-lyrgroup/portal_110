@@ -1,0 +1,6 @@
+sudo apt-get install libpng-dev
+sudo apt install bash gcc make libpng-dev
+sudo apt install php7.4-gmp
+sudo apt install redis-tools
+apt install redis-server
+sudo apt-get install g++

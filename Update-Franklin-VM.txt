@@ -1,0 +1,15 @@
+https://laravel.com/docs/9.x/sanctum
+composer require laravel/sanctum
+
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+
+W:\portal.v8\app\Http\Controllers\Auth\LoginController.php
+W:\portal.v8\app\Models\User.php
+
+W:\portal.v8\config\sanctum.php
+
+
+
+default.blade.php
+let local_timeout_key_interval = "{{Auth::user()->sanctum_key_id}}";
+let web_registry_value = "{{Auth::user()->sanctum_key_value}}";
