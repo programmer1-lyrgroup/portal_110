@@ -15,6 +15,9 @@ class BusinessUnitController extends Controller
   {
     if($request->isMethod('post')){
       if($request->init_page == true){
+	\DB::disconnect(); 
+\	Config::set('database.mysql.database', 'tenant_foo'); 
+\	DB::reconnect();
         return view('system.z005_Business_Unit.BusinessUnit.business_units', array('ObjectSuffix' => HTMLObjectSuffix::get_HTMLObjectSuffix()) );  
       }else{
         // // set Filter
