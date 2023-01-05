@@ -11,6 +11,8 @@ use App\Http\Controllers\InHouse\DocumentArchive\OutgoingController;
 use App\Http\Controllers\InHouse\DocumentArchive\IncomingController;
 
 use App\Http\Controllers\InHouse;
+
+use App\Http\Controllers\InHouse\BusinessUnit;
 use App\Http\Controllers\InHouse\DocumentArchive;
 use App\Http\Controllers\InHouse\DocumentArchive\Audit;
  
@@ -208,3 +210,16 @@ Route::post('/mf/manufacturing/job_order/requests', [InHouse\Manufacturing\JobOr
 // (End Of) => Manufacturing [PRODUCTION]
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+// --------------------------------------------------------------------------------------------------------------------------
+
+// **************************************************************************************************************************
+// START [ z005 ] BUSINESS UNIT
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Route::post('/z005/business_units', [BusinessUnit\BusinessUnitController::class, 'index']);
+
+// **************************************************************************************************************************
+// END > [ z005 ] BUSINESS UNIT
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// --------------------------------------------------------------------------------------------------------------------------
