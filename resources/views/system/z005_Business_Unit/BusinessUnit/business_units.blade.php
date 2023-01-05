@@ -138,7 +138,7 @@
 
             $(`#content_business_units_${ObjectSuffix}`).append(current_text);
           }
-        });
+        }).catch(error => { console.log(error); });
 
         // +++++ init forms ++++++++++++++++++++++++++++++++++++
         // +++++ init validations ++++++++++++++++++++++++++++++
