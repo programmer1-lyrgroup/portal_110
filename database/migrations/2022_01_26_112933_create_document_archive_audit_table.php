@@ -14,21 +14,27 @@ class CreateDocumentArchiveAuditTable extends Migration
   public function up()
   {
     // ==================================================
-    // *** LIBRARIES Table ******************************
+    // *** LOCATIONS Table ******************************
     // ==================================================
-    Schema::connection('document_archive_audit')->create('libraries', function (Blueprint $table) {
-      $table->integer('GroupNo');
-      $table->string('ParentCode', 14);
-      $table->string('LibCode', 14);
-      $table->string('Description', 191);
-      $table->text('REMARKS');
-      $table->tinyInteger('HLevel');
-      $table->tinyInteger('MULTI')->default(0);
+    Schema::connection('z010_document_archives')->create('locations', function (Blueprint $table) {
+      $table->id();
+      $table->string('name', 191);
+      $table->boolean('active')->default(1);
       $table->timestamps();
 
       $table->engine = 'MyISAM';
-      $table->primary(['GroupNo', 'ParentCode', 'LibCode']);
     });
+
+    Schema::connection('z010_document_archives')->create('location_logs', function (Blueprint $table) {
+      $table->id();
+      $table->foreignId('location_id')->nullable()->constrained('locations');
+      $table->string('action', 50);
+      $table->foreignId('responsible')->nullable();
+      $table->timestamps();
+
+      $table->engine = 'MyISAM';
+    });
+
     // ==================================================
     // *** GROUPS Table ******************************** 
     // ==================================================
@@ -118,7 +124,9 @@ class CreateDocumentArchiveAuditTable extends Migration
    */
   public function down()
   {
-    Schema::connection('document_archive_audit')->dropIfExists('libraries');
+    Schema::connection('z010_document_archives')->dropIfExists('locations');
+    Schema::connection('z010_document_archives')->dropIfExists('location_logs');
+
     Schema::connection('document_archive_audit')->dropIfExists('groups');
     Schema::connection('document_archive_audit')->dropIfExists('documents');
     Schema::connection('document_archive_audit')->dropIfExists('transactions');
@@ -127,3 +135,4 @@ class CreateDocumentArchiveAuditTable extends Migration
     Schema::connection('document_archive_audit')->dropIfExists('group_transaction');
   }
 }
+
