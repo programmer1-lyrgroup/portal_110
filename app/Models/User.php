@@ -26,7 +26,7 @@ class User extends Authenticatable implements MessengerProvider
      */
     protected $fillable = [
         'name',
-		'username',
+		    'username',
         'email',
         'password',
         'sanctum_key_value',

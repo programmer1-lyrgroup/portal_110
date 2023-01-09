@@ -50,6 +50,7 @@
     <div class="card card-custom card-sticky">
       <div class="card-header pb-3"> BUs </div>
       <div class="card-body pt-5" id="content_business_units_{{$ObjectSuffix}}">
+
         <ul>
           <li> sadkjfksdj l </li>
           <li> sadkjfksdj l </li>

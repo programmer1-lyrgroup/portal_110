@@ -131,10 +131,6 @@ Route::post('/audit/archive/external/business_units', [Audit\External\BusinessUn
 Route::post('/audit/archive/external/business_unit/show/{bu_code?}', [Audit\External\BusinessUnitController::class, 'show']);
 Route::post('/audit/archive/external/business_unit/attachDoctypes', [Audit\External\BusinessUnitController::class, 'attach_doctypes']);
 
-Route::post('/audit/archive/locations', function () {
-  return view('in_house.DocumentArchive.Audit.Location.locations');
-})->middleware('auth')->name('home');
-
 // **************************************************************************************************************************
 // (End Of) => PHYSICAL DOCUMENT ARCHIVE (AUDIT) Routes
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -220,6 +216,19 @@ Route::post('/z005/business_units', [BusinessUnit\BusinessUnitController::class,
 
 // **************************************************************************************************************************
 // END > [ z005 ] BUSINESS UNIT
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// --------------------------------------------------------------------------------------------------------------------------
+
+// **************************************************************************************************************************
+// START [ z010 ] DOCUMENT ARCHIVE
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Route::post('/z010/locations', [DocumentArchive\LocationController::class, 'index'])->name('z010.locations');
+Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 'store'])->name('z010.location.store');
+
+// **************************************************************************************************************************
+// END > [ z010 ] DOCUMENT ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 // --------------------------------------------------------------------------------------------------------------------------
