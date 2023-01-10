@@ -142,7 +142,6 @@
 
         // +++++ Set Default value +++++++++++++++++++++++++++++
         await get_data_api_locations().then( async response => {
-          console.log(response.data.data)
           if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
           else page_code.fill_data_table_locations(response.data.data);
         });
@@ -185,8 +184,6 @@
 
       fill_data_table_locations: async (pData, clear = true) => {
         if (clear) dt_locations.search('').columns().search('').clear().draw();
-        dt_locations.order([1, 'asc']).draw();
-        dt_locations.order([0, 'asc']).draw();
         dt_locations.rows.add(pData).draw(true);
 
       },
@@ -233,11 +230,11 @@
         }).then( async response => {
           if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
           else {
-            await page_code.fill_data_table_locations([{
-              'name': response.data.data.name,
-              'code': response.data.data.code,
-              'active': response.data.data.active,
-            }], false);
+            $(`#text_location_name_${ObjectSuffix}`).val('');
+            await get_data_api_locations().then( async response => {
+              if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
+              else page_code.fill_data_table_locations(response.data.data);
+            });
           }
         }).catch( error => { console.log(error); });
       }

@@ -21,7 +21,7 @@ class LocationController extends Controller
   {
     if($request->isMethod('post')){
       if ($request->init_page == true) return view('system.z010_Document_Archive.Location.locations', array('ObjectSuffix' => HTMLObjectSuffix::get_HTMLObjectSuffix()) );  
-      else return response()->success(Location::withCount('documents')->get(), 'success');
+      else return response()->success(Location::withCount('documents')->orderBy('created_at', 'DESC')->get(), 'success');
     } else {
       return response()->error('Bad Access!');
     }
