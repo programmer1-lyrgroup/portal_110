@@ -213,6 +213,7 @@ Route::post('/mf/manufacturing/job_order/requests', [InHouse\Manufacturing\JobOr
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Route::post('/z005/business_units', [BusinessUnit\BusinessUnitController::class, 'index']);
+Route::post('/z005/companies', [BusinessUnit\CompanyController::class, 'index'])->name('z005.companies');
 
 // **************************************************************************************************************************
 // END > [ z005 ] BUSINESS UNIT

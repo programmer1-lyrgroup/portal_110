@@ -166,7 +166,7 @@
 <script src="{{url('/')}}/plugins/custom/axios/axios.js"></script>
 <script type="text/javascript">
   "use strict";
-  var incoming_CreateRU = function(){
+  var page_code = function(){
     // ----------------------------------------------------------------------------------------------
     // -- Namespace Global Variable
     // ----------------------------------------------------------------------------------------------
@@ -244,39 +244,75 @@
       }
     };
 
+    let pfn_init_datepicker = async function (pDateId, startDate = null, endDate = null) {
+      $(pDateId).datepicker({
+        todayHighlight: true,
+        autoclose: true,
+        changeMonth: true,
+        changeYear: true,
+        todayBtn: "linked",
+        clearBtn: true,
+        format: 'mm/dd/yyyy',
+        orientation: "bottom auto",
+        startDate: (startDate) ? startDate.format('MM/DD/Y') : startDate,
+        endDate: (endDate) ? endDate.format('MM/DD/Y') : endDate 
+      });
+    }
+
+    let pfn_api = async function (link, pdata = null) {
+      return await axios(link, {
+        method: "post",
+        headers: { 'Content-type': 'application/json', 'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}` },
+        data: JSON.stringify(pdata)
+      });
+    };
+
+    let get_data_api_companies = async function () {
+      return await pfn_api(`{{ route('z005.companies') }}`).catch(error => { console.log(error); });
+    };
+    
+    let get_data_api_document_categories = async function () {
+      return await pfn_api(`{{ url('/portal-gql-api/public/LYRApiGQL@2022') }}`, {
+        query: `query{ HO_Archive_Category_Main { code category Categories { code cat_item_code cat_item_name } } }`
+      }).catch(error => { console.log(error); });
+    };
+
+    let get_data_api_document_locations = async function () {
+      return await pfn_api(`{{ url('/portal-gql-api/public/LYRApiGQL@2022') }}`, {
+        query: `query { File_Location_Lists { id location } }`
+      }).catch( error => { console.log(`ERROR RES ${error}`); });
+    };
+
+    let get_data_reference_sources = async function () {
+      return await pfn_api(`{{ url('/portal-gql-api/public/LYRApiGQL@2022') }}`, {
+        query: `query { HO_Archive_Libraries (GroupNo: 0) { LibCode, Description } }`
+      }).catch( error => { console.log(`ERROR RES ${error}`); });
+    };
+
     // ----------------------------------------------------------------------------------------------
     // -- (End of) Namespace Global Variable
     // ----------------------------------------------------------------------------------------------
-    
     return{
-      init:function(pObjectSuffix,pCSRF_token,pDocument_id){
+      init: async function(pObjectSuffix,pCSRF_token,pDocument_id){
         ObjectSuffix = pObjectSuffix;
         CSRF_token = pCSRF_token;
         document_id = pDocument_id;
 
-        incoming_CreateRU.initiate_page().then( function () {
-          incoming_CreateRU.get_data_categories().then( function () {
-            incoming_CreateRU.get_data_business_units().then( function () {
-              incoming_CreateRU.get_data_document_locations().then( function () {
-                incoming_CreateRU.get_data_reference_source().then( function () {
-                  if (!(!document_id || !document_id.trim())) {
-                    incoming_CreateRU.get_data_document_details(document_id);
-                    jQuery("#update_form_" + ObjectSuffix).prop('disabled', false).show();
-                  } else {
-                    jQuery("#save_form_" + ObjectSuffix).prop('disabled', false).show();
-                  }
-                })
-              })
-            })
-          })
-        });
+        await page_code.initiate_page();
+
+        if (!(!document_id || !document_id.trim())) {
+          page_code.get_data_document_details(document_id);
+          jQuery("#update_form_" + ObjectSuffix).prop('disabled', false).show();
+        } else {
+          jQuery("#save_form_" + ObjectSuffix).prop('disabled', false).show();
+        }
         
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
         jQuery(`#save_form_${ObjectSuffix}`).click(function(e){
           document_entry_form.validate().then( function (response) {
             if(response === 'Valid') {
-              incoming_CreateRU.save_CreateRU_data().then( function () {
-                incoming_CreateRU.disable_form();
+              page_code.save_CreateRU_data().then( function () {
+                page_code.disable_form();
               });
             } else {
               Swal.fire({ icon: 'error', title: 'Error', text: 'Check input fields.' });
@@ -293,7 +329,7 @@
             denyButtonText: `Exit`,
           }).then((result) => {
             if (result.isDenied) {
-              incoming_CreateRU.redirect_to("/documents");
+              page_code.redirect_to("/documents");
             }
           })
         });
@@ -301,8 +337,8 @@
         jQuery("#update_form_{{$ObjectSuffix}}").click(function(e){
           document_entry_form.validate().then( function (response) {
             if(response === 'Valid') {
-              incoming_CreateRU.update_CreateRU_data().then( function () {
-                incoming_CreateRU.disable_form();
+              page_code.update_CreateRU_data().then( function () {
+                page_code.disable_form();
               });
             } else {
               Swal.fire({ icon: 'error', title: 'Error', text: 'Check input fields.' });
@@ -328,35 +364,84 @@
       // -- INIT PAGE ------------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
       initiate_page : async function () {
-        incoming_CreateRU.hide_hearder_buttons();
+        await page_code.hide_hearder_buttons();
 
         // +++++ init dates ++++++++++++++++++++++++++++++++++++
-        incoming_CreateRU.init_datepicker("#text_memo_date_" + ObjectSuffix);
-        incoming_CreateRU.init_datepicker("#text_date_effectivity_" + ObjectSuffix);
-        incoming_CreateRU.init_datepicker("#text_date_expiration_" + ObjectSuffix);
+        await pfn_init_datepicker(`#text_memo_date_${ObjectSuffix}`, null, moment());
+        await pfn_init_datepicker(`#text_date_effectivity_${ObjectSuffix}`, null, moment());
+        await pfn_init_datepicker(`#text_date_expiration_${ObjectSuffix}`, null, moment());
 
         // +++++ init select +++++++++++++++++++++++++++++++++++
-        pfn_init_select2([
-          {input_id: "#text_file_visibility_" + ObjectSuffix, place_holder: "Select Visibility"},
-          {input_id: "#text_category_" + ObjectSuffix, place_holder: "Select Category"},
-          {input_id: "#text_branch_" + ObjectSuffix, place_holder: "Select Branch"},
-          {input_id: "#text_reference_source_" + ObjectSuffix, place_holder: "Select Reference Source"},
-          {input_id: "#text_location_" + ObjectSuffix, place_holder: "Select Location"}
+        await pfn_init_select2([
+          {input_id: `#text_file_visibility_${ObjectSuffix}`, place_holder: "Select Visibility"},
+          {input_id: `#text_category_${ObjectSuffix}`, place_holder: "Select Category"},
+          {input_id: `#text_branch_${ObjectSuffix}`, place_holder: "Select Branch"},
+          {input_id: `#text_reference_source_${ObjectSuffix}`, place_holder: "Select Reference Source"},
+          {input_id: `#text_location_${ObjectSuffix}`, place_holder: "Select Location"}
         ]);
 
         // +++++ init tables +++++++++++++++++++++++++++++++++++
-        
+
         // +++++ init modals +++++++++++++++++++++++++++++++++++
 
+        // +++++ Set Default value +++++++++++++++++++++++++++++
+        await get_data_api_companies().then( response => {
+          $(`#text_branch_${ObjectSuffix}`).html("");
+          let current_text = "<option> </option>";
+          $(response.data.data).each(function( index, value ) {
+            current_text = current_text + `<optgroup label=" ${value.business_unit.bu_code_alpha} - ${value.name}">`;
+            $(value.branches).each(function( index, value2 ) {
+              current_text = current_text + `<option value="${value2.new_bchdept_code}" data-descr="${value.business_unit.name}"> [ ${value2.new_bchdept_code} ] ${value2.name} </option>`;
+            });
+            current_text = current_text + "</optgroup>";
+          }); 
+          $(`#text_branch_${ObjectSuffix}`).append(current_text);
+        });
+
+        await get_data_api_document_categories().then( response => {
+          if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
+          else {
+            let current_text = "";
+            $(response.data.data.HO_Archive_Category_Main).each(function( index, value ) {
+              current_text = current_text + `<optgroup label="${value.category}">`;
+              $(value.Categories).each(function( index2, value2 ) {
+                current_text = current_text + `<option value="${value2.cat_item_code}"> ${value2.cat_item_name} </option>`;
+              });
+              current_text = current_text + `</optgroup>`;
+            });
+            $(`#text_category_${ObjectSuffix}`).append(current_text);
+          }
+        });
+
+        await get_data_api_document_locations().then(response => {
+          if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
+          else {
+            $(response.data.data.File_Location_Lists).each(function( index, value ) {
+              $(`#text_location_${ObjectSuffix}`).append(`<option value="`+value.id+`">`+value.location+`</option>`); 
+            });
+          }
+        });
+
+        await get_data_reference_sources().then(response => {
+          if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
+          else {
+            $(response.data.data.HO_Archive_Libraries).each(function( index, value ) {
+              if (value.Description !== "REFERENCE SOURCE") $(`#text_reference_source_${ObjectSuffix}`).append(`<option value="${value.LibCode}"> ${value.Description} </option>`); 
+            });
+          }
+        });
+
+        // +++++ init forms ++++++++++++++++++++++++++++++++++++
+
         // +++++ init validations ++++++++++++++++++++++++++++++
-        incoming_CreateRU.validate_form();
-        
-        // +++++ init maxlenght ++++++++++++++++++++++++++++++++++++
-        incoming_CreateRU.validate_maxlength(`#text_control_number_${ObjectSuffix}`)
-        incoming_CreateRU.validate_maxlength(`#text_reference_number_${ObjectSuffix}`)
-        incoming_CreateRU.validate_maxlength(`#text_subject_${ObjectSuffix}`)
-        incoming_CreateRU.validate_maxlength(`#text_remarks_${ObjectSuffix}`)
-        incoming_CreateRU.validate_maxlength(`#text_submitted_by_${ObjectSuffix}`)
+        page_code.validate_form();
+
+        // +++++ init maxlenght ++++++++++++++++++++++++++++++++
+        page_code.validate_maxlength(`#text_control_number_${ObjectSuffix}`)
+        page_code.validate_maxlength(`#text_reference_number_${ObjectSuffix}`)
+        page_code.validate_maxlength(`#text_subject_${ObjectSuffix}`)
+        page_code.validate_maxlength(`#text_remarks_${ObjectSuffix}`)
+        page_code.validate_maxlength(`#text_submitted_by_${ObjectSuffix}`)
 
       },
 
@@ -366,27 +451,6 @@
 
 
       // -------------------------------------------------------------------------------------
-      // -- INIT DATES ----------------------------------------------------------------------- 
-      // -------------------------------------------------------------------------------------
-      init_datepicker : function (pDateId, startDate = null, endDate = null) {
-        jQuery(pDateId).datepicker({
-          todayHighlight: true,
-          autoclose: true,
-          changeMonth: true,
-          changeYear: true, 
-          format: 'mm/dd/yyyy',
-          orientation: "bottom auto",
-          startDate: (startDate) ? startDate.format('MM/DD/Y') : startDate,
-          endDate: (endDate) ? endDate.format('MM/DD/Y') : endDate 
-        });
-      },
-
-      // -------------------------------------------------------------------------------------
-      // -- INIT SELECTIONS ------------------------------------------------------------------
-      // -------------------------------------------------------------------------------------
-      
-
-      // -------------------------------------------------------------------------------------
       // -- MODALS ---------------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
 
@@ -394,141 +458,6 @@
       // -------------------------------------------------------------------------------------
       // -- GET DATA (API) -------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
-      get_data_categories : async function () {
-        await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
-          method: "post",
-          headers: {
-            'Content-type': 'application/json',
-            'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
-          },
-          data: JSON.stringify({
-            query: `query{
-              HO_Archive_Category_Main {
-                code
-                category
-                Categories {
-                  code
-                  cat_item_code
-                  cat_item_name
-                }
-              }
-            }`
-          })
-        }).then(response => {
-          if (response.data.errors) {
-            Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
-          } else {
-            let options = "";
-            $(response.data.data.HO_Archive_Category_Main).each(function( index, value ) {
-              options = options + '<optgroup label="'+value.category+'">';
-              $(value.Categories).each(function( index2, value2 ) {
-                options = options + '<option value="'+value2.cat_item_code+'">'+value2.cat_item_name+' </option>';
-              });
-              options = options + '</optgroup>';
-            });
-            $('#text_category_' + ObjectSuffix).append(options);
-          }
-        }).catch(error => { console.log(error); });
-      },
-
-      get_data_business_units : async function () {
-        await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
-          method: "post",
-          headers: {
-            'Content-type': 'application/json',
-            'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
-          },
-          data: JSON.stringify({
-            query: `query {
-              BusinessUnits {
-                bu_code, bu_code_alpha, business_unit,
-                Branches {
-                  company, new_bchdept_code, branch_dept
-                }
-              }
-            }`
-          })
-        }).then(response => {
-          if (response.data.errors) {
-            Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
-          } else {
-            let options, company;
-            let company_group = 0;
-            let selected = "";
-            $(response.data.data.BusinessUnits).each(function( index, value ) {
-              $(value.Branches).each(function( index2, value2 ) {
-                if(company != value2.company){
-                  if(company_group==1){
-                     options = options + '</optgroup>';
-                     company_group = 0;
-                  }
-                  company = value2.company;
-                  options = options + '<optgroup label="'+ value.bu_code_alpha + " - " + company +'">';
-                  company_group = 1;
-                }
-                options = options+'<option value="'+value2.new_bchdept_code+'" data-descr="'+value.business_unit+'">'+value2.new_bchdept_code+" - "+value2.branch_dept+' </option>';
-              });
-            });
-            if(company_group==1){
-                options = options + '</optgroup>';
-                company_group = 0;
-            }
-            $('#text_branch_' + ObjectSuffix).append(options); 
-          }
-        }).catch(error => { console.log(error); });
-      },
-
-      get_data_document_locations : async function () {
-        await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
-          method: "post",
-          headers: {
-            'Content-type': 'application/json',
-            'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
-          },
-          data: JSON.stringify({ query: `query { File_Location_Lists { id location } }` })
-        }).then(response => {
-          if (response.data.errors) {
-            Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
-          } else {
-            $(response.data.data.File_Location_Lists).each(function( index, value ) {
-              $('#text_location_' + ObjectSuffix).append(`
-                <option value="`+value.id+`">`+value.location+`</option>
-              `); 
-            });
-          }
-        }).catch(error => { console.log(error); });
-      },
-
-      get_data_reference_source : async function () {
-        await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
-          method: "post",
-          headers: {
-            'Content-type': 'application/json',
-            'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
-          },
-          data: JSON.stringify({
-            query: `query { 
-              HO_Archive_Libraries (GroupNo: 0) {
-                LibCode, Description
-              }
-            }`
-          })
-        }).then(response => {
-          if (response.data.errors) {
-            Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
-          } else {
-            $(response.data.data.HO_Archive_Libraries).each(function( index, value ) {
-              console.log(value.LibCode);
-              if (value.Description !== "REFERENCE SOURCE" ) {
-                $('#text_reference_source_' + ObjectSuffix).append(`
-                  <option value="`+value.LibCode+`">`+value.Description+`</option>
-                `); 
-              }
-            });
-          }
-        }).catch(error => { console.log(error); });
-      },
-
       get_data_document_details : async function (pDocument_id) {
         await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
           method: "post",
@@ -655,7 +584,7 @@
                 })
               }).then( (response) => {
                 if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
-                else incoming_CreateRU.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
+                else page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
               }).catch(error => { console.log(error); });
             } else if (result.isDenied) {
               Swal.fire('Transaction NOT saved!', '', 'info')
@@ -718,7 +647,7 @@
                 }`
               }) 
             }).then( response => {
-              incoming_CreateRU.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
+              page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
             }).catch(error => { console.log(error); });
           } else if (result.isDenied) {
             Swal.fire('Transaction NOT saved!', '', 'info');
@@ -899,9 +828,9 @@
   }();
 </script>
 <script type="text/javascript">
-  incoming_CreateRU.init("{{ $ObjectSuffix }}","{{ csrf_token() }}","{{ $document_id }}");
+  page_code.init("{{ $ObjectSuffix }}","{{ csrf_token() }}","{{ $document_id }}");
   try{
     document.title = "{{ config('app.project_name') }} | New Document Form ";
-    jQuery("#hidden_page_load").val("incoming_CreateRU");
+    jQuery("#hidden_page_load").val("page_code");
   }catch(e){MainApp.alertErrorBasic(e);}
 </script>
