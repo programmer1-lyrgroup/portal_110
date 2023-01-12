@@ -20,6 +20,9 @@
       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="save_form_{{$ObjectSuffix}}">
         <i class="icon icon-md flaticon-interface-1"></i> Save Document
       </button>
+       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="send_file_{{$ObjectSuffix}}">
+        <i class="icon icon-md flaticon-interface-1"></i> Send File
+      </button>
       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="update_form_{{$ObjectSuffix}}">
         <i class="icon icon-md flaticon-interface-1"></i> Update Document
       </button>
@@ -346,6 +349,28 @@
           });
         });
 
+        
+
+
+        
+
+
+        // pfn_api(`{{ route('z011.branches', 1513) }}`).then( response => {
+        // });
+        // jQuery(`#send_file_${ObjectSuffix}`).click(function(e){
+        //   pfn_api(`{{ route('z011.attached_branches') }}`, {
+        //     file_id: 1514,
+        //     branches: ['G007','G008','D001','D014','G012']
+        //     // branches: ['G007','G008','D001','D014','G012','G010','G011','E019']
+        //   }).then( response => {
+        //     console.log(response.data.data);
+        //   });
+        // });
+
+
+
+
+
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
         jQuery("#text_branch_" + ObjectSuffix).on("change", function(e){
           jQuery("#text_business_unit_" + ObjectSuffix).val($(this).find(':selected').attr('data-descr'));
@@ -563,8 +588,8 @@
                 data: JSON.stringify({
                   query: `mutation {
                     HO_Archive_Document_Create (
-                      control_no: "`+entry_control_number+`"
-                      file_visibility: "`+entry_file_visibility+`"
+                      control_no: "${entry_control_number}"
+                      file_visibility: "${entry_file_visibility}"
                       ref_doc: "`+entry_reference_source+`" 
                       ref_no: "`+entry_reference_number+`"
                       allow_dup_Refno: "N",
@@ -584,7 +609,12 @@
                 })
               }).then( (response) => {
                 if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
-                else page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
+                else {
+                  console.log(response.data.data.HO_Archive_Document_Create[0].ID);
+                  // pfn_api(`{{ route('z011.attached_branches') }}`, response.data.data.HO_Archive_Document_Create[0].ID);
+                }
+
+                // else page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
               }).catch(error => { console.log(error); });
             } else if (result.isDenied) {
               Swal.fire('Transaction NOT saved!', '', 'info')
@@ -659,19 +689,19 @@
       // -- OTHER FUNCTION ------------------------------------------------------------
       // -------------------------------------------------------------------------------------
       disable_form : function (disabled = true) {
-        jQuery("#text_control_number_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_file_visibility_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_category_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_branch_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_reference_source_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_reference_number_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_location_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_memo_date_" + ObjectSuffix).prop('disabled', disabled).prop('readonly', !disabled);
-        jQuery("#text_subject_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_date_effectivity_" + ObjectSuffix).prop('disabled', disabled).prop('readonly', !disabled);
-        jQuery("#text_date_expiration_" + ObjectSuffix).prop('disabled', disabled).prop('readonly', !disabled);
-        jQuery("#text_remarks_" + ObjectSuffix).prop('disabled', disabled);
-        jQuery("#text_submitted_by_" + ObjectSuffix).prop('disabled', disabled);
+        jQuery(`#text_control_number_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_file_visibility_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_category_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_branch_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_reference_source_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_reference_number_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_location_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_memo_date_${ObjectSuffix}`).prop('disabled', disabled).prop('readonly', !disabled);
+        jQuery(`#text_subject_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_date_effectivity_${ObjectSuffix}`).prop('disabled', disabled).prop('readonly', !disabled);
+        jQuery(`#text_date_expiration_${ObjectSuffix}`).prop('disabled', disabled).prop('readonly', !disabled);
+        jQuery(`#text_remarks_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_submitted_by_${ObjectSuffix}`).prop('disabled', disabled);
       },
 
       hide_hearder_buttons : function (disabled = true) {

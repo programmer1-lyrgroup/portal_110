@@ -14,9 +14,9 @@ use App\Http\Controllers\InHouse;
 
 use App\Http\Controllers\InHouse\BusinessUnit;
 use App\Http\Controllers\InHouse\DocumentArchive;
+use App\Http\Controllers\InHouse\FileArchive;
 use App\Http\Controllers\InHouse\DocumentArchive\Audit;
  
-
 Route::get('/phpmyinfo', function () {
     phpinfo();
 });
@@ -230,6 +230,19 @@ Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 
 
 // **************************************************************************************************************************
 // END > [ z010 ] DOCUMENT ARCHIVE
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// --------------------------------------------------------------------------------------------------------------------------
+
+// **************************************************************************************************************************
+// START [ z011 ] DOCUMENT ARCHIVE
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Route::post('/z011/attached_branches', [FileArchive\FileController::class, 'attach_branches'])->name('z011.attached_branches');
+Route::post('/z011/branches/{file_id}', [FileArchive\FileController::class, 'branches'])->name('z011.branches');
+
+// **************************************************************************************************************************
+// END > [ z011 ] DOCUMENT ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 // --------------------------------------------------------------------------------------------------------------------------
