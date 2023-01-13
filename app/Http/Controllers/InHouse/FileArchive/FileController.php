@@ -10,7 +10,7 @@ use App\Models\FileArchive\File;
 
 class FileController extends Controller
 {
-  public function branches($file_id)
+  public function branches(Request $request, $file_id)
   {
     return response()->success(File::find($file_id)->branches);
   }

@@ -20,9 +20,6 @@
       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="save_form_{{$ObjectSuffix}}">
         <i class="icon icon-md flaticon-interface-1"></i> Save Document
       </button>
-       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="send_file_{{$ObjectSuffix}}">
-        <i class="icon icon-md flaticon-interface-1"></i> Send File
-      </button>
       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="update_form_{{$ObjectSuffix}}">
         <i class="icon icon-md flaticon-interface-1"></i> Update Document
       </button>
@@ -32,119 +29,42 @@
 <div class="d-flex flex-column-fluid pb-40">
   <div class="container pb-40">
     <form class="form" id="form_new_document_{{$ObjectSuffix}}">
-      <div class="form-group row mb-4">
-        <div class="col-12">
-          <div class="accordion accordion-solid accordion-svg-toggle" id="accordionBorrowingForm_{{$ObjectSuffix}}">
-            <div class="card">
-              <div class="card-header">
-                <div class="card-title card-custom-tittle-01" data-toggle="collapse" data-target="#collapseIncomingInformation_{{$ObjectSuffix}}">
-                  <div class="card-label"><i class="fas fa-address-card icon-md"></i> H.O. Document Entry </div>
-                  <span class="svg-icon">
-                    <!--begin::Svg Icon | path:assets/media/svg/icons/Navigation/Angle-double-right.svg-->
-                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
-                      <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-                        <polygon points="0 0 24 0 24 24 0 24" />
-                        <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
-                        <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999)" />
-                      </g>
-                    </svg>
-                    <!--end::Svg Icon-->
-                  </span>
-                </div>
-              </div>
-              <div class="collapse show" id="collapseIncomingInformation_{{$ObjectSuffix}}" data-parent="#accordionBorrowingForm_{{$ObjectSuffix}}">
-                <div class="card-body">
-                  <div class="form-group row mb-1">
-                    <div class="col-lg-4 col-md-12">
-                      <label class="col-form-label" for="text_control_number_{{$ObjectSuffix}}"> CONTROL NUMBER <span style="color:red;"> *</span></label>
-                      <input type="text" name="text_control_number_{{$ObjectSuffix}}" class="form-control" id="text_control_number_{{$ObjectSuffix}}" maxlength="15" />
-                    </div>
-                    <div class="col-lg-4 col-md-12">
-                      <label class="col-form-label" for="text_file_visibility_{{$ObjectSuffix}}"> FILE VISIBILITY <span style="color:red;"> *</span></label>
-                      <select name="text_file_visibility_{{$ObjectSuffix}}" class="form-control" id="text_file_visibility_{{$ObjectSuffix}}">
-                        <option value="" disabled selected> --Select Visibility-- </option>
-                        <option> PUBLIC </option>
-                        <option> PRIVATE </option>
-                      </select>
-                    </div>
-                    <div class="col-lg-4 col-md-12">
-                      <label class="col-form-label" for="text_control_number_{{$ObjectSuffix}}"> ARCHIVE NUMBER </label>
-                      <input type="text" value="< AUTO >" class="form-control" id="text_control_number_{{$ObjectSuffix}}" disabled />
+      <div class="row mb-4">
+        <div class="col-lg-5 col-md-12">
+          <div class="row">
+            <div class="col-12 mb-7">
+              <div class="accordion accordion-solid accordion-svg-toggle" id="accordionReceivingReceiptForm_{{$ObjectSuffix}}">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title card-custom-tittle-01" data-toggle="collapse" data-target="#collapseReceivingReceiptForm_{{$ObjectSuffix}}">
+                      <div class="card-label"><i class="fas fa-address-card icon-md"></i> Receiving Reciept Form </div>
+                      <span class="svg-icon">
+                        <!--begin::Svg Icon | path:assets/media/svg/icons/Navigation/Angle-double-right.svg-->
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                          <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <polygon points="0 0 24 0 24 24 0 24" />
+                            <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                            <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999)" />
+                          </g>
+                        </svg>
+                        <!--end::Svg Icon-->
+                      </span>
                     </div>
                   </div>
-                  <div class="form-group row mb-1">
-                    <div class="col-lg-4 col-md-12">
-                      <label class="col-form-label" for="text_category_{{$ObjectSuffix}}"> CATEGORY <span style="color:red;"> *</span></label>
-                      <select name="text_category_{{$ObjectSuffix}}" class="form-control select2-container input-lg step2-select" id="text_category_{{$ObjectSuffix}}">
-                        <option value="" disabled selected> --Select branch-- </option>
-                      </select>
-                    </div>
-                    <div class="col-lg-4 col-md-12">
-                      <label class="col-form-label" for="text_branch_{{$ObjectSuffix}}"> BRANCH <span style="color:red;"> *</span></label>
-                      <select name="text_branch_{{$ObjectSuffix}}" class="form-control" id="text_branch_{{$ObjectSuffix}}">
-                        <option value="" disabled selected> --Select branch-- </option>
-                      </select>
-                    </div>
-                    <div class="col-lg-4 col-md-12">
-                      <label class="col-form-label" for="text_business_unit_{{$ObjectSuffix}}"> BUSINESS UNIT <span style="color:red;"> *</span></label>
-                      <input name="text_business_unit_{{$ObjectSuffix}}" class="form-control" id="text_business_unit_{{$ObjectSuffix}}" disabled />
-                    </div>
-                  </div>
-                  <div class="form-group row mb-1">
-                    <div class="col-lg-3 col-md-12">
-                      <label class="col-form-label" for="text_reference_source_{{$ObjectSuffix}}"> REFERENCE SOURCE <span style="color:red;"> *</span></label>
-                      <select name="text_reference_source_{{$ObjectSuffix}}" class="form-control" id="text_reference_source_{{$ObjectSuffix}}">
-                        <option value="" disabled selected> --Select branch-- </option>
-                      </select>
-                    </div>
-                    <div class="col-lg-3 col-md-12">
-                      <label class="col-form-label" for="text_reference_number_{{$ObjectSuffix}}"> REFERENCE NUMBER <span style="color:red;"> *</span></label>
-                      <input type="text" name="text_reference_number_{{$ObjectSuffix}}" class="form-control" id="text_reference_number_{{$ObjectSuffix}}" maxlength="30" />
-                      <!-- <div class="col-12 col-form-label mb-0 py-1">
-                        <div class="checkbox-inline">
-                          <label class="checkbox checkbox-success">
-                          <input type="checkbox" name="text_checkbox_date_expiration_{{$ObjectSuffix}}" id="text_checkbox_date_expiration_{{$ObjectSuffix}}" />
-                          <span></span> Allow Duplicate Reference Number </label>
-                        </div>
-                      </div> -->
-                    </div>
-                    <div class="col-lg-6 col-md-12">
-                      <label class="col-form-label" for="text_location_{{$ObjectSuffix}}"> LOCATION <span style="color:red;"> *</span></label>
-                      <select name="text_location_{{$ObjectSuffix}}" class="form-control" id="text_location_{{$ObjectSuffix}}">
-                        <option value="" disabled selected> --Select location-- </option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="form-group row mb-1">
-                    <div class="col-lg-6 col-md-12">
+                  <div class="collapse show" id="collapseReceivingReceiptForm_{{$ObjectSuffix}}" data-parent="#accordionReceivingReceiptForm_{{$ObjectSuffix}}">
+                    <div class="card-body">
                       <div class="form-group row mb-1">
-                        <div class="col-12">
-                          <label class="col-form-label" for="text_memo_date_{{$ObjectSuffix}}"> REFERENCE DATE <span style="color:red;"> *</span></label>
-                          <input type="text" name="text_memo_date_{{$ObjectSuffix}}" class="form-control" placeholder="Month/Day/Year" id="text_memo_date_{{$ObjectSuffix}}" readonly/>
+                        <div class="col-lg-6 col-md-12">
+                          <label class="col-form-label" for="text_control_number_{{$ObjectSuffix}}"> CONTROL NUMBER <span style="color:red;"> *</span></label>
+                          <input type="text" name="text_control_number_{{$ObjectSuffix}}" class="form-control" id="text_control_number_{{$ObjectSuffix}}" maxlength="15" />
                         </div>
-                        <div class="col-12">
-                          <label class="col-form-label" for="text_date_effectivity_{{$ObjectSuffix}}"> DATE EFFECTIVITY <span style="color:red;"> *</span></label>
-                          <input type="text" name="text_date_effectivity_{{$ObjectSuffix}}" class="form-control" placeholder="Month/Day/Year" id="text_date_effectivity_{{$ObjectSuffix}}" readonly/>
-                        </div>
-                        <div class="col-12">
-                          <label class="col-form-label" for="text_date_expiration_{{$ObjectSuffix}}"> DATE EXPIRATION <span style="color:red;"> *</span></label>
-                          <input type="text" name="text_date_expiration_{{$ObjectSuffix}}" class="form-control" placeholder="Month/Day/Year" id="text_date_expiration_{{$ObjectSuffix}}" readonly />
-                          <div class="col-12 col-form-label mb-0 py-1">
-                            <div class="checkbox-inline">
-                              <label class="checkbox checkbox-success">
-                              <input type="checkbox" name="text_checkbox_date_expiration_{{$ObjectSuffix}}" id="text_checkbox_date_expiration_{{$ObjectSuffix}}" />
-                              <span></span> No expiration date. </label>
-                            </div>
-                          </div>
+                        <div class="col-lg-6 col-md-12">
+                          <label class="col-form-label" for="text_control_number_{{$ObjectSuffix}}"> ARCHIVE NUMBER </label>
+                          <input type="text" value="< AUTO >" class="form-control" id="text_control_number_{{$ObjectSuffix}}" disabled />
                         </div>
                       </div>
-                    </div>
-                    <div class="col-lg-6 col-md-12">
+                     
                       <div class="form-group row mb-1">
-                        <div class="col-12">
-                          <label class="col-form-label" for="text_subject_{{$ObjectSuffix}}"> SUBJECT <span style="color:red;"> *</span></label>
-                          <input type="text" name="text_subject_{{$ObjectSuffix}}" class="form-control" maxlength="120" id="text_subject_{{$ObjectSuffix}}"/>
-                        </div>
                         <div class="col-12">
                           <label class="col-form-label" for="text_submitted_by_{{$ObjectSuffix}}"> SUBMITTED BY <span style="color:red;"> *</span></label>
                           <input type="text" name="text_submitted_by_{{$ObjectSuffix}}" class="form-control" maxlength="80" id="text_submitted_by_{{$ObjectSuffix}}"/>
@@ -154,6 +74,128 @@
                           <textarea name="text_remarks_{{$ObjectSuffix}}" class="form-control" id="text_remarks_{{$ObjectSuffix}}" maxlength="191" rows="5"></textarea>
                         </div>
                       </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="accordion accordion-solid accordion-svg-toggle" id="accordionFileForm_{{$ObjectSuffix}}">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title card-custom-tittle-01" data-toggle="collapse" data-target="#collapseFileForm_{{$ObjectSuffix}}">
+                      <div class="card-label"><i class="fas fa-address-card icon-md"></i> File Information </div>
+                      <span class="svg-icon">
+                        <!--begin::Svg Icon | path:assets/media/svg/icons/Navigation/Angle-double-right.svg-->
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                          <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <polygon points="0 0 24 0 24 24 0 24" />
+                            <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                            <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999)" />
+                          </g>
+                        </svg>
+                        <!--end::Svg Icon-->
+                      </span>
+                    </div>
+                  </div>
+                  <div class="collapse show" id="collapseFileForm_{{$ObjectSuffix}}" data-parent="#accordionFileForm_{{$ObjectSuffix}}">
+                    <div class="card-body">
+                      <div class="form-group row mb-1">
+                        <div class="col-12">
+                          <label class="col-form-label" for="text_subject_{{$ObjectSuffix}}"> SUBJECT <span style="color:red;"> *</span></label>
+                          <input type="text" name="text_subject_{{$ObjectSuffix}}" class="form-control" maxlength="120" id="text_subject_{{$ObjectSuffix}}"/>
+                        </div>
+                      </div>
+                      <div class="form-group row mb-1">
+                        <div class="col-lg-6 col-md-12">
+                          <div class="form-group row mb-1">
+                            <div class="col-12">
+                              <label class="col-form-label" for="text_reference_number_{{$ObjectSuffix}}"> REFERENCE NUMBER <span style="color:red;"> *</span></label>
+                              <input type="text" name="text_reference_number_{{$ObjectSuffix}}" class="form-control" id="text_reference_number_{{$ObjectSuffix}}" maxlength="30" />
+                            </div>
+                            <div class="col-12">
+                              <label class="col-form-label" for="text_memo_date_{{$ObjectSuffix}}"> REFERENCE DATE <span style="color:red;"> *</span></label>
+                              <input type="text" name="text_memo_date_{{$ObjectSuffix}}" class="form-control" placeholder="Month/Day/Year" id="text_memo_date_{{$ObjectSuffix}}" readonly/>
+                            </div>
+                            <div class="col-12">
+                              <label class="col-form-label" for="text_date_effectivity_{{$ObjectSuffix}}"> DATE EFFECTIVITY <span style="color:red;"> *</span></label>
+                              <input type="text" name="text_date_effectivity_{{$ObjectSuffix}}" class="form-control" placeholder="Month/Day/Year" id="text_date_effectivity_{{$ObjectSuffix}}" readonly/>
+                            </div>
+                            <div class="col-12">
+                              <label class="col-form-label" for="text_date_expiration_{{$ObjectSuffix}}"> DATE EXPIRATION <span style="color:red;"> *</span></label>
+                              <input type="text" name="text_date_expiration_{{$ObjectSuffix}}" class="form-control" placeholder="Month/Day/Year" id="text_date_expiration_{{$ObjectSuffix}}" readonly />
+                              <div class="col-12 col-form-label mb-0 py-1">
+                                <div class="checkbox-inline">
+                                  <label class="checkbox checkbox-success">
+                                  <input type="checkbox" name="text_checkbox_date_expiration_{{$ObjectSuffix}}" id="text_checkbox_date_expiration_{{$ObjectSuffix}}" />
+                                  <span></span> No expiration date. </label>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-lg-6 col-md-12">
+                          <div class="form-group row mb-1">
+                            <div class="col-12">
+                              <label class="col-form-label" for="text_reference_source_{{$ObjectSuffix}}"> REFERENCE SOURCE <span style="color:red;"> *</span></label>
+                              <select name="text_reference_source_{{$ObjectSuffix}}" class="form-control" id="text_reference_source_{{$ObjectSuffix}}">
+                                <option value="" disabled selected> --Select branch-- </option>
+                              </select>
+                            </div>
+                            <div class="col-12">
+                              <label class="col-form-label" for="text_category_{{$ObjectSuffix}}"> CATEGORY <span style="color:red;"> *</span></label>
+                              <select name="text_category_{{$ObjectSuffix}}" class="form-control select2-container input-lg step2-select" id="text_category_{{$ObjectSuffix}}">
+                                <option value="" disabled selected> --Select branch-- </option>
+                              </select>
+                            </div>
+                            <div class="col-12">
+                              <label class="col-form-label" for="text_file_visibility_{{$ObjectSuffix}}"> FILE VISIBILITY <span style="color:red;"> *</span></label>
+                              <select name="text_file_visibility_{{$ObjectSuffix}}" class="form-control" id="text_file_visibility_{{$ObjectSuffix}}">
+                                <option value="" disabled selected> --Select Visibility-- </option>
+                                <option> PUBLIC </option>
+                                <option> PRIVATE </option>
+                              </select>
+                            </div>
+                            <div class="col-12">
+                              <label class="col-form-label" for="text_location_{{$ObjectSuffix}}"> LOCATION <span style="color:red;"> *</span></label>
+                              <select name="text_location_{{$ObjectSuffix}}" class="form-control" id="text_location_{{$ObjectSuffix}}">
+                                <option value="" disabled selected> --Select location-- </option>
+                              </select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7 col-md-12">
+          <div class="row">
+            <div class="col-12">
+              <div class="accordion accordion-solid accordion-svg-toggle" id="accordionBranchForm_{{$ObjectSuffix}}">
+                <div class="card">
+                  <div class="card-header">
+                    <div class="card-title card-custom-tittle-01" data-toggle="collapse" data-target="#collapseBranchForm_{{$ObjectSuffix}}">
+                      <div class="card-label"><i class="fas fa-address-card icon-md"></i> Branches </div>
+                      <span class="svg-icon">
+                        <!--begin::Svg Icon | path:assets/media/svg/icons/Navigation/Angle-double-right.svg-->
+                        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
+                          <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                            <polygon points="0 0 24 0 24 24 0 24" />
+                            <path d="M12.2928955,6.70710318 C11.9023712,6.31657888 11.9023712,5.68341391 12.2928955,5.29288961 C12.6834198,4.90236532 13.3165848,4.90236532 13.7071091,5.29288961 L19.7071091,11.2928896 C20.085688,11.6714686 20.0989336,12.281055 19.7371564,12.675721 L14.2371564,18.675721 C13.863964,19.08284 13.2313966,19.1103429 12.8242777,18.7371505 C12.4171587,18.3639581 12.3896557,17.7313908 12.7628481,17.3242718 L17.6158645,12.0300721 L12.2928955,6.70710318 Z" fill="#000000" fill-rule="nonzero" />
+                            <path d="M3.70710678,15.7071068 C3.31658249,16.0976311 2.68341751,16.0976311 2.29289322,15.7071068 C1.90236893,15.3165825 1.90236893,14.6834175 2.29289322,14.2928932 L8.29289322,8.29289322 C8.67147216,7.91431428 9.28105859,7.90106866 9.67572463,8.26284586 L15.6757246,13.7628459 C16.0828436,14.1360383 16.1103465,14.7686056 15.7371541,15.1757246 C15.3639617,15.5828436 14.7313944,15.6103465 14.3242754,15.2371541 L9.03007575,10.3841378 L3.70710678,15.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="0.3" transform="translate(9.000003, 11.999999) rotate(-270.000000) translate(-9.000003, -11.999999)" />
+                          </g>
+                        </svg>
+                        <!--end::Svg Icon-->
+                      </span>
+                    </div>
+                  </div>
+                  <div class="collapse show" id="collapseBranchForm_{{$ObjectSuffix}}" data-parent="#accordionBranchForm_{{$ObjectSuffix}}">
+                    <div class="card-body">
+                      <table class="table table-bordered table-head-custom table-checkable table-hover dataTable dtr-inline" id="table_document_types_{{$ObjectSuffix}}" style="width:100%">
                     </div>
                   </div>
                 </div>
@@ -175,6 +217,8 @@
     // ----------------------------------------------------------------------------------------------
     let ObjectSuffix;
     let CSRF_token;
+
+    let dt_documents;
 
     let document_entry_form;
 
@@ -260,7 +304,28 @@
         startDate: (startDate) ? startDate.format('MM/DD/Y') : startDate,
         endDate: (endDate) ? endDate.format('MM/DD/Y') : endDate 
       });
-    }
+    };
+
+    let pfn_data_table = async (table_name, columns, columnDefs) => {
+      return $(table_name).DataTable({
+        dom: 'Blfrtip',
+        buttons: ['selectAll', 'selectNone'],
+        responsive: false,
+        Destroy:true,
+        paging: false,
+        searching: false,
+        scrollX: true,
+        pageLength: 50,
+        lengthMenu: [[5,30,50,100,250,500,-1], [5,30,50,100,250,500,"All"]],
+        order: [[1,'asc']],
+        columns: columns,
+        columnDefs: columnDefs,
+        select: {
+          style: 'multi',
+          selector: 'td:first-child'
+        }
+      });
+    };
 
     let pfn_api = async function (link, pdata = null) {
       return await axios(link, {
@@ -349,33 +414,7 @@
           });
         });
 
-        
-
-
-        
-
-
-        // pfn_api(`{{ route('z011.branches', 1513) }}`).then( response => {
-        // });
-        // jQuery(`#send_file_${ObjectSuffix}`).click(function(e){
-        //   pfn_api(`{{ route('z011.attached_branches') }}`, {
-        //     file_id: 1514,
-        //     branches: ['G007','G008','D001','D014','G012']
-        //     // branches: ['G007','G008','D001','D014','G012','G010','G011','E019']
-        //   }).then( response => {
-        //     console.log(response.data.data);
-        //   });
-        // });
-
-
-
-
-
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
-        jQuery("#text_branch_" + ObjectSuffix).on("change", function(e){
-          jQuery("#text_business_unit_" + ObjectSuffix).val($(this).find(':selected').attr('data-descr'));
-        });
-
         jQuery("#text_checkbox_date_expiration_" + ObjectSuffix).on("change", function(e){
           if(jQuery('#text_checkbox_date_expiration_{{$ObjectSuffix}}').is(":checked")) {
             jQuery("#text_date_expiration_" + ObjectSuffix).val(null).prop('readonly', false).prop('disabled', true );
@@ -400,27 +439,31 @@
         await pfn_init_select2([
           {input_id: `#text_file_visibility_${ObjectSuffix}`, place_holder: "Select Visibility"},
           {input_id: `#text_category_${ObjectSuffix}`, place_holder: "Select Category"},
-          {input_id: `#text_branch_${ObjectSuffix}`, place_holder: "Select Branch"},
           {input_id: `#text_reference_source_${ObjectSuffix}`, place_holder: "Select Reference Source"},
           {input_id: `#text_location_${ObjectSuffix}`, place_holder: "Select Location"}
         ]);
 
         // +++++ init tables +++++++++++++++++++++++++++++++++++
+        await page_code.init_data_tables();
 
         // +++++ init modals +++++++++++++++++++++++++++++++++++
 
         // +++++ Set Default value +++++++++++++++++++++++++++++
-        await get_data_api_companies().then( response => {
-          $(`#text_branch_${ObjectSuffix}`).html("");
-          let current_text = "<option> </option>";
+        await get_data_api_companies().then( async response => {
+          let arr_branches = [];
           $(response.data.data).each(function( index, value ) {
-            current_text = current_text + `<optgroup label=" ${value.business_unit.bu_code_alpha} - ${value.name}">`;
             $(value.branches).each(function( index, value2 ) {
-              current_text = current_text + `<option value="${value2.new_bchdept_code}" data-descr="${value.business_unit.name}"> [ ${value2.new_bchdept_code} ] ${value2.name} </option>`;
+              arr_branches.push({
+                id: value2.id,
+                branch: value2.name,
+                store_code: value2.new_bchdept_code,
+                bu: value.business_unit.name,
+                bu_code: value.business_unit.bu_code_alpha,
+                company: value.name
+              });
             });
-            current_text = current_text + "</optgroup>";
           }); 
-          $(`#text_branch_${ObjectSuffix}`).append(current_text);
+          await page_code.fill_data_table_documents(arr_branches);
         });
 
         await get_data_api_document_categories().then( response => {
@@ -471,9 +514,39 @@
       },
 
       // -------------------------------------------------------------------------------------
-      // -- INIT DATA TABLES -----------------------------------------------------------------
+      // -- DATA TABLES ----------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
+      init_data_tables : async function() {
+        let columns_documents = [
+          { data: null, defaultContent: "" },
+          { data: "store_code", title: "<b> STORED CODE </b>"},
+          { data: "company", title: "<b> BU - COMPANY NAME </b>"},
+          { data: "id", title: "<b> ID </b>"}
+        ];
+        let columnDefs_documents = [
+          { targets: [0], searchable: false, orderable: false, className: 'select-checkbox'},
+          { targets: [1], className: "text-nowrap text-left",
+            render: function (data, type, row, meta) { return `[${data}] ${row.branch}`; }
+          },
+          { targets: [2], className: "text-nowrap text-left",
+            render: function (data, type, row, meta) { return ` <span data-toggle="tooltip" title="${row.bu}">[${row.bu_code}]</span> ${data}`; }
+          },
+          { targets: [3], className: "text-nowrap text-left" }
+        ];
+        dt_documents = await pfn_data_table(`#table_document_types_${ObjectSuffix}`, columns_documents, columnDefs_documents);
+        dt_documents.columns.adjust().draw();
+      },
 
+      fill_data_table_documents: async (pData) => {
+        dt_documents.search('').columns().search('').clear().draw();
+        dt_documents.rows.add(pData).draw(true);
+      },
+
+      get_selected_branches:async function(){
+        let data = [], selectedIds = dt_documents.rows('.selected').data();
+        $.each( selectedIds, function( index, value ) { data.push(value); });
+        return data;
+      },
 
       // -------------------------------------------------------------------------------------
       // -- MODALS ---------------------------------------------------------------------------
@@ -532,7 +605,6 @@
             jQuery("#text_control_number_" + ObjectSuffix).val(res_data.control_no);
             jQuery("#text_file_visibility_" + ObjectSuffix).val(res_data.file_visibility).trigger('change');
             jQuery("#text_category_" + ObjectSuffix).val(res_data.category_code).trigger('change');
-            jQuery("#text_branch_" + ObjectSuffix).val(res_data.new_bchdept_code).trigger('change');
             jQuery("#text_reference_source_" + ObjectSuffix).val(res_data.ref_type_id).trigger('change');
             jQuery("#text_reference_number_" + ObjectSuffix).val(res_data.ref_no);
             jQuery("#text_location_" + ObjectSuffix).val(res_data.file_location_id).trigger('change');
@@ -567,7 +639,6 @@
             entry_control_number = jQuery("#text_control_number_" + ObjectSuffix).val();
             entry_file_visibility = jQuery("#text_file_visibility_" + ObjectSuffix).val();
             entry_category = jQuery("#text_category_" + ObjectSuffix).val();
-            entry_branch = jQuery("#text_branch_" + ObjectSuffix).val();
             entry_reference_source = jQuery("#text_reference_source_" + ObjectSuffix).val();
             entry_reference_number = jQuery("#text_reference_number_" + ObjectSuffix).val();
             entry_location = jQuery("#text_location_" + ObjectSuffix).val();
@@ -577,7 +648,12 @@
             entry_date_expiration = ((jQuery("#text_date_expiration_" + ObjectSuffix).val())?'"'+moment(jQuery("#text_date_expiration_" + ObjectSuffix).val()).format('Y-MM-DD')+'"':null);
             entry_remarks = jQuery("#text_remarks_" + ObjectSuffix).val();
             entry_submitted_by = jQuery("#text_submitted_by_" + ObjectSuffix).val();
-              
+
+            let entry_branch;
+            await page_code.get_selected_branches().then( response => {
+              entry_branch = response;
+            });
+            
             if (result.isConfirmed) {
               await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
                 method: "post",
@@ -599,7 +675,7 @@
                       date_effectivity: "`+moment(entry_date_effectivity).format('Y-MM-DD')+`"
                       date_expiration: `+entry_date_expiration+`
                       category_id: "`+entry_category+`"
-                      branch_code: "`+entry_branch+`"
+                      branch_code: "`+entry_branch[0].store_code+`"
                       remarks: "`+entry_remarks+`"
                       submitted_by: "`+entry_submitted_by+`"
                     ) {
@@ -607,14 +683,21 @@
                     }
                   }`
                 })
-              }).then( (response) => {
+              }).then( async response => {
                 if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
                 else {
+                  let store_codes = [];
                   console.log(response.data.data.HO_Archive_Document_Create[0].ID);
-                  // pfn_api(`{{ route('z011.attached_branches') }}`, response.data.data.HO_Archive_Document_Create[0].ID);
+
+                  $.each(entry_branch, function( index, value ) { store_codes.push( value.store_code ); });
+
+                  await pfn_api(`{{ route('z011.attached_branches') }}`, {
+                    file_id: response.data.data.HO_Archive_Document_Create[0].ID,
+                    branches: store_codes
+                  })
+                  await page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
                 }
 
-                // else page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
               }).catch(error => { console.log(error); });
             } else if (result.isDenied) {
               Swal.fire('Transaction NOT saved!', '', 'info')
@@ -636,7 +719,6 @@
           entry_control_number = jQuery("#text_control_number_" + ObjectSuffix).val();
           entry_file_visibility = jQuery("#text_file_visibility_" + ObjectSuffix).val();
           entry_category = jQuery("#text_category_" + ObjectSuffix).val();
-          entry_branch = jQuery("#text_branch_" + ObjectSuffix).val();
           entry_reference_source = jQuery("#text_reference_source_" + ObjectSuffix).val();
           entry_reference_number = jQuery("#text_reference_number_" + ObjectSuffix).val();
           entry_location = jQuery("#text_location_" + ObjectSuffix).val();
@@ -692,7 +774,6 @@
         jQuery(`#text_control_number_${ObjectSuffix}`).prop('disabled', disabled);
         jQuery(`#text_file_visibility_${ObjectSuffix}`).prop('disabled', disabled);
         jQuery(`#text_category_${ObjectSuffix}`).prop('disabled', disabled);
-        jQuery(`#text_branch_${ObjectSuffix}`).prop('disabled', disabled);
         jQuery(`#text_reference_source_${ObjectSuffix}`).prop('disabled', disabled);
         jQuery(`#text_reference_number_${ObjectSuffix}`).prop('disabled', disabled);
         jQuery(`#text_location_${ObjectSuffix}`).prop('disabled', disabled);
@@ -751,20 +832,6 @@
                 }
               },
               text_category_{{$ObjectSuffix}}: {
-                validators: {
-                  notEmpty: {
-                    message: 'This field is required.'
-                  }
-                }
-              },
-              text_business_unit_{{$ObjectSuffix}}: {
-                validators: {
-                  notEmpty: {
-                    message: 'This field is required.'
-                  }
-                }
-              },
-              text_branch_{{$ObjectSuffix}}: {
                 validators: {
                   notEmpty: {
                     message: 'This field is required.'

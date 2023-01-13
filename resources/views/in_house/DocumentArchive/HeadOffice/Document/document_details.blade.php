@@ -95,41 +95,19 @@
                       </div>
                     </div>
                     <div class="form-group row mb-1">
-                      <div class="col-lg-6 col-12">
-                        <label class="col-form-label" for="text_category_{{$ObjectSuffix}}"> CATEGORY </label>
-                        <input type="text" class="form-control" id="text_category_{{$ObjectSuffix}}" disabled />
-                      </div>
-                      <div class="col-lg-6 col-12">
-                        <label class="col-form-label" for="text_file_visibility_{{$ObjectSuffix}}"> FILE VISIBILITY </label>
-                        <input type="text" class="form-control" id="text_file_visibility_{{$ObjectSuffix}}" disabled />
-                      </div>
-                    </div>
-                    <div class="form-group row mb-1">
                       <div class="col-12">
-                        <label class="col-form-label" for="text_business_unit_{{$ObjectSuffix}}"> BUSINESS UNIT </label>
-                        <input type="text" class="form-control" id="text_business_unit_{{$ObjectSuffix}}" disabled />
+                        <label class="col-form-label" for="text_subject_{{$ObjectSuffix}}"> SUBJECT </label>
+                        <input type="text" class="form-control" id="text_subject_{{$ObjectSuffix}}" disabled />
                       </div>
                     </div>
                     <div class="form-group row mb-1">
-                      <div class="col-12">
-                        <label class="col-form-label" for="text_branch_{{$ObjectSuffix}}"> BRANCH </label>
-                        <input type="text" class="form-control" id="text_branch_{{$ObjectSuffix}}" disabled />
-                      </div>
-                    </div>
-                    <div class="form-group row mb-1">
-                      <div class="col-lg-6 col-12">
-                        <label class="col-form-label" for="text_reference_source_{{$ObjectSuffix}}"> REFERENCE SOURCE </label>
-                        <input type="text" class="form-control" id="text_reference_source_{{$ObjectSuffix}}" disabled />
-                      </div>
                       <div class="col-lg-6 col-12">
                         <label class="col-form-label" for="text_reference_number_{{$ObjectSuffix}}"> REFERENCE NUMBER </label>
                         <input type="text" class="form-control" id="text_reference_number_{{$ObjectSuffix}}" disabled />
                       </div>
-                    </div>
-                    <div class="form-group row mb-1">
-                      <div class="col-12">
-                        <label class="col-form-label" for="text_location_{{$ObjectSuffix}}"> LOCATION </label>
-                        <input type="text" class="form-control" id="text_location_{{$ObjectSuffix}}" disabled />
+                      <div class="col-lg-6 col-12">
+                        <label class="col-form-label" for="text_reference_source_{{$ObjectSuffix}}"> REFERENCE SOURCE </label>
+                        <input type="text" class="form-control" id="text_reference_source_{{$ObjectSuffix}}" disabled />
                       </div>
                     </div>
                     <div class="form-group row mb-1">
@@ -138,8 +116,8 @@
                         <input type="text" class="form-control" id="text_memo_date_{{$ObjectSuffix}}" disabled/>
                       </div>
                       <div class="col-lg-6 col-12">
-                        <label class="col-form-label" for="text_subject_{{$ObjectSuffix}}"> SUBJECT </label>
-                        <input type="text" class="form-control" id="text_subject_{{$ObjectSuffix}}" disabled />
+                        <label class="col-form-label" for="text_category_{{$ObjectSuffix}}"> CATEGORY </label>
+                        <input type="text" class="form-control" id="text_category_{{$ObjectSuffix}}" disabled />
                       </div>
                     </div>
                     <div class="form-group row mb-1">
@@ -148,8 +126,18 @@
                         <input type="text" class="form-control"  id="text_date_effectivity_{{$ObjectSuffix}}" disabled/>
                       </div>
                       <div class="col-lg-6 col-12">
+                        <label class="col-form-label" for="text_file_visibility_{{$ObjectSuffix}}"> FILE VISIBILITY </label>
+                        <input type="text" class="form-control" id="text_file_visibility_{{$ObjectSuffix}}" disabled />
+                      </div>
+                    </div>
+                    <div class="form-group row mb-1">
+                      <div class="col-lg-6 col-12">
                         <label class="col-form-label" for="text_date_expiration_{{$ObjectSuffix}}"> DATE EXPIRATION </label>
                         <input type="text" class="form-control" id="text_date_expiration_{{$ObjectSuffix}}" disabled/>
+                      </div>
+                      <div class="col-lg-6 col-12">
+                        <label class="col-form-label" for="text_location_{{$ObjectSuffix}}"> LOCATION </label>
+                        <input type="text" class="form-control" id="text_location_{{$ObjectSuffix}}" disabled />
                       </div>
                     </div>
                     <div class="form-group row">
@@ -162,6 +150,13 @@
                         <input type="text" class="form-control" id="text_ramarks_{{$ObjectSuffix}}" disabled />
                       </div>
                     </div>
+                    <div class="form-group row">
+                      <div class="col-12">
+                        <label class="col-form-label" for="text_branches_{{$ObjectSuffix}}"> BRANCHES </label>
+                        <ul id="text_branches_{{$ObjectSuffix}}"></ul>
+                      </div>
+                    </div>
+
                   </div>
                 </div>
               </div>
@@ -326,12 +321,21 @@
     let validate_deactivation;
     let validate_upload_file;
 
+    let pfn_api = async function (link, pdata = null) {
+      return await axios(link, {
+        method: "post",
+        headers: { 'Content-type': 'application/json', 'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}` },
+        data: JSON.stringify(pdata)
+      });
+    };
+
+
     // ----------------------------------------------------------------------------------------------
     // -- (End of) Namespace Global Variable
     // ----------------------------------------------------------------------------------------------
 
     return{
-      init:function(pObjectSuffix,pCSRF_token,pDocument_id){
+      init: async function(pObjectSuffix,pCSRF_token,pDocument_id){
         ObjectSuffix = pObjectSuffix;
         CSRF_token = pCSRF_token;
         document_id = pDocument_id
@@ -347,6 +351,15 @@
         index_document_details.get_data_document_details(document_id).then( function () {
           index_document_details.get_data_document_history(pDocument_id);
         });
+
+        await pfn_api(`{{route('z011.branches', $document_id)}}`).then( response => {
+          console.log(response.data.data);
+          $.each(response.data.data, (index, value) => {
+            jQuery(`#text_branches_${ObjectSuffix}`).append(`<li> [${value.bu_code_alpha}] - ${value.company}, ${value.new_bchdept_code} - ${value.name}</li>`);
+          });
+
+        });
+
         index_document_details.validate_deactivation_form();
         index_document_details.validate_upload_file_form();
 
