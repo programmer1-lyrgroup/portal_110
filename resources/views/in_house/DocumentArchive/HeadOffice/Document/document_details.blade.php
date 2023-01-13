@@ -152,11 +152,10 @@
                     </div>
                     <div class="form-group row">
                       <div class="col-12">
-                        <label class="col-form-label" for="text_branches_{{$ObjectSuffix}}"> BRANCHES </label>
-                        <ul id="text_branches_{{$ObjectSuffix}}"></ul>
+                        <label class="col-form-label" for="text_branch_{{$ObjectSuffix}}"> SOURCE OF DOCUMENT </label>
+                        <input type="text" class="form-control" id="text_branch_{{$ObjectSuffix}}" disabled />
                       </div>
                     </div>
-
                   </div>
                 </div>
               </div>
@@ -207,7 +206,7 @@
             <div class="accordion accordion-solid accordion-svg-toggle" id="card_HO_document_history_{{$ObjectSuffix}}">
               <div class="card">
                 <div class="card-header">
-                  <div class="card-title card-custom-tittle-01" data-toggle="collapse" data-target="#collapse_HO_document_history__{{$ObjectSuffix}}">
+                  <div class="card-title card-custom-tittle-01" data-toggle="collapse" data-target="#collapse_HO_document_history_{{$ObjectSuffix}}">
                     <div class="card-label"><i class="fas fa-address-card icon-md"></i> HISTORY </div>
                     <span class="svg-icon">
                       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24px" height="24px" viewBox="0 0 24 24" version="1.1">
@@ -220,13 +219,14 @@
                     </span>
                   </div>
                 </div>
-                <div class="collapse show" id="collapse_HO_document_history__{{$ObjectSuffix}}" data-parent="#card_HO_document_history_{{$ObjectSuffix}}">
+                <div class="collapse show" id="collapse_HO_document_history_{{$ObjectSuffix}}" data-parent="#card_HO_document_history_{{$ObjectSuffix}}">
                   <div class="card-body">
                     <div class="timeline timeline-1" id="div_document_history_{{$ObjectSuffix}}">
                       <div class="ml-0 timeline-sep bg-primary-opacity-20 border"></div>
                     </div>
                   </div>
                 </div>
+              </div>
             </div>
           </div>
         </div>
@@ -352,14 +352,6 @@
           index_document_details.get_data_document_history(pDocument_id);
         });
 
-        await pfn_api(`{{route('z011.branches', $document_id)}}`).then( response => {
-          console.log(response.data.data);
-          $.each(response.data.data, (index, value) => {
-            jQuery(`#text_branches_${ObjectSuffix}`).append(`<li> [${value.bu_code_alpha}] - ${value.company}, ${value.new_bchdept_code} - ${value.name}</li>`);
-          });
-
-        });
-
         index_document_details.validate_deactivation_form();
         index_document_details.validate_upload_file_form();
 
@@ -445,7 +437,7 @@
           },
           data: JSON.stringify({
             query: `query{
-              HO_Archive_Document_Get(ho_document_id: `+pDocument_id+`) {
+              HO_Archive_Document_Get(ho_document_id: ${pDocument_id}) {
                 ho_document_id
                 archive_no
                 control_no
@@ -512,12 +504,12 @@
                 jQuery("#div_modal_updload_file_form_" + ObjectSuffix).modal('toggle');
               }
 
-              $('#div_content_status_' + ObjectSuffix).append(`
+              $(`#div_content_status_${ObjectSuffix}`).append(`
                 <ul class="list-unstyled mt-6">
                   <li> Requirements to activate this document:
                     <ul>
-                      <li><i class="`+status_icon_date_effective+`"></i> Date Effective. </li>
-                      <li><i class="`+status_icon_has_file+`"></i> Atleast one file attached. </li>
+                      <li><i class="${status_icon_date_effective}"></i> Date Effective. </li>
+                      <li><i class="${status_icon_has_file}"></i> Atleast one file attached. </li>
                     </ul>
                   </li>
                 </ul>
@@ -527,8 +519,8 @@
               status_bg_color = 'bg-light-success';
               status_text_color = 'text-success';
 
-              jQuery("#button_header_deactivate_" + ObjectSuffix).show();
-              jQuery('#div_content_status_' + ObjectSuffix).append(`
+              jQuery(`#button_header_deactivate_${ObjectSuffix}`).show();
+              jQuery(`#div_content_status_${ObjectSuffix}`).append(`
                 <button type="button" class="btn btn-primary font-weight-bold my-4 px-6 py-2" id="button_modal_upload_file_form_{{$ObjectSuffix}}">
                   Upload Additional File
                 </button>

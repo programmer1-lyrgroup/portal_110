@@ -34,24 +34,4 @@ class File extends Model
    */
   protected $fillable = [
   ];
-
-  /**
-   * The Branch model.
-   *
-   * @var string
-   */
-  protected static $branchModel = Branch::class;
-
-  /**
-   * Returns the branches relationship.
-   *
-   * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-   */
-  public function branches(): BelongsToMany
-  {
-    return $this->belongsToMany(static::$branchModel, 'z011_file_archives.branch_file', 'file_id', 'branch_id')
-                ->withTimestamps()
-                ->using('App\Models\FileArchive\BranchFile')
-                ->orderBy('branch_file.created_at','desc');
-  }
 }

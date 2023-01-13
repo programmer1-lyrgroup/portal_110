@@ -22,7 +22,6 @@ Route::get('/phpmyinfo', function () {
     phpinfo();
 });
 
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -251,8 +250,6 @@ Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 
 // START [ z011 ] DOCUMENT ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Route::post('/z011/attached_branches', [FileArchive\FileController::class, 'attach_branches'])->name('z011.attached_branches');
-Route::post('/z011/branches/{file_id}', [FileArchive\FileController::class, 'branches'])->name('z011.branches');
 
 // **************************************************************************************************************************
 // END > [ z011 ] DOCUMENT ARCHIVE
