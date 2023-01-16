@@ -20,6 +20,9 @@
       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="save_form_{{$ObjectSuffix}}">
         <i class="icon icon-md flaticon-interface-1"></i> Save Document
       </button>
+      <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="open_preview_{{$ObjectSuffix}}">
+        <i class="icon icon-md flaticon-interface-1"></i> Open Preview
+      </button>
       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="update_form_{{$ObjectSuffix}}">
         <i class="icon icon-md flaticon-interface-1"></i> Update Document
       </button>
@@ -338,13 +341,13 @@
 
         if (!(!document_id || !document_id.trim())) {
           page_code.get_data_document_details(document_id);
-          jQuery("#update_form_" + ObjectSuffix).prop('disabled', false).show();
+          $("#update_form_" + ObjectSuffix).prop('disabled', false).show();
         } else {
-          jQuery("#save_form_" + ObjectSuffix).prop('disabled', false).show();
+          $("#save_form_" + ObjectSuffix).prop('disabled', false).show();
         }
         
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
-        jQuery(`#save_form_${ObjectSuffix}`).click(function(e){
+        $(`#save_form_${ObjectSuffix}`).click(function(e){
           document_entry_form.validate().then( function (response) {
             if(response === 'Valid') {
               page_code.save_CreateRU_data().then( function () {
@@ -356,7 +359,89 @@
           });
         });
 
-        jQuery("#button_header_discard_{{$ObjectSuffix}}").click( async function (e) {
+
+
+
+
+        $(`#open_preview_${ObjectSuffix}`).click(function(e){
+
+          Swal.fire({
+              html: `
+                <div class="border border-danger">
+                  <table style="width: 100%; padding-top: 95px; font-family: verdana,arial,sans-serif;">
+                    <tr>
+                      <td style="width: 80%; font-size: 11px; text-transform: uppercase;">  </td>
+                      <td style="width: 20%; font-size: 11px; text-transform: uppercase;"> reference_number </td>
+                    </tr>
+                  </table>
+                  <table style="width: 100%; padding-top: 55px; font-family: verdana,arial,sans-serif;">
+                    <tr>
+                      <td style="width: 15%; font-size: 11px;"> DOCUMENT NAME: </td>
+                      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> MONTHLY BRANCH DOCUMENT </td>
+                      <td style="width: 15%; font-size: 11px; padding-left: 15px;"> DEPARTMENT: </td>
+                      <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> DOCUMENT ARCHIVE </td>
+                    </tr>
+                    <tr>
+                      <td style="width: 15%; font-size: 11px;"> BU CODE: </td>
+                      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> sadfsdf </td>
+                      <td style="width: 15%; font-size: 11px; padding-left: 15px;"> PREPARED BY: </td>
+                      <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> received_by </td>
+                    </tr>
+                    <tr>
+                      <td style="width: 15%; font-size: 11px;"> COMPANY CODE: </td>
+                      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> asdsada </td>
+                      <td style="width: 15%; font-size: 11px; padding-left: 15px;"> RECEIVED FROM: </td>
+                      <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> submitted_by </td>
+                    </tr>
+                    <tr>
+                      <td style="width: 15%; font-size: 11px;"> STORE CODE: </td>
+                      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">fdsasdk k</td>
+                      <td style="width6: 15%; font-size: 11px; padding-left: 15px;"> DATE RECEIVED: </td>
+                      <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> date time </td>
+                    </tr>
+                    <tr>
+                      <td style="width: 15%; font-size: 11px;"> LOCATION: </td>
+                      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> location </td>
+                      <td style="width: 15%; font-size: 11px; padding-left: 15px;"> DOCUMENT DATE: </td>
+                      <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> month_year </td>
+                    </tr>
+                    <tr>
+                      <td style="width: 15%; font-size: 11px;"> REMARKS: </td>
+                      <td style="width: 85%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;" colspan="3"> remarks </td>
+                    </tr>
+                  </table>
+                  <table class="gridtable" style="margin-top: 10px;">
+                    <tr>
+                      <th> NO. </th>
+                      <th> DOCUMENT TYPE </th>
+                      <th> REMARKS </th>
+                    </tr>
+                    <tr>
+                      <td style="width: 3%;"> index + 1 </td>
+                      <td style="width: 55%;"> Description </td>
+                      <td style="width: 42%;"> comment </td>
+                    </tr>
+                  </table>
+                </div>
+              `,  
+              showCancelButton: true,
+              confirmButtonText: "Yes, delete it!",
+              width: '70%'
+          }).then(function(result) {
+            if (result.value) {
+              Swal.fire(
+                "Deleted!",
+                "Your file has been deleted.",
+                "success"
+              )
+            }
+          });
+        });
+
+
+
+
+        $("#button_header_discard_{{$ObjectSuffix}}").click( async function (e) {
           Swal.fire({
             title: 'Do you want to exit with unsave form?',
             showDenyButton: true,
@@ -370,7 +455,7 @@
           })
         });
 
-        jQuery("#update_form_{{$ObjectSuffix}}").click(function(e){
+        $("#update_form_{{$ObjectSuffix}}").click(function(e){
           document_entry_form.validate().then( function (response) {
             if(response === 'Valid') {
               page_code.update_CreateRU_data().then( function () {
@@ -383,11 +468,11 @@
         });
 
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
-        jQuery("#text_checkbox_date_expiration_" + ObjectSuffix).on("change", function(e){
-          if(jQuery('#text_checkbox_date_expiration_{{$ObjectSuffix}}').is(":checked")) {
-            jQuery("#text_date_expiration_" + ObjectSuffix).val(null).prop('readonly', false).prop('disabled', true );
+        $("#text_checkbox_date_expiration_" + ObjectSuffix).on("change", function(e){
+          if($('#text_checkbox_date_expiration_{{$ObjectSuffix}}').is(":checked")) {
+            $("#text_date_expiration_" + ObjectSuffix).val(null).prop('readonly', false).prop('disabled', true );
           } else {
-            jQuery("#text_date_expiration_" + ObjectSuffix).prop('readonly', true).prop('disabled', false );
+            $("#text_date_expiration_" + ObjectSuffix).prop('readonly', true).prop('disabled', false );
           }
         });
       }, // End of init:function()

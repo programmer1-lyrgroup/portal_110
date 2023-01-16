@@ -1,2 +1,4 @@
 /database/back-up/*
 /public/portal-gql-api/*
+/public/tmp/excel/*
+/public/tmp/pdf/*

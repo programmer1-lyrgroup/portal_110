@@ -171,14 +171,14 @@
     let dt_document_types;
 
     let enable_form = async function ( disable = false ) {
-      jQuery("#text_transaction_rr_number_" + ObjectSuffix ).prop('disabled', disable);
-      jQuery("#text_transaction_rr_date_" + ObjectSuffix ).prop('disabled', disable).prop('readonly', !disable);
-      jQuery("#text_transaction_submitted_by_" + ObjectSuffix).prop('disabled', disable);
-      jQuery("#text_transaction_remarks_" + ObjectSuffix ).prop('disabled', disable);
-      jQuery(`#text_document_brach_${ObjectSuffix}` ).prop('disabled', disable);
-      jQuery("#text_document_bussiness_unit_" + ObjectSuffix ).prop('disabled', !disable);
-      jQuery("#text_document_month_year_" + ObjectSuffix ).prop('disabled', disable).prop('readonly', !disable);
-      jQuery("#text_document_location_" + ObjectSuffix ).prop('disabled', disable);
+      $("#text_transaction_rr_number_" + ObjectSuffix ).prop('disabled', disable);
+      $("#text_transaction_rr_date_" + ObjectSuffix ).prop('disabled', disable).prop('readonly', !disable);
+      $("#text_transaction_submitted_by_" + ObjectSuffix).prop('disabled', disable);
+      $("#text_transaction_remarks_" + ObjectSuffix ).prop('disabled', disable);
+      $(`#text_document_brach_${ObjectSuffix}` ).prop('disabled', disable);
+      $("#text_document_bussiness_unit_" + ObjectSuffix ).prop('disabled', !disable);
+      $("#text_document_month_year_" + ObjectSuffix ).prop('disabled', disable).prop('readonly', !disable);
+      $("#text_document_location_" + ObjectSuffix ).prop('disabled', disable);
     };
 
     let set_form_data = async function () {
@@ -193,16 +193,16 @@
       ];
 
       $.each( list_of_inputs, function( key, value ) {
-        jQuery(value.name + ObjectSuffix).removeClass('is-invalid').val(value.text).maxlength({
+        $(value.name + ObjectSuffix).removeClass('is-invalid').val(value.text).maxlength({
           placement: 'bottom-left',
           warningClass: "label label-success label-rounded label-inline",
           limitReachedClass: "label label-warning label-rounded label-inline"
         });
-        if (value.error_message) jQuery(value.error_message + ObjectSuffix).hide();
+        if (value.error_message) $(value.error_message + ObjectSuffix).hide();
       });
 
-      jQuery(`#text_document_brach_${ObjectSuffix}`).removeClass('is-invalid').val('');
-      jQuery("#text_document_error_brach_" + ObjectSuffix).hide();
+      $(`#text_document_brach_${ObjectSuffix}`).removeClass('is-invalid').val('');
+      $("#text_document_error_brach_" + ObjectSuffix).hide();
       
       incoming_CRU.get_branches().then( response => {
         let bu_comp_code = '', options = '', company_group = 0;
@@ -216,7 +216,7 @@
             options = options + `<optgroup label="[${value.bu_code_alpha}] - (${value.co_code} - ${value.company})">`;
             bu_comp_code = `${value.bu_code_alpha}-${value.co_code}`;
           }
-          options = options + `<option value="${value.new_bchdept_code}" data-descr="${value.business_unit}" bu-code="${value.bu_code}">${value.new_bchdept_code} - ${value.branch_dept}</option>`;
+          options = options + `<option value="${value.new_bchdept_code}" data-descr="${value.business_unit}" bu-code="${value.bu_code}" data-object="${value}">${value.new_bchdept_code} - ${value.branch_dept}</option>`;
         });
         if(company_group==1){
           options = options + '</optgroup>';
@@ -228,20 +228,20 @@
 
     let get_form_data = async function () {
       return {
-        rr_number: jQuery("#text_transaction_rr_number_" + ObjectSuffix ).val(),
-        rr_date: moment(jQuery("#text_transaction_rr_date_" + ObjectSuffix ).val()).format('MM/DD/Y'),
-        submitted_by: jQuery("#text_transaction_submitted_by_" + ObjectSuffix).val(),
-        remarks: jQuery("#text_transaction_remarks_" + ObjectSuffix ).val(),
-        branch_code: jQuery('#text_document_brach_' + ObjectSuffix).val(),
-        month_year: moment(jQuery("#text_document_month_year_" + ObjectSuffix ).val()).format('MM-DD-Y'),
-        location: jQuery("#text_document_location_" + ObjectSuffix ).val(),
+        rr_number: $(`#text_transaction_rr_number_${ObjectSuffix}` ).val(),
+        rr_date: moment($(`#text_transaction_rr_date_${ObjectSuffix}` ).val()).format('MM/DD/Y'),
+        submitted_by: $(`#text_transaction_submitted_by_${ObjectSuffix}`).val(),
+        remarks: $(`#text_transaction_remarks_${ObjectSuffix}` ).val(),
+        branch_code: $(`#text_document_brach_${ObjectSuffix}`).val(),
+        month_year: moment($(`#text_document_month_year_${ObjectSuffix}` ).val()).format('MM-DD-Y'),
+        location: $(`#text_document_location_${ObjectSuffix}` ).val(),
         document_types: incoming_CRU.get_selected_document_types()
       };
     };
 
     let pfn_init_select2 = function (data = []) {
-      jQuery(data).each(function( index, value ) {
-        jQuery(value.input_id).select2({
+      $(data).each(function( index, value ) {
+        $(value.input_id).select2({
           placeholder: value.place_holder,
           allowClear: true,
           dropdownAutoWidth : true,
@@ -292,6 +292,14 @@
       }
     };
 
+    let pfn_api = async function (link, pdata = null) {
+      return await axios(link, {
+        method: "post",
+        headers: { 'Content-type': 'application/json', 'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}` },
+        data: JSON.stringify(pdata)
+      });
+    };
+
     return{
       init:function(pObjectSuffix,pCSRF_token){
         ObjectSuffix = pObjectSuffix;
@@ -300,14 +308,14 @@
         incoming_CRU.initiate_page();
         
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
-        jQuery("#button_save_" + ObjectSuffix).on("click",function() {
+        $("#button_save_" + ObjectSuffix).on("click",function() {
           if (incoming_CRU.validate_data_for_transaction()) incoming_CRU.save_CreateRU_data();
           else Swal.fire({ icon: 'error', title: 'Oops...', text: 'Something went wrong!' });
         });
 
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
-        jQuery(`#text_document_brach_${ObjectSuffix}`).on("change", async function(e){
-          jQuery("#text_document_bussiness_unit_" + ObjectSuffix).val($(this).find(':selected').attr('data-descr'));
+        $(`#text_document_brach_${ObjectSuffix}`).on("change", async function(e){
+          $("#text_document_bussiness_unit_" + ObjectSuffix).val($(this).find(':selected').attr('data-descr'));
           await incoming_CRU.get_business_unit($(this).find(':selected').attr('bu-code')).then( async response => {
             let doctypes = [];
             await $.each(response.doctypes, function( index, value ) {
@@ -321,7 +329,7 @@
           });
         });
 
-        jQuery(`#text_document_month_year_${ObjectSuffix}`).on("change", async function(e){
+        $(`#text_document_month_year_${ObjectSuffix}`).on("change", async function(e){
           console.log('month year');
         incoming_CRU.get_selected_document_types()
 
@@ -452,7 +460,7 @@
       // -- INIT DATES ----------------------------------------------------------------------- 
       // -------------------------------------------------------------------------------------
       init_datepicker : function (pDateId, startDate = null, endDate = null) {
-        jQuery(pDateId).datepicker({
+        $(pDateId).datepicker({
           todayHighlight: true,
           autoclose: true,
           changeMonth: true,
@@ -467,7 +475,7 @@
       },
 
       init_datepicker_month_year : function (pDateId) {
-        jQuery(pDateId).datepicker({
+        $(pDateId).datepicker({
           todayHighlight: true,
           autoclose: true,
           clearBtn: true,
@@ -482,7 +490,7 @@
       // -- MODALS ---------------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
       init_modal : function (pModalId) {
-        jQuery(pModalId).modal({
+        $(pModalId).modal({
           backdrop:"static"
           ,keyboard:true
           ,focus:true
@@ -542,41 +550,88 @@
         return data;
       },
 
-      save_CreateRU_data: function () {
+      save_CreateRU_data: async function () {
+        
+        let transaction_data = await get_form_data();
+        let html_document_types = "";
+
+        $.each( transaction_data.document_types, function( key, value ) {
+          html_document_types = html_document_types + `
+            <tr>
+              <td style="width: 3%;"> 1 </td>
+              <td style="width: 55%;"> ${value.description} </td>
+              <td style="width: 42%;"> ${value.comment} </td>
+            </tr>  
+          `;
+        });
+
         Swal.fire({
-          title: 'Do you want to save this Transaction?',
+          title: 'PLEASE CHECK YOUR TRANSACTION',
+          html: `
+            <div>
+              <table style="width: 100%; padding-top: 55px; font-family: verdana,arial,sans-serif;">
+                <tr>
+                  <td style="width: 15%; font-size: 11px;"> DOCUMENT NAME: </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase; text-alignment: left"> MONTHLY BRANCH DOCUMENT </td>
+                  <td style="width: 15%; font-size: 11px; padding-left: 15px;"> DEPARTMENT: </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> DOCUMENT ARCHIVE </td>
+                </tr>
+                <tr>
+                  <td style="width: 15%; font-size: 11px;"> BU CODE: </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">  </td>
+                  <td style="width: 15%; font-size: 11px; padding-left: 15px;"> PREPARED BY: </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">  </td>
+                </tr>
+                <tr>
+                  <td style="width: 15%; font-size: 11px;"> COMPANY CODE: </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">  </td>
+                  <td style="width: 15%; font-size: 11px; padding-left: 15px;"> RECEIVED FROM: </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.submitted_by} </td>
+                </tr>
+                <tr>
+                  <td style="width: 15%; font-size: 11px;"> STORE CODE: </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.branch_code} </td>
+                  <td style="width6: 15%; font-size: 11px; padding-left: 15px;"> DATE RECEIVED: </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${ moment().format("DD/MM/YYYY") } </td>
+                </tr>
+                <tr>
+                  <td style="width: 15%; font-size: 11px;"> LOCATION: </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.location} </td>
+                  <td style="width: 15%; font-size: 11px; padding-left: 15px;"> DOCUMENT DATE: </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.month_year} </td>
+                </tr>
+                <tr>
+                  <td style="width: 15%; font-size: 11px;"> REMARKS: </td>
+                  <td style="width: 85%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;" colspan="3"> ${transaction_data.remarks} </td>
+                </tr>  
+              </table>
+              <table border="1" style="width: 100%; margin-top: 30px;">
+                <tr>
+                  <th> NO. </th>
+                  <th> DOCUMENT TYPE </th>
+                  <th> REMARKS </th>
+                </tr>
+                ${html_document_types}
+              </table>
+            </div>
+          `,  
+          heightAuto: true,
           showDenyButton: true,
           showCancelButton: false,
-          confirmButtonText: 'Save',
-          denyButtonText: `Cancel`
+          confirmButtonText: 'Yes, Save it!',
+          denyButtonText: `Cancel`,
+          width: '70%'
         }).then( async result => {
           if (result.isConfirmed) {
-            await get_form_data().then( async response => {
-              await axios("{{url('/')}}/audit/archive/transaction/store/tt001", {
-                method: "post",
-                headers: {
-                  'Content-type': 'application/json',
-                  'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
-                },
-                data: JSON.stringify(response)
-              }).then( async response => {
-                console.log(response.data.data.transaction_id);
-                await axios("{{url('/')}}/audit/archive/transaction/receipt", {
-                  method: "post",
-                  headers: {
-                    'Content-type': 'application/json',
-                    'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
-                  },
-                  data: JSON.stringify({
-                    transaction_id: response.data.data.transaction_id
-                  })
-                }).then(response => {
-                  AppUtility.open_window(response.data.data,'emp',CSRF_token);
-                }).catch(error => { console.log(error); });
-
-                incoming_CRU.redirect_to('transactions');
-              }).catch( error => { console.log(error); });
-            });
+            await pfn_api(`{{url('/')}}/audit/archive/transaction/store/tt001`, transaction_data).then( async response => {
+              console.log(response.data.data.transaction_id);
+              await pfn_api(`{{url('/')}}/audit/archive/transaction/receipt`, { 
+                transaction_id: response.data.data.transaction_id
+              }).then(response => {
+                AppUtility.open_window(response.data.data,'emp',CSRF_token);
+              }).catch(error => { console.log(error); });
+              incoming_CRU.redirect_to('transactions');
+            }).catch( error => { console.log(error); });
           } else if (result.isDenied) {
             Swal.fire('Transaction NOT saved!', '', 'info');
           }
@@ -587,70 +642,70 @@
       // -- VALIDATION FUNCTION --------------------------------------------------------------
       // -------------------------------------------------------------------------------------
       validate_data_for_transaction:function(){
-        let rr_number = jQuery("#text_transaction_rr_number_" + ObjectSuffix).val();
-        let rr_date = jQuery("#text_transaction_rr_date_" + ObjectSuffix).val();
-        let branch_code = jQuery(`#text_document_brach_${ObjectSuffix}`).val();
-        let remarks = jQuery("#text_transaction_remarks_" + ObjectSuffix).val();
-        let submitted_by = jQuery("#text_transaction_submitted_by_" + ObjectSuffix).val();
-        let group_location = jQuery("#text_document_location_" + ObjectSuffix).val();
-        let group_month_year = jQuery("#text_document_month_year_" + ObjectSuffix).val();
+        let rr_number = $("#text_transaction_rr_number_" + ObjectSuffix).val();
+        let rr_date = $("#text_transaction_rr_date_" + ObjectSuffix).val();
+        let branch_code = $(`#text_document_brach_${ObjectSuffix}`).val();
+        let remarks = $("#text_transaction_remarks_" + ObjectSuffix).val();
+        let submitted_by = $("#text_transaction_submitted_by_" + ObjectSuffix).val();
+        let group_location = $("#text_document_location_" + ObjectSuffix).val();
+        let group_month_year = $("#text_document_month_year_" + ObjectSuffix).val();
 
         let doctype = incoming_CRU.get_selected_document_types();
 
         if (rr_number && rr_date && branch_code && group_location && group_month_year && submitted_by && doctype.length > 0) return true;
         if (rr_number) {
-          jQuery("#text_transaction_rr_number_" + ObjectSuffix).removeClass('is-invalid');
-          jQuery("#text_transaction_error_rr_number_" + ObjectSuffix).hide();
+          $("#text_transaction_rr_number_" + ObjectSuffix).removeClass('is-invalid');
+          $("#text_transaction_error_rr_number_" + ObjectSuffix).hide();
         } else {
-          jQuery("#text_transaction_rr_number_" + ObjectSuffix).addClass('is-invalid');
-          jQuery("#text_transaction_error_rr_number_" + ObjectSuffix).show();
+          $("#text_transaction_rr_number_" + ObjectSuffix).addClass('is-invalid');
+          $("#text_transaction_error_rr_number_" + ObjectSuffix).show();
         }
         if (rr_date) {
           if (moment(rr_date).isBetween(moment().subtract(5, 'days').format('YYYY-MM-DD'), moment().add(1,'day').format('YYYY-MM-DD'))) {
-            jQuery("#text_transaction_rr_date_" + ObjectSuffix).removeClass('is-invalid');
-            jQuery("#text_transaction_error_rr_date_" + ObjectSuffix).hide();
+            $("#text_transaction_rr_date_" + ObjectSuffix).removeClass('is-invalid');
+            $("#text_transaction_error_rr_date_" + ObjectSuffix).hide();
           } else {
-            jQuery("#text_transaction_rr_date_" + ObjectSuffix).addClass('is-invalid');
-            jQuery("#text_transaction_error_rr_date_" + ObjectSuffix).show();
-            jQuery("#text_transaction_error_rr_date_" + ObjectSuffix).text('Invalid Date!');
+            $("#text_transaction_rr_date_" + ObjectSuffix).addClass('is-invalid');
+            $("#text_transaction_error_rr_date_" + ObjectSuffix).show();
+            $("#text_transaction_error_rr_date_" + ObjectSuffix).text('Invalid Date!');
           }
         } else {
-          jQuery("#text_transaction_rr_date_" + ObjectSuffix).addClass('is-invalid');
-          jQuery("#text_transaction_error_rr_date_" + ObjectSuffix).show();
-          jQuery("#text_transaction_error_rr_date_" + ObjectSuffix).text('This field is required!');
+          $("#text_transaction_rr_date_" + ObjectSuffix).addClass('is-invalid');
+          $("#text_transaction_error_rr_date_" + ObjectSuffix).show();
+          $("#text_transaction_error_rr_date_" + ObjectSuffix).text('This field is required!');
         }
         if (branch_code) {
-          jQuery(`#text_document_brach_${ObjectSuffix}`).removeClass('is-invalid');
-          jQuery("#text_document_error_brach_" + ObjectSuffix).hide();
+          $(`#text_document_brach_${ObjectSuffix}`).removeClass('is-invalid');
+          $("#text_document_error_brach_" + ObjectSuffix).hide();
         } else {
-          jQuery(`#text_document_brach_${ObjectSuffix}`).addClass('is-invalid');
-          jQuery("#text_document_error_brach_" + ObjectSuffix).show();
+          $(`#text_document_brach_${ObjectSuffix}`).addClass('is-invalid');
+          $("#text_document_error_brach_" + ObjectSuffix).show();
         }
         if (group_location) {
-          jQuery("#text_document_location_" + ObjectSuffix).removeClass('is-invalid');
-          jQuery("#text_document_error_location_" + ObjectSuffix).hide();
+          $("#text_document_location_" + ObjectSuffix).removeClass('is-invalid');
+          $("#text_document_error_location_" + ObjectSuffix).hide();
         } else {
-          jQuery("#text_document_location_" + ObjectSuffix).addClass('is-invalid');
-          jQuery("#text_document_error_location_" + ObjectSuffix).show();
+          $("#text_document_location_" + ObjectSuffix).addClass('is-invalid');
+          $("#text_document_error_location_" + ObjectSuffix).show();
         }
         if (group_month_year) {
-          jQuery("#text_document_month_year_" + ObjectSuffix).removeClass('is-invalid');
-          jQuery("#text_document_error_month_year_" + ObjectSuffix).hide();
+          $("#text_document_month_year_" + ObjectSuffix).removeClass('is-invalid');
+          $("#text_document_error_month_year_" + ObjectSuffix).hide();
         } else {
-          jQuery("#text_document_month_year_" + ObjectSuffix).addClass('is-invalid');
-          jQuery("#text_document_error_month_year_" + ObjectSuffix).show();
+          $("#text_document_month_year_" + ObjectSuffix).addClass('is-invalid');
+          $("#text_document_error_month_year_" + ObjectSuffix).show();
         }
         if (submitted_by) {
-          jQuery("#text_transaction_submitted_by_" + ObjectSuffix).removeClass('is-invalid');
-          jQuery("#text_transaction_error_submitted_by_" + ObjectSuffix).hide();
+          $("#text_transaction_submitted_by_" + ObjectSuffix).removeClass('is-invalid');
+          $("#text_transaction_error_submitted_by_" + ObjectSuffix).hide();
         } else {
-          jQuery("#text_transaction_submitted_by_" + ObjectSuffix).addClass('is-invalid');
-          jQuery("#text_transaction_error_submitted_by_" + ObjectSuffix).show();
+          $("#text_transaction_submitted_by_" + ObjectSuffix).addClass('is-invalid');
+          $("#text_transaction_error_submitted_by_" + ObjectSuffix).show();
         }
         if (doctype.length <= 0) {
-          jQuery("#table_document_types_" + ObjectSuffix).addClass('border border-danger');
+          $("#table_document_types_" + ObjectSuffix).addClass('border border-danger');
         } else {
-          jQuery("#table_document_types_" + ObjectSuffix).removeClass('border border-danger');
+          $("#table_document_types_" + ObjectSuffix).removeClass('border border-danger');
         }
 
         return false;
@@ -672,6 +727,6 @@
   incoming_CRU.init("{{ $ObjectSuffix }}","{{csrf_token()}}");
   try{
     document.title = "{{ config('app.project_name') }} | Incoming Document Form ";
-    jQuery("#hidden_page_load").val("incoming_CRU");
+    $("#hidden_page_load").val("incoming_CRU");
   }catch(e){MainApp.alertErrorBasic(e);}
 </script>
