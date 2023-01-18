@@ -237,6 +237,9 @@ Route::post('/z009/systems', [SystemManagement\SystemController::class, 'index']
 // START [ z010 ] DOCUMENT ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+Route::get('/z010/documents/export_excel', [DocumentArchive\Audit\GroupController::class, 'export'])->name('z010.documents.export_excel');
+Route::get('/z010/documents/export_excel_view', [DocumentArchive\Audit\GroupController::class, 'export_view'])->name('z010.documents.export_excel_view');
+
 Route::post('/z010/locations', [DocumentArchive\LocationController::class, 'index'])->name('z010.locations');
 Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 'store'])->name('z010.location.store');
 

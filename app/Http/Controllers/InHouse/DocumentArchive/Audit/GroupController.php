@@ -8,10 +8,13 @@ use Illuminate\Http\Request;
 use App\External\HTMLObjectSuffix;
 use App\Models\Application\File\CustomerModel;
 
+use App\Exports\z010\DocumentsExport;
+
 use App\Models\DocumentArchive\Audit\GroupModel;
 
 use Carbon\Carbon;
 use Auth;
+use Excel;
 
 class GroupController extends Controller
 {
@@ -102,6 +105,33 @@ class GroupController extends Controller
     } else {
       return response()->json(['Level'=>"Error",'Message'=>'Bad Access!']);
     }
+  }
+
+  public function export() 
+  {
+    return Excel::download(new DocumentsExport, 'document_archive.xlsx');
+  }
+
+  public function export_view() 
+  {
+    $documents = GroupModel::select([
+            'group_id',
+            'month_year',
+            'location',
+            'datecreated',
+            'branch_code',
+            'document_type_libcode'
+          ])
+          ->with([
+            'branch:id,bu_code_alpha,new_bchdept_code,name',
+            'document_type:LibCode,Description',
+            'transactions:transaction_id,reference_number'
+          ])
+          // ->take(100)
+          ->get();
+
+    // dd($documents->first());
+    return view('exports.excel.z010.documents')->with(compact('documents'));
   }
 }
 

@@ -1,7 +1,7 @@
 <div class="subheader py-2 {{ Metronic::printClasses('subheader', false) }}">
   <div class="container-fluid d-flex align-items-center justify-content-between flex-wrap flex-sm-nowrap">
-    <div class="d-flex align-items-center">
-      <label class="text-dark h5"><i class="flaticon-customer icon-lg"></i> <mark> Documents </mark> Summary</label>
+    <div class="d-flex align-items-center flex-wrap mr-1">
+      <label class="text-dark h5"><i class="flaticon-customer icon-lg"></i> <mark> Documents </mark> Summary ssss </label>
     </div>
   </div>
 </div>

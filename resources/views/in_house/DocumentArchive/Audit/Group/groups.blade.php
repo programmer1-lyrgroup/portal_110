@@ -10,6 +10,26 @@
         </ul>
       </div>
     </div>
+    <div class="d-flex align-items-center">
+      <div class="dropdown dropdown-inline" data-toggle="tooltip" title="Quick actions" data-placement="left">
+        <a href="#" class="btn btn-light-success font-weight-bolder btn-sm mr-lg-5" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i class="icon icon-md flaticon-interface-1"></i> Actions
+        </a>
+        <div class="dropdown-menu p-0 m-0 dropdown-menu-md dropdown-menu-right py-3">
+          <ul class="navi navi-hover py-5">
+            <li class="navi-header">
+              <span class="text-primary text-uppercase font-weight-bold"> Export Documents </span>
+            </li>
+            <li class="navi-item">
+              <a href="{{ route('z010.documents.export_excel') }}" class="navi-link">
+                <span class="navi-icon"><i class="mdi mdi-printer mdi-24px text-info mr-2"></i></span>
+                <span class="navi-text"> Excel  </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>        
 </div>
 <div class="d-flex flex-column-fluid">
@@ -221,24 +241,24 @@
     };
 
     let pfn_api = async function (link, pdata = null) {
-      return await axios(`{{url('/')}}/${link}`, {
-        method: "post",
+      return await axios(link, {
+        method: 'POST',
         headers: { 'Content-type': 'application/json', 'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}` },
         data: JSON.stringify(pdata)
       });
     };
 
     let get_data_api_store_codes = async function () {
-      return await pfn_api(`audit/archive/external/branch/branches`).catch(error => { console.log(error); });
+      return await pfn_api(`{{url('audit/archive/external/branch/branches')}}`).catch(error => { console.log(error); });
     };
 
     let get_data_api_document_types = async function () {
-      return await pfn_api(`audit/archive/library/documentTypes`).catch(error => { console.log(error); });
+      return await pfn_api(`{{url('audit/archive/library/documentTypes')}}`).catch(error => { console.log(error); });
     };
 
     let get_data_api_documents = async function () {
       let filter = await get_data_filter_document();
-      return await pfn_api(`audit/archive/groups`,{
+      return await pfn_api(`{{url('audit/archive/groups')}}`,{
         store_code: filter.store_code,
         document_type: filter.document_type,
         month_year: filter.month_year,
@@ -262,7 +282,7 @@
         CSRF_token = pCSRF_token;
 
         page_code.initiate_page();
-        
+
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
         $(`#button_search_${ObjectSuffix}`).on("click", async () => {
           await get_data_api_documents().then( response => {

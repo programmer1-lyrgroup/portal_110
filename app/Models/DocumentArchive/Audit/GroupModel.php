@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+use App\Models\BusinessUnit\Branch;
+
 use App\Models\DocumentArchive\Audit\External\EmployeeModel;
 use App\Models\DocumentArchive\Audit\External\BranchModel;
 
@@ -74,7 +76,7 @@ class GroupModel extends Model
    *
    * @var string
    */
-  protected static $branchModel = BranchModel::class;
+  protected static $branchModel = Branch::class;
 
   /**
    * The Document model.
