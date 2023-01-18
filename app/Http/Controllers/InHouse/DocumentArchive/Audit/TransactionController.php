@@ -283,7 +283,7 @@ class TransactionController extends Controller
       'data' => TransactionModel::with([
               'groups',
               'groups.comment',
-              'groups.branch:bu_code_alpha,business_unit,company,co_code,branch_dept,new_bchdept_code',
+              'groups.branch:bu_code_alpha,business_unit,company,co_code,name,new_bchdept_code',
               'groups.document_type:LibCode,Description'
             ])->find($request->transaction_id)
     ];
