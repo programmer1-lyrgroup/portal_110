@@ -11,6 +11,7 @@ use App\Models\Application\File\CustomerModel;
 use App\Exports\z010\DocumentsExport;
 
 use App\Models\DocumentArchive\Audit\GroupModel;
+use App\Models\DocumentArchive\Audit\TransactionModel;
 
 use Carbon\Carbon;
 use Auth;
@@ -127,7 +128,6 @@ class GroupController extends Controller
             'document_type:LibCode,Description',
             'transactions:transaction_id,reference_number'
           ])
-          // ->take(100)
           ->get();
 
     // dd($documents->first());

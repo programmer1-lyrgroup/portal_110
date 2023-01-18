@@ -13,7 +13,7 @@
     </tr>
   </thead>
   <tbody>
-    @foreach($documents as $document)
+    @foreach($documents->sortBy(function ($product, $key) { return $product->transactions->first()->reference_number; }) as $document)
       <tr>
         <td>{{ $loop->iteration }}</td>
         <td>{{ $document->transactions->first()->reference_number }}</td>
