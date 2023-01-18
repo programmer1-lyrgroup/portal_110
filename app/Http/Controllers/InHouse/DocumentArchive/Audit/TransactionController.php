@@ -85,7 +85,7 @@ class TransactionController extends Controller
             ->with([
               'groups',
               'groups.comment',
-              'groups.branch:new_bchdept_code,branch_dept,business_unit,bu_code_alpha,company',
+              'groups.branch:new_bchdept_code,name,business_unit,bu_code_alpha,company',
               'groups.document_type:LibCode,Description'
             ])
             // ->where('reference_number','like','%'.trim($rr_number).'%')

@@ -391,7 +391,7 @@
           jQuery("#text_detail_rr_number_" + ObjectSuffix).val(aData.reference_number);
           jQuery("#text_detail_rr_date_" + ObjectSuffix).val(moment(aData.reference_date).format('MMMM DD, Y'));
           jQuery("#text_details_remarks_" + ObjectSuffix).val(aData.remarks);
-          jQuery("#text_detail_branch_" + ObjectSuffix).val(`${aData.groups[0].branch.company} - ${aData.groups[0].branch.branch_dept}`);
+          jQuery("#text_detail_branch_" + ObjectSuffix).val(`${aData.groups[0].branch.company} - ${aData.groups[0].branch.name}`);
           jQuery("#text_detail_business_unit_" + ObjectSuffix).val(`[${aData.groups[0].branch.bu_code_alpha}] - ${aData.groups[0].branch.business_unit}`);
           jQuery("#text_detail_month_year_" + ObjectSuffix).val(moment(aData.groups[0].month_year).format('MMMM Y'));
           jQuery("#text_details_location_" + ObjectSuffix).val(aData.groups[0].location);
@@ -447,7 +447,7 @@
             columns:[
               { data: "gourp_id", title: "<b> # </b>"},
               { data: "branch.business_unit", title: "<b> BUSINESS UNIT </b>"},
-              { data: "branch.branch_dept", title: "<b> BRANCH </b>"},
+              { data: "branch.name", title: "<b> BRANCH </b>"},
               { data: "document_type.Description", title: "<b> DOCUMENT TYPE </b>"},
               { data: "month_year", title: "<b> MONTH YEAR </b>"}
             ]

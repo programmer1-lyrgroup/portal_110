@@ -286,7 +286,6 @@
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
         $(`#button_search_${ObjectSuffix}`).on("click", async () => {
           await get_data_api_documents().then( response => {
-            console.log(response);
             page_code.fill_data_table_documents(response.data.data);
           });
         });
@@ -350,6 +349,7 @@
         });
 
         await get_data_api_documents().then( response => {
+          console.log(response);
           page_code.fill_data_table_documents(response.data.data);
         });
 
@@ -372,7 +372,7 @@
             `,
             title: "<b>ACTION</b>"
           }
-          ,{ data: "branch.branch_dept", title: "<b> STORED CODE </b>"}
+          ,{ data: "branch.name", title: "<b> STORED CODE </b>"}
           ,{ data: "branch.company", title: "<b> COMPANY NAME </b>"}
           ,{ data: "document_type.Description", title: "<b class='text-nowrap'> DOCUMENT TYPE </b>"}
           ,{ data: "month_year", title: "<b class='text-nowrap'> DATE </b>"}
@@ -432,7 +432,7 @@
           var nRow = $(this).parents('tr')[0];
           var aData = dt_documents.row( nRow ).data();
 
-          $(`#text_branch_details_${ObjectSuffix}`).val(aData.branch.branch_dept);
+          $(`#text_branch_details_${ObjectSuffix}`).val(aData.branch.name);
           $(`#text_business_unit_details_${ObjectSuffix}`).val(aData.branch.business_unit);
           $(`#text_document_type_details_${ObjectSuffix}`).val(aData.document_type.Description);
           $(`#text_group_date_details_${ObjectSuffix}`).val(moment(aData.month_year).format('MMMM Y'));
