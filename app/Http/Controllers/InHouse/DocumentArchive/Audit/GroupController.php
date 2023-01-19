@@ -79,9 +79,7 @@ class GroupController extends Controller
                   'transactions:transaction_id,reference_number,reference_date,submitted_by,received_by,remarks'
                 ])
                 ->when(!empty($store_code), function ($query) use ($store_code){
-                  $query->whereHas('branch', function ($query) use ($store_code) {
-                    $query->where('new_bchdept_code','like','%'.$store_code.'%');
-                  });
+                  $query->where('branch_code', $store_code);
                 })
                 ->when(!empty($document_type), function ($query) use ($document_type){
                   $query->whereHas('document_type', function ($query) use ($document_type) {
