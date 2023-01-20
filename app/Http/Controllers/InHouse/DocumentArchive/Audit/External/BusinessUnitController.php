@@ -34,7 +34,8 @@ class BusinessUnitController extends Controller
         $ObjectSuffix = HTMLObjectSuffix::get_HTMLObjectSuffix();
         return view('in_house.DocumentArchive.Audit.BusinessUnit.business_unit_details', compact('ObjectSuffix', 'bu_code'));
       }else{
-        $business_unit = BusinessUnitModel::select(['bu_code','bu_code_alpha','business_unit'])->with('doctypes')->find($bu_code);
+        // $business_unit = BusinessUnitModel::select(['bu_code','bu_code_alpha','business_unit'])->with('doctypes')->find($bu_code);
+        $business_unit = BusinessUnitModel::find($bu_code);
 
         return response()->success($business_unit, 'Success');
       }

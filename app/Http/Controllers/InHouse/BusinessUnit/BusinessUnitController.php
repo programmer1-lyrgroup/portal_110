@@ -48,4 +48,9 @@ class BusinessUnitController extends Controller
       return response()->json(['Level'=>"Error",'Message'=>'Bad Access!']);
     }
   }
+
+  public function show(Request $request)
+  {
+    return response()->success(BusinessUnit::with(['doctypes'])->find($request->id), 'success');
+  }
 }

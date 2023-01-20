@@ -5,6 +5,10 @@ namespace App\Models\BusinessUnit;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+use App\Models\BusinessUnit\Company;
+
 class Branch extends Model
 {
   use HasFactory;
@@ -32,5 +36,21 @@ class Branch extends Model
     'new_bchdept_code',
     'name'
   ];
-  
+
+  /**
+   * The Company model.
+   *
+   * @var string
+   */
+  protected static $companyModel = Company::class;
+
+  /**
+   * Returns the business unit updater relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+   */
+  public function company(): BelongsTo
+  {
+    return $this->BelongsTo(static::$companyModel, 'company_id');
+  }
 }

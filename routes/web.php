@@ -4,8 +4,6 @@ use Illuminate\Support\Facades\Route;
 
 use App\Models\DocumentArchive\IncomingModel;
 
-use App\Http\Controllers\Admin\BranchDirectory\BranchController;
-
 use App\Http\Controllers\InHouse\DocumentArchive\DocumentController;
 use App\Http\Controllers\InHouse\DocumentArchive\OutgoingController;
 use App\Http\Controllers\InHouse\DocumentArchive\IncomingController;
@@ -171,29 +169,17 @@ Route::post('/legal/archive/transaction/store/{type}', [InHouse\DocumentArchive\
 // --------------------------------------------------------------------------------------------------------------------------
 
 // **************************************************************************************************************************
-// BRANCH DIRECTORY Routes waks
-// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-Route::post('/administration/branch_directory/dashboard', [BranchController::class, 'index']);
-
-// **************************************************************************************************************************
-// (End Of) => BRANCH DIRECTORY Routes
-// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-// --------------------------------------------------------------------------------------------------------------------------
-
-// **************************************************************************************************************************
 // Manufacturing [PRODUCTION] waks
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
   // ALLAN
-Route::post('/Manufacturing/Production/item_entry', 'Manufacturing\Production\Item\ItemController@summary');
-Route::post('/Manufacturing/Production/item_entry/new', 'Manufacturing\Production\Item\ItemController@new_record');
-Route::post('/Manufacturing/Production/item_entry/update', 'Manufacturing\Production\Item\ItemController@update_record');
+// Route::post('/Manufacturing/Production/item_entry', 'Manufacturing\Production\Item\ItemController@summary');
+// Route::post('/Manufacturing/Production/item_entry/new', 'Manufacturing\Production\Item\ItemController@new_record');
+// Route::post('/Manufacturing/Production/item_entry/update', 'Manufacturing\Production\Item\ItemController@update_record');
 
-Route::post('/Manufacturing/Production/wood_material_request', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'summary']);
-Route::post('/Manufacturing/Production/wood_material_request/new', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'new_record']);
-Route::post('/Manufacturing/Production/wood_material_request/update', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'update_record']);
+// Route::post('/Manufacturing/Production/wood_material_request', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'summary']);
+// Route::post('/Manufacturing/Production/wood_material_request/new', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'new_record']);
+// Route::post('/Manufacturing/Production/wood_material_request/update', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'update_record']);
 
   // FRANKLIN
 Route::post('/mf/manufacturing/parts_catalogues', [InHouse\Manufacturing\PartsCatalogueController::class, 'index']);
@@ -212,8 +198,10 @@ Route::post('/mf/manufacturing/job_order/requests', [InHouse\Manufacturing\JobOr
 // START [ z005 ] BUSINESS UNIT
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Route::post('/z005/business_units', [BusinessUnit\BusinessUnitController::class, 'index']);
+Route::post('/z005/business_units', [BusinessUnit\BusinessUnitController::class, 'index'])->name('z005.business_units');
+Route::post('/z005/business_unit/show', [BusinessUnit\BusinessUnitController::class, 'show'])->name('z005.business_unit.show');
 Route::post('/z005/companies', [BusinessUnit\CompanyController::class, 'index'])->name('z005.companies');
+Route::post('/z005/branch/show', [BusinessUnit\BranchController::class, 'show'])->name('z005.branch.show');
 
 // **************************************************************************************************************************
 // END > [ z005 ] BUSINESS UNIT

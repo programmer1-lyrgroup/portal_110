@@ -99,8 +99,8 @@
                   <div class="card-body">
                     <div class="form-group row mb-1">
                       <div class="col-12">
-                        <label class="col-form-label" for="text_document_brach_{{$ObjectSuffix}}"> BRANCH </label>
-                        <select name="text_document_brach_{{$ObjectSuffix}}" class="form-control" id="text_document_brach_{{$ObjectSuffix}}" style="width: 100%">
+                        <label class="col-form-label" for="text_document_branch_{{$ObjectSuffix}}"> BRANCH </label>
+                        <select name="text_document_branch_{{$ObjectSuffix}}" class="form-control" id="text_document_branch_{{$ObjectSuffix}}" style="width: 100%">
                           <option value="" disabled selected> --Select branch-- </option>
                         </select>
                         <span class="form-text text-danger" id="text_document_error_brach_{{$ObjectSuffix}}"> Branch Required! Select one. </span>
@@ -175,7 +175,7 @@
       $("#text_transaction_rr_date_" + ObjectSuffix ).prop('disabled', disable).prop('readonly', !disable);
       $("#text_transaction_submitted_by_" + ObjectSuffix).prop('disabled', disable);
       $("#text_transaction_remarks_" + ObjectSuffix ).prop('disabled', disable);
-      $(`#text_document_brach_${ObjectSuffix}` ).prop('disabled', disable);
+      $(`#text_document_branch_${ObjectSuffix}` ).prop('disabled', disable);
       $("#text_document_bussiness_unit_" + ObjectSuffix ).prop('disabled', !disable);
       $("#text_document_month_year_" + ObjectSuffix ).prop('disabled', disable).prop('readonly', !disable);
       $("#text_document_location_" + ObjectSuffix ).prop('disabled', disable);
@@ -201,38 +201,33 @@
         if (value.error_message) $(value.error_message + ObjectSuffix).hide();
       });
 
-      $(`#text_document_brach_${ObjectSuffix}`).removeClass('is-invalid').val('');
+      $(`#text_document_branch_${ObjectSuffix}`).removeClass('is-invalid').val('');
       $("#text_document_error_brach_" + ObjectSuffix).hide();
       
-      incoming_CRU.get_branches().then( response => {
-        let bu_comp_code = '', options = '', company_group = 0;
-        $(response).each(function( index, value ) {
-          if(bu_comp_code != `${value.bu_code_alpha}-${value.co_code}` ){
-            if(company_group==1){
-              options = options + '</optgroup>';
-              company_group = 0;
-            }
-            company_group = 1;
-            options = options + `<optgroup label="[${value.bu_code_alpha}] - (${value.co_code} - ${value.company})">`;
-            bu_comp_code = `${value.bu_code_alpha}-${value.co_code}`;
-          }
-          options = options + `<option value="${value.new_bchdept_code}" data-descr="${value.business_unit}" bu-code="${value.bu_code}" data-object="${value}">${value.new_bchdept_code} - ${value.branch_dept}</option>`;
+      await get_data_api_companies().then( async response => {
+        let current_text = '';
+        $(response.data.data).each(function( index, value ) {
+          current_text = current_text + `<optgroup label="${value.business_unit.bu_code_alpha} - ${value.name}">`;
+          $(value.branches).each(function( index, value2 ) {
+            current_text = current_text + `
+              <option value="${value2.new_bchdept_code}" data-descr="${value.business_unit.name}" bu-id="${value.business_unit.id}" branch-id="${value2.id}">
+                ${value2.new_bchdept_code} - ${value2.name}
+              </option>`;
+          });
+          current_text = current_text + `</optgroup>`;
         });
-        if(company_group==1){
-          options = options + '</optgroup>';
-          company_group = 0;
-        }
-        $('#text_document_brach_' + ObjectSuffix).append(options); 
+        $(`#text_document_branch_${ObjectSuffix}`).append(current_text);
       });
     };
 
     let get_form_data = async function () {
+      let branch = await get_branch($(`#text_document_branch_${ObjectSuffix}`).find(':selected').attr('branch-id'));
       return {
         rr_number: $(`#text_transaction_rr_number_${ObjectSuffix}` ).val(),
         rr_date: moment($(`#text_transaction_rr_date_${ObjectSuffix}` ).val()).format('MM/DD/Y'),
         submitted_by: $(`#text_transaction_submitted_by_${ObjectSuffix}`).val(),
         remarks: $(`#text_transaction_remarks_${ObjectSuffix}` ).val(),
-        branch_code: $(`#text_document_brach_${ObjectSuffix}`).val(),
+        branch: branch.data.data,
         month_year: moment($(`#text_document_month_year_${ObjectSuffix}` ).val()).format('MM-DD-Y'),
         location: $(`#text_document_location_${ObjectSuffix}` ).val(),
         document_types: incoming_CRU.get_selected_document_types()
@@ -300,6 +295,18 @@
       });
     };
 
+    let get_data_api_companies = async function () {
+      return await pfn_api(`{{ route('z005.companies') }}`).catch(error => { console.log(`ERROR RES: ${error}`); });
+    };
+
+    let get_business_unit = async function (id) {      
+      return await pfn_api("{{ route('z005.business_unit.show') }}", { id: id }).catch(error => { console.log(`ERROR RES: ${error}`); });
+    };
+
+    let get_branch = async function (id) {      
+      return await pfn_api("{{ route('z005.branch.show') }}", { id: id }).catch(error => { console.log(`ERROR RES: ${error}`); });
+    };
+
     return{
       init:function(pObjectSuffix,pCSRF_token){
         ObjectSuffix = pObjectSuffix;
@@ -314,27 +321,20 @@
         });
 
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
-        $(`#text_document_brach_${ObjectSuffix}`).on("change", async function(e){
+        $(`#text_document_branch_${ObjectSuffix}`).on("change", async function(e){
           $("#text_document_bussiness_unit_" + ObjectSuffix).val($(this).find(':selected').attr('data-descr'));
-          await incoming_CRU.get_business_unit($(this).find(':selected').attr('bu-code')).then( async response => {
+          await get_business_unit($(this).find(':selected').attr('bu-id')).then( async response => {
+            console.log(response.data.data);
             let doctypes = [];
-            await $.each(response.doctypes, function( index, value ) {
+            await $.each(response.data.data.doctypes, function( index, value ) {
               doctypes.push({
                 description: value.Description,
                 code: value.LibCode,
                 comment: null
               });
             });
-            await incoming_CRU.fill_data_table_document_types(doctypes);
-          });
-        });
-
-        $(`#text_document_month_year_${ObjectSuffix}`).on("change", async function(e){
-          console.log('month year');
-        incoming_CRU.get_selected_document_types()
-
-          get_form_data().then(response => {
-            console.log(response);
+            await incoming_CRU.f
+            incoming_CRU.fill_data_table_document_types(doctypes);
           });
         });
       },
@@ -350,15 +350,11 @@
         // +++++ init select +++++++++++++++++++++++++++++++++++
         pfn_init_select2([
           {input_id: "#text_document_type_" + ObjectSuffix, place_holder: "Select Document Type"},
-          {input_id: `#text_document_brach_${ObjectSuffix}`, place_holder: "Select Document Type"}
+          {input_id: `#text_document_branch_${ObjectSuffix}`, place_holder: "Select Document Type"}
         ]);
 
         // +++++ init tables +++++++++++++++++++++++++++++++++++
-        incoming_CRU.init_data_table_document_types().then ( () => {
-          incoming_CRU.get_document_types().then( response => {
-            // incoming_CRU.fill_data_table_document_types(response);
-          });
-        });
+        incoming_CRU.init_data_table_document_types();
 
         // +++++ init tables +++++++++++++++++++++++++++++++++++
 
@@ -379,10 +375,7 @@
         let table_name = `#table_document_types_${ObjectSuffix}`;
         dt_document_types = $(table_name).DataTable({
           dom: 'Blfrtip',
-          buttons: [
-            'selectAll',
-            'selectNone'
-          ],
+          buttons: ['selectAll', 'selectNone'],
           responsive: true,
           Destroy: true,
           paging: false,
@@ -427,7 +420,7 @@
         });
         dt_document_types.columns.adjust().draw();
 
-        $(table_name + ' tbody').on( 'click', "button#comment_form", async function () {
+        $(`${table_name} tbody`).on( 'click', "button#comment_form", async function () {
           let setRow = $(this).parents('tr')[0];
           let setData = dt_document_types.row(setRow).data();
 
@@ -451,8 +444,6 @@
       get_selected_document_types: function(){
         let data = [], selectedIds = dt_document_types.rows('.selected').data();
         $.each( selectedIds, function( index, value ) { data.push(value); });
-        console.log('data');
-        console.log(data);
         return data;
       },
 
@@ -517,50 +508,20 @@
               comment: null
             });
           });
-        }).catch(error => { console.log(error); });
-        return data;
-      },
-
-      get_branches : async function () {
-        let data;
-        await axios("{{url('/')}}/audit/archive/external/branch/branches", {
-          method: "post",
-          headers: {
-            'Content-type': 'application/json',
-            'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
-          }
-        }).then(response => {
-          data = response.data.data;
-        }).catch(error => { console.log(error); });
-        return data;
-      },
-
-      get_business_unit : async function (pbu_code) {
-        let data;
-        await axios(`{{url('/')}}/audit/archive/external/business_unit/show/${pbu_code}`, {
-          method: "post",
-          headers: {
-            'Content-type': 'application/json',
-            'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}`
-          }
-        }).then(response => {
-          data = response.data.data;
-          // $.each(response.data.data.doctypes, function( index, value ) { arr_business_unit_doctypes.push(value.LibCode); });
-        }).catch(error => { console.log(error); });
+        }).catch(error => { console.log(`ERROR RES: ${error}`); });
         return data;
       },
 
       save_CreateRU_data: async function () {
-        
         let transaction_data = await get_form_data();
         let html_document_types = "";
 
         $.each( transaction_data.document_types, function( key, value ) {
           html_document_types = html_document_types + `
             <tr>
-              <td style="width: 3%;"> 1 </td>
-              <td style="width: 55%;"> ${value.description} </td>
-              <td style="width: 42%;"> ${value.comment} </td>
+              <td style="width: 3%; font-size: 11px;"> ${key + 1} </td>
+              <td style="width: 55%; font-size: 11px;"> ${value.description} </td>
+              <td style="width: 42%; font-size: 11px;"> ${value.comment} </td>
             </tr>  
           `;
         });
@@ -569,7 +530,13 @@
           title: 'PLEASE CHECK YOUR TRANSACTION',
           html: `
             <div>
-              <table style="width: 100%; padding-top: 55px; font-family: verdana,arial,sans-serif;">
+              <table border="1" style="width: 100%; padding-top: 55px; font-family: verdana,arial,sans-serif;" class="text-left">
+                <tr>
+                  <td style="width: 15%;"> </td>
+                  <td style="width: 50%;"> </td>
+                  <td style="width: 15%; font-size: 11px; padding-left: 15px;"> ARR: </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.rr_number} </td>
+                </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> DOCUMENT NAME: </td>
                   <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase; text-alignment: left"> MONTHLY BRANCH DOCUMENT </td>
@@ -578,27 +545,35 @@
                 </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> BU CODE: </td>
-                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">  </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> 
+                    [${transaction_data.branch.company.business_unit.bu_code_alpha}] ${transaction_data.branch.company.business_unit.name}
+                  </td>
                   <td style="width: 15%; font-size: 11px; padding-left: 15px;"> PREPARED BY: </td>
-                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">  </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">
+                    {{ Auth::user()->name }}
+                  </td>
                 </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> COMPANY CODE: </td>
-                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">  </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">
+                    [${transaction_data.branch.company.code}] ${transaction_data.branch.company.name}
+                  </td>
                   <td style="width: 15%; font-size: 11px; padding-left: 15px;"> RECEIVED FROM: </td>
                   <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.submitted_by} </td>
                 </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> STORE CODE: </td>
-                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.branch_code} </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">
+                    [${transaction_data.branch.new_bchdept_code}] ${transaction_data.branch.name}
+                  </td>
                   <td style="width6: 15%; font-size: 11px; padding-left: 15px;"> DATE RECEIVED: </td>
-                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${ moment().format("DD/MM/YYYY") } </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${ moment().format("MMMM DD, YYYY") } </td>
                 </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> LOCATION: </td>
-                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.location} </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${ transaction_data.location} </td>
                   <td style="width: 15%; font-size: 11px; padding-left: 15px;"> DOCUMENT DATE: </td>
-                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.month_year} </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${moment(transaction_data.month_year).format("MM-YYYY")} </td>
                 </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> REMARKS: </td>
@@ -629,9 +604,9 @@
                 transaction_id: response.data.data.transaction_id
               }).then(response => {
                 AppUtility.open_window(response.data.data,'emp',CSRF_token);
-              }).catch(error => { console.log(error); });
+              }).catch(error => { console.log(`ERROR RES: ${error}`); });
               incoming_CRU.redirect_to('transactions');
-            }).catch( error => { console.log(error); });
+            }).catch( error => { console.log(`ERROR RES: ${error}`); });
           } else if (result.isDenied) {
             Swal.fire('Transaction NOT saved!', '', 'info');
           }
@@ -644,7 +619,7 @@
       validate_data_for_transaction:function(){
         let rr_number = $("#text_transaction_rr_number_" + ObjectSuffix).val();
         let rr_date = $("#text_transaction_rr_date_" + ObjectSuffix).val();
-        let branch_code = $(`#text_document_brach_${ObjectSuffix}`).val();
+        let branch_code = $(`#text_document_branch_${ObjectSuffix}`).val();
         let remarks = $("#text_transaction_remarks_" + ObjectSuffix).val();
         let submitted_by = $("#text_transaction_submitted_by_" + ObjectSuffix).val();
         let group_location = $("#text_document_location_" + ObjectSuffix).val();
@@ -675,10 +650,10 @@
           $("#text_transaction_error_rr_date_" + ObjectSuffix).text('This field is required!');
         }
         if (branch_code) {
-          $(`#text_document_brach_${ObjectSuffix}`).removeClass('is-invalid');
+          $(`#text_document_branch_${ObjectSuffix}`).removeClass('is-invalid');
           $("#text_document_error_brach_" + ObjectSuffix).hide();
         } else {
-          $(`#text_document_brach_${ObjectSuffix}`).addClass('is-invalid');
+          $(`#text_document_branch_${ObjectSuffix}`).addClass('is-invalid');
           $("#text_document_error_brach_" + ObjectSuffix).show();
         }
         if (group_location) {

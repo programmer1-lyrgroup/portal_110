@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+use App\Models\DocumentArchive\Audit\LibraryModel;
 
 use App\Models\BusinessUnit\Company;
 
@@ -48,6 +51,13 @@ class BusinessUnit extends Model
   protected static $companyModel = Company::class;
 
   /**
+   * The Document Type model.
+   *
+   * @var string
+   */
+  protected static $doctypeModel = LibraryModel::class;
+
+  /**
    * Returns the companies contents relationship.
    *
    * @return \Illuminate\Database\Eloquent\Relations\HasMany
@@ -55,5 +65,18 @@ class BusinessUnit extends Model
   public function companies(): HasMany
   {
     return $this->HasMany(static::$companyModel, 'business_unit_id');
+  }
+
+  /**
+   * Returns the doctypes relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+   */
+  public function doctypes(): BelongsToMany
+  {
+    return $this->belongsToMany(static::$doctypeModel, 'document_archive_audit.business_unit_doctype', 'bu_code', 'LibCode')
+                ->withTimestamps()
+                ->using('App\Models\DocumentArchive\Audit\BusinesUnitDoctypeModel')
+                ->orderBy('business_unit_doctype.created_at','asc');
   }
 }

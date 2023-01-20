@@ -258,6 +258,7 @@
 
     let get_data_api_documents = async function () {
       let filter = await get_data_filter_document();
+      console.log(filter);
       return await pfn_api(`{{url('audit/archive/groups')}}`,{
         store_code: filter.store_code,
         document_type: filter.document_type,
