@@ -2,9 +2,10 @@
   <thead>
     <tr>
       <th> No. </th>
-      <th> DATE </th>
+      <th> DATE (m/d/y) </th>
       <th> ARR # </th>
-      <th> SOURCE OF DOCUMENT </th>
+      <th> BU </th>
+      <th> STORE CODE - BRANCH </th>
       <th> CATEGORY </th>
       <th> SUBJECT </th>
     </tr>
@@ -13,9 +14,10 @@
     @foreach($files as $file)
       <tr>
         <td>{{ $loop->iteration }}</td>
-        <td>{{ $file->created_at }}</td>
+        <td>{{ Carbon\Carbon::parse($file->created_at)->format('m/d/Y') }}</td>
         <td>{{ $file->control_no }}</td>
-        <td>[{{ $file->z005_branch->company->business_unit->new_business_unit_alpha }}] - [{{ $file->z005_branch->new_bchdept_code }}] {{ $file->z005_branch->name }}</td>
+        <td>{{ $file->z005_branch->company->business_unit->new_business_unit_alpha }}</td>
+        <td>[{{ $file->z005_branch->new_bchdept_code }}] - {{ $file->z005_branch->name }}</td>
         <td>
           @if(!empty($file->category))
            {{ $file->category->cat_item_name }}
