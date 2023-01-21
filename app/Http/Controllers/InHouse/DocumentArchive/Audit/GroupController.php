@@ -106,33 +106,9 @@ class GroupController extends Controller
     }
   }
 
-  public function export() 
+  public function export_excel() 
   {
     return Excel::download(new DocumentsExport, 'document_archive.xlsx');
   }
-
-  public function export_view() 
-  {
-    $documents = GroupModel::select([
-            'group_id',
-            'month_year',
-            'location',
-            'datecreated',
-            'branch_code',
-            'document_type_libcode'
-          ])
-          ->with([
-            'branch:id,bu_code_alpha,new_bchdept_code,name',
-            'document_type:LibCode,Description',
-            'transactions:transaction_id,reference_number'
-          ])
-          ->get();
-
-    // dd($documents->first());
-    return view('exports.excel.z010.documents')->with(compact('documents'));
-  }
 }
 
-// 'upvotes as upvotes_count' => function ($query) {
-//    $query->where('upvotes_count', '>', 5);
-// }]

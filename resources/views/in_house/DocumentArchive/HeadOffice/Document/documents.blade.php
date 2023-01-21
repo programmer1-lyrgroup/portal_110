@@ -28,7 +28,13 @@
               <span class="text-primary text-uppercase font-weight-bold"> Export Documents </span>
             </li>
             <li class="navi-item">
-              <a href="javascript:;" class="navi-link" id="export_excel_{{$ObjectSuffix}}">
+              <a href="{{ route('z011.files.export_excel') }}" class="navi-link">
+                <span class="navi-icon"><i class="flaticon-list-2 text-success"></i></span>
+                <span class="navi-text"> Export Excel</span>
+              </a>
+            </li>
+            <li class="navi-item">
+              <a href="javascript:;" class="navi-link" id="export_excel_old_{{$ObjectSuffix}}">
                 <span class="navi-icon"><i class="flaticon-list-1 text-success"></i></span>
                 <span class="navi-text"> Export Excel</span>
               </a>
@@ -192,7 +198,6 @@
             AppUtility.open_window(response.data.data,'emp', CSRF_token);
           }).catch(error => { console.log(error); });
         });
-
       },
 
       // -------------------------------------------------------------------------------------
@@ -293,7 +298,7 @@
           ,
           initComplete: function() {
             var $buttons = $('.dt-buttons').hide();
-            $('#export_excel_' + ObjectSuffix).on('click', function() {
+            $('#export_excel_old_' + ObjectSuffix).on('click', function() {
               console.log('copiued!');
               $buttons.find('.buttons-excel').click();
               // .buttons-copy

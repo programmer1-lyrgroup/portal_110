@@ -6,8 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\BusinessUnit\Branch;
+use App\Models\FileArchive\Category;
 
 class File extends Model
 {
@@ -33,5 +35,50 @@ class File extends Model
    * @var array<int, string>
    */
   protected $fillable = [
+    'archive_no',
+    'control_no',
+    'file_visibility',
+    'ref_doc',
+    'ref_no',
+    'status',
+    'memo_date',
+    'subject',
+    'date_effectivity',
+    'date_expiration',
+    'remarks'
   ];
+
+  /**
+   * The Branch model.
+   *
+   * @var string
+   */
+  protected static $branchModel = Branch::class;
+
+  /**
+   * The Category model.
+   *
+   * @var string
+   */
+  protected static $categoryModel = Category::class;
+
+  /**
+   * Returns the branch relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+   */
+  public function z005_branch(): BelongsTo
+  {
+    return $this->BelongsTo(static::$branchModel, 'branch_code', 'new_bchdept_code');
+  }
+
+  /**
+   * Returns the catogory relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+   */
+  public function category(): BelongsTo
+  {
+    return $this->BelongsTo(static::$categoryModel, 'category_id', 'cat_item_code');
+  }
 }

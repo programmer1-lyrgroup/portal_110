@@ -37,8 +37,8 @@ class BusinessUnit extends Model
    */
   protected $fillable = [
     'name',
-    'stored_code',
     'new_business_unit_alpha',
+    'stored_code',
     'bu_code_alpha',
     'company_code'
   ];

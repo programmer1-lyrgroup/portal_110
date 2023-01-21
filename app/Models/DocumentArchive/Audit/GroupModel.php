@@ -14,7 +14,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\BusinessUnit\Branch;
 
 use App\Models\DocumentArchive\Audit\External\EmployeeModel;
-use App\Models\DocumentArchive\Audit\External\BranchModel;
 
 use App\Models\DocumentArchive\Audit\DocumentModel;
 use App\Models\DocumentArchive\Audit\GroupCommentModel;

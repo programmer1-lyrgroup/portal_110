@@ -230,7 +230,7 @@ Route::post('/z009/systems', [SystemManagement\SystemController::class, 'index']
 // START [ z010 ] DOCUMENT ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Route::get('/z010/documents/export_excel', [DocumentArchive\Audit\GroupController::class, 'export'])->name('z010.documents.export_excel');
+Route::get('/z010/documents/export_excel', [DocumentArchive\Audit\GroupController::class, 'export_excel'])->name('z010.documents.export_excel');
 Route::get('/z010/documents/export_excel_view', [DocumentArchive\Audit\GroupController::class, 'export_view'])->name('z010.documents.export_excel_view');
 
 Route::post('/z010/locations', [DocumentArchive\LocationController::class, 'index'])->name('z010.locations');
@@ -246,6 +246,7 @@ Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 
 // START [ z011 ] DOCUMENT ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+Route::get('/z011/documents/export_excel', [FileArchive\FileController::class, 'export_excel'])->name('z011.files.export_excel');
 
 // **************************************************************************************************************************
 // END > [ z011 ] DOCUMENT ARCHIVE
