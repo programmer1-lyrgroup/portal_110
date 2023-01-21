@@ -228,6 +228,7 @@
         submitted_by: $(`#text_transaction_submitted_by_${ObjectSuffix}`).val(),
         remarks: $(`#text_transaction_remarks_${ObjectSuffix}` ).val(),
         branch: branch.data.data,
+        branch_code: branch.data.data.new_bchdept_code,
         month_year: moment($(`#text_document_month_year_${ObjectSuffix}` ).val()).format('MM-DD-Y'),
         location: $(`#text_document_location_${ObjectSuffix}` ).val(),
         document_types: incoming_CRU.get_selected_document_types()
