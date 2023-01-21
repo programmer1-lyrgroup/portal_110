@@ -126,7 +126,7 @@ Route::post('/audit/archive/library/documentTypes', [Audit\LibraryController::cl
 Route::post('/audit/archive/external/branch/branches', [Audit\External\BranchController::class, 'branches']);
 
 Route::post('/audit/archive/external/business_units', [Audit\External\BusinessUnitController::class, 'index']);
-Route::post('/audit/archive/external/business_unit/show/{bu_code?}', [Audit\External\BusinessUnitController::class, 'show']);
+Route::post('/audit/archive/external/business_unit/show/{id?}', [Audit\External\BusinessUnitController::class, 'show']);
 Route::post('/audit/archive/external/business_unit/attachDoctypes', [Audit\External\BusinessUnitController::class, 'attach_doctypes']);
 
 // **************************************************************************************************************************
@@ -200,6 +200,11 @@ Route::post('/mf/manufacturing/job_order/requests', [InHouse\Manufacturing\JobOr
 
 Route::post('/z005/business_units', [BusinessUnit\BusinessUnitController::class, 'index'])->name('z005.business_units');
 Route::post('/z005/business_unit/show', [BusinessUnit\BusinessUnitController::class, 'show'])->name('z005.business_unit.show');
+Route::post('/z005/business_unit/z010_attaching_document_types', [BusinessUnit\BusinessUnitController::class, 'z010_attaching_document_types'])
+    ->name('z005.business_unit.z010_attaching_document_types');
+
+Route::post('/audit/archive/external/business_unit/attachDoctypes', [Audit\External\BusinessUnitController::class, 'attach_doctypes']);
+
 Route::post('/z005/companies', [BusinessUnit\CompanyController::class, 'index'])->name('z005.companies');
 Route::post('/z005/branch/show', [BusinessUnit\BranchController::class, 'show'])->name('z005.branch.show');
 

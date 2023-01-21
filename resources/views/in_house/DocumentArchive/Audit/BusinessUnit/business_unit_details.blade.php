@@ -3,11 +3,11 @@
     <div class="col-6">
       <button type="button" class="btn btn-primary font-weight-bold"
         onclick="javascript:MainApp.setPage(this);" 
-        attr-href="{{url('/')}}/audit/archive/external/business_unit/show/{{ $bu_code }}"
+        attr-href="{{url('/')}}/audit/archive/external/business_unit/show/{{ $id }}"
         title="Click to show details">
         Reload
       </button>
-      {{ $bu_code }}
+      {{ $id }}
 
       <button type="button" class="btn btn-info font-weight-bold" id="button_get_checked"> Save </button>
       <div class="card card-custom card-sticky">
@@ -70,7 +70,7 @@
     // ----------------------------------------------------------------------------------------------
     let ObjectSuffix;
     let CSRF_token;
-    let data_bu_code;
+    let data_bu_id;
     let arr_business_unit_doctypes = [];
 
     // ----------------------------------------------------------------------------------------------
@@ -128,11 +128,12 @@
         return null;
       }
     };
+
     return{
       init : async function(pObjectSuffix,pCSRF_token, pBu_code){
         ObjectSuffix = pObjectSuffix;
         CSRF_token = pCSRF_token;
-        data_bu_code = pBu_code;
+        data_bu_id = pBu_code;
 
         await page_code.initiate_page();
         
@@ -141,7 +142,7 @@
           $('#doctype_form').closest('form').find('input:checkbox:checked').each(function(){
             data.push($(this).val());
           });
-          page_code.save_form(data_bu_code, data);
+          page_code.save_form(data_bu_id, data);
         });
 
         $('#button_attach_document').on('click', function () {
@@ -174,7 +175,7 @@
         // +++++ init tables +++++++++++++++++++++++++++++++++++
         // +++++ init modals +++++++++++++++++++++++++++++++++++
         // +++++ Set Default value +++++++++++++++++++++++++++++
-        await page_code.get_business_unit(data_bu_code);
+        await page_code.get_business_unit(data_bu_id);
         await page_code.get_doctypes().then( response => {
           $(response.data.data).each(function( index, value ) {
             let checked = ($.inArray( value.LibCode, arr_business_unit_doctypes) > -1) ? `checked="checked"` : null ;
@@ -218,11 +219,14 @@
       },
 
       get_business_unit : async function (p_bu_code) {
-        await axios(`{{url('/')}}/audit/archive/external/business_unit/show/${p_bu_code}`, {
+        await axios(`{{ route('z005.business_unit.show') }}`, {
           method: "post",
           headers: {
             'Content-type': 'application/json',
             'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}`
+          },
+          data: {
+            id: p_bu_code
           }
         }).then(response => {
           $.each(response.data.data.doctypes, function( index, value ) { arr_business_unit_doctypes.push(value.LibCode); });
@@ -259,14 +263,14 @@
         }).catch(error => { console.log(error); });
       },
 
-      save_form : async function (bu_code, doctypes = []) {
-        await axios('{{url('/')}}/audit/archive/external/business_unit/attachDoctypes', {
+      save_form : async function (bu_id, doctypes = []) {
+        await axios(`{{ route('z005.business_unit.z010_attaching_document_types') }}`, {
           method: "post",
           headers: {
             'Content-type': 'application/json',
             'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}`
           },
-          data: JSON.stringify({bu_code, doctypes})
+          data: JSON.stringify({id: bu_id, doctypes: doctypes})
         }).then(response => {
           console.log('response');
           console.log(response);
@@ -301,7 +305,7 @@
 </script>
 
 <script type="text/javascript">
-  page_code.init("{{$ObjectSuffix}}","{{csrf_token()}}","{{$bu_code}}");
+  page_code.init("{{$ObjectSuffix}}","{{csrf_token()}}","{{$id}}");
   try{
     document.title = "{{ config('app.project_name') }} | Groups Summary";
     $("#hidden_page_load").val("document");

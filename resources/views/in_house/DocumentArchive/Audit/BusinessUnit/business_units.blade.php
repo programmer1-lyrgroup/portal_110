@@ -110,7 +110,7 @@
         // +++++ init tables +++++++++++++++++++++++++++++++++++
         await business_unit_setting.init_data_table_business_units().then( () => {
           business_unit_setting.get_business_units().then( response => {
-            business_unit_setting.fill_data_table_business_units(response);
+            business_unit_setting.fill_data_table_business_units(response.data.data);
           });
         });
 
@@ -137,8 +137,8 @@
           lengthMenu: [[5,30,50,100,250,500,-1], [5,30,50,100,250,500,"All"]],
           order: [[0,'asc']],
           columns:[
-            { data: "bu_code", title: "<b> # </b>"},
-            { data: "business_unit", title: "<b> NAME </b>"},
+            { data: "id", title: "<b> # </b>"},
+            { data: "name", title: "<b> NAME </b>"},
             { data: "bu_code_alpha", title: "<b> STORED CODE </b>"},
             { data: "doctypes", title: "<b> DOCUMENT ATTACHED </b>"}
           ],
@@ -149,7 +149,7 @@
                 return `
                   <button type="button" class="btn btn-link-primary font-weight-bold"
                     onclick="javascript:MainApp.setPage(this);" 
-                    attr-href="{{url('/')}}/audit/archive/external/business_unit/show/${row.bu_code}"
+                    attr-href="{{url('/')}}/audit/archive/external/business_unit/show/${row.id}"
                     title="Click to show details">
                     ${data}
                   </button>`;
@@ -183,17 +183,13 @@
       },
 
       get_business_units : async function () {
-        let data = [];
-        await axios('{{url('/')}}/audit/archive/external/business_units', {
+        return await axios(`{{ route('z005.business_units') }}`, {
           method: "post",
           headers: {
             'Content-type': 'application/json',
             'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}`
           }
-        }).then(response => {
-          $.each(response.data.data, function( index, value ) { data.push(value); });
         }).catch(error => { console.log(error); });
-        return data;
       }
     };
   }();

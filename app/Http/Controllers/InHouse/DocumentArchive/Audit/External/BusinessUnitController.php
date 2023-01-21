@@ -27,15 +27,15 @@ class BusinessUnitController extends Controller
     }
   }
 
-  public function show(Request $request, $bu_code = null)
+  public function show(Request $request, $id = null)
   {
     if($request->isMethod('post')){
       if($request->init_page == true){
         $ObjectSuffix = HTMLObjectSuffix::get_HTMLObjectSuffix();
-        return view('in_house.DocumentArchive.Audit.BusinessUnit.business_unit_details', compact('ObjectSuffix', 'bu_code'));
+        return view('in_house.DocumentArchive.Audit.BusinessUnit.business_unit_details', compact('ObjectSuffix', 'id'));
       }else{
-        // $business_unit = BusinessUnitModel::select(['bu_code','bu_code_alpha','business_unit'])->with('doctypes')->find($bu_code);
-        $business_unit = BusinessUnitModel::find($bu_code);
+        // $business_unit = BusinessUnitModel::select(['bu_code','bu_code_alpha','business_unit'])->with('doctypes')->find($id);
+        $business_unit = BusinessUnitModel::find($id);
 
         return response()->success($business_unit, 'Success');
       }
