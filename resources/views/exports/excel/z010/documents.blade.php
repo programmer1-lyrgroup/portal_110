@@ -23,7 +23,7 @@
         <td>{{ Carbon\Carbon::parse($document->month_year)->format('m') }} </td>
         <td>{{ Carbon\Carbon::parse($document->month_year)->format('Y') }} </td>
         <td>{{ $document->location }}</td>
-        <td>{{ $document->datecreated }}</td>
+        <td>{{ Carbon\Carbon::parse($document->datecreated)->format('m/d/Y') }}</td>
       </tr>
     @endforeach
   </tbody>
