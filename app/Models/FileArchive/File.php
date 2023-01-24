@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 use App\Models\BusinessUnit\Branch;
 use App\Models\FileArchive\Category;
+use App\Models\FileArchive\Location;
 
 class File extends Model
 {
@@ -45,7 +46,8 @@ class File extends Model
     'subject',
     'date_effectivity',
     'date_expiration',
-    'remarks'
+    'remarks',
+    'submitted_by'
   ];
 
   /**
@@ -61,6 +63,13 @@ class File extends Model
    * @var string
    */
   protected static $categoryModel = Category::class;
+
+  /**
+   * The Location model.
+   *
+   * @var string
+   */
+  protected static $locationModel = Location::class;
 
   /**
    * Returns the branch relationship.
@@ -80,5 +89,15 @@ class File extends Model
   public function category(): BelongsTo
   {
     return $this->BelongsTo(static::$categoryModel, 'category_id', 'cat_item_code');
+  }
+
+  /**
+   * Returns the catogory relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+   */
+  public function location(): BelongsTo
+  {
+    return $this->BelongsTo(static::$locationModel, 'location_id');
   }
 }

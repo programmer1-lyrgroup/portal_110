@@ -189,8 +189,7 @@
       <div class="modal-body p-10">
         <table style="width: 100%; padding-top: 55px; font-family: verdana,arial,sans-serif;">
           <tr>
-            <td style="width: 15%;"> DOCUMENT NAME: </td>
-            <td style="width: 35%; border-bottom: 1px solid black; text-transform: uppercase;"></td>
+            <td colspan="2" style="width: 50%;"></td>
             <td style="width: 15%; padding-left: 5px;"> DEPARTMENT: </td>
             <td style="width: 35%; border-bottom: 1px solid black; text-transform: uppercase;"> FILE ARCHIVE </td>
           </tr>

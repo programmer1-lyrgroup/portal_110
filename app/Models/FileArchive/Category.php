@@ -31,7 +31,7 @@ class Category extends Model
   protected $fillable = [
     'code',
     'category',
-    'cat_item_code',
-    'cat_item_name'
+    'cat_item_name',
+    'cat_item_code'
   ];
 }

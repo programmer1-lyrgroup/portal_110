@@ -45,13 +45,13 @@
             <li class="navi-item" id="button_header_print_{{$ObjectSuffix}}">
               <a href="javascript:;" class="navi-link" >
                 <span class="navi-icon"><i class="flaticon2-print text-info"></i></span>
-                <span class="navi-text"> Print </span>
+                <span class="navi-text"> Prints </span>
               </a>
             </li>
             <li class="navi-item">
               <a href="javascript:;" class="navi-link" id="button_print_{{$ObjectSuffix}}">
                 <span class="navi-icon"><i class="mdi mdi-printer mdi-24px text-info mr-2"></i></span>
-                <span class="navi-text"> Print </span>
+                <span class="navi-text"> Printsss </span>
               </a>
             </li>
           </ul>
@@ -372,16 +372,15 @@
         });
 
         jQuery(`#button_print_${ObjectSuffix}`).on('click',async function() {
-          await axios('{{url('/')}}/headOffice/archive/document/print/details', {
+          await axios(`{{ route('z011.files.receipt') }}`, {
             method: "post",
             headers: {
               'Content-type': 'application/json',
               'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
             },
-            data: { ho_document_id: document_id}
+            data: { id: document_id}
           }).then(response => {
-            console.log(response);
-            // AppUtility.open_window(response.data.data,'emp', CSRF_token);
+            AppUtility.open_window(response.data.data,'emp', CSRF_token);
           }).catch(error => { console.log(error); });
         });
 

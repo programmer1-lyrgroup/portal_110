@@ -246,7 +246,9 @@ Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 
 // START [ z011 ] DOCUMENT ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Route::get('/z011/documents/export_excel', [FileArchive\FileController::class, 'export_excel'])->name('z011.files.export_excel');
+Route::get('/z011/files/export_excel', [FileArchive\FileController::class, 'export_excel'])->name('z011.files.export_excel');
+Route::post('/z011/file/receipt', [FileArchive\FileController::class, 'receipt'])->name('z011.files.receipt');
+
 
 // **************************************************************************************************************************
 // END > [ z011 ] DOCUMENT ARCHIVE
