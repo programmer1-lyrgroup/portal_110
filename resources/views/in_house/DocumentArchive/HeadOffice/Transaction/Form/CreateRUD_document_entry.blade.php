@@ -559,14 +559,16 @@
           }
         });
 
-        await get_data_api_document_locations().then(response => {
-          if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
-          else {
-            $(response.data.data.File_Location_Lists).each(function( index, value ) {
-              $(`#text_location_${ObjectSuffix}`).append(`<option value="`+value.id+`">`+value.location+`</option>`); 
-            });
-          }
-        });
+        await axios(`{{ route('z011.locations') }}`, {
+          method: "post",
+          headers: { 'Content-type': 'application/json', 'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}` }
+        }).then( response => {
+          console.log('response');
+          console.log(response.data.data);
+          $(response.data.data).each(function( index, value ) {
+            $(`#text_location_${ObjectSuffix}`).append(`<option value="${value.id}"> ${value.name} </option>`); 
+          })
+        }).catch( error => { console.log(`ERROR RES ${error}`); });
 
         await get_data_api_reference_sources().then(response => {
           if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
