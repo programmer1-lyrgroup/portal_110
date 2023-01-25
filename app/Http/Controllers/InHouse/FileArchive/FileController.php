@@ -45,7 +45,7 @@ class FileController extends Controller
           'z005_branch:new_bchdept_code,name,company_id',
           'z005_branch.company.business_unit:id,new_business_unit_alpha',
           'category:cat_item_code,cat_item_name',
-          'location'
+          'location:id,name'
         ])->find($request->id)
     ];
 

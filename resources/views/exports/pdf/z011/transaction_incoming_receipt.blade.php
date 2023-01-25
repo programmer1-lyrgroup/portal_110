@@ -53,7 +53,7 @@
       <td style="width: 20%; padding-left: 5px;"> LOCATION: </td>
       <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;">
         @if(!empty($data->location))
-        {{ $data->location->location }}
+        {{ $data->location->name }}
         @endif
       </td>
     </tr>
