@@ -5,6 +5,7 @@
       <th> DATE (m/d/y) </th>
       <th> ARR # </th>
       <th> BU </th>
+      <th> COMPANY </th>
       <th> STORE CODE - BRANCH </th>
       <th> CATEGORY </th>
       <th> SUBJECT </th>
@@ -17,6 +18,7 @@
         <td>{{ Carbon\Carbon::parse($file->created_at)->format('m/d/Y') }}</td>
         <td>{{ $file->control_no }}</td>
         <td>{{ $file->z005_branch->company->business_unit->new_business_unit_alpha }}</td>
+        <td>{{ $file->z005_branch->company->name }}</td>
         <td>[{{ $file->z005_branch->new_bchdept_code }}] - {{ $file->z005_branch->name }}</td>
         <td>
           @if(!empty($file->category))

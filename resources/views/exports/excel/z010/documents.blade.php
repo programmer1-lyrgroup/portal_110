@@ -4,6 +4,7 @@
       <th> No. </th>
       <th> ARR # </th>
       <th> BU </th>
+      <th> COMPANY </th>
       <th> STORE CODE - BRANCH </th>
       <th> DOCUMENT TYPE </th>
       <th> MONTH </th>
@@ -18,6 +19,7 @@
         <td>{{ $loop->iteration }}</td>
         <td>{{ $document->transactions->first()->reference_number }}</td>
         <td>{{ $document->branch->bu_code_alpha }}</td>
+        <td>{{ $document->branch->company->name }}</td>
         <td>[{{ $document->branch->new_bchdept_code }}] - {{ $document->branch->name }}</td>
         <td>{{ $document->document_type->Description }}</td>
         <td>{{ Carbon\Carbon::parse($document->month_year)->format('m') }} </td>

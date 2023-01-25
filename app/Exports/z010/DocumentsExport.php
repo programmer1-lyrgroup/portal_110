@@ -20,7 +20,8 @@ class DocumentsExport implements FromView
             'document_type_libcode'
           ])
           ->with([
-            'branch:id,bu_code_alpha,new_bchdept_code,name',
+            'branch:id,company_id,bu_code_alpha,new_bchdept_code,name',
+            'branch.company:id,name',
             'document_type:LibCode,Description',
             'transactions:transaction_id,reference_number'
           ])
