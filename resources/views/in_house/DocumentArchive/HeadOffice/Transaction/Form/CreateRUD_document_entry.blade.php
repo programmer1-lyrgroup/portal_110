@@ -695,7 +695,7 @@
                 memo_date: "${moment(data.memo_date).format('Y-MM-DD')}"
                 subject: "${data.subject}"
                 date_effectivity: "${moment(data.date_effectivity).format('Y-MM-DD')}"
-                date_expiration: ${data.date_expiration}
+                date_expiration: "${moment(data.date_expiration).format('Y-MM-DD')}"
                 category_id: "${data.category}"
                 branch_code: "${data.branch}"
                 remarks: "${data.remarks}"
@@ -706,7 +706,8 @@
             }`
           })
         }).then( async response => {
-          if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
+          if (response.data.errors) console.log(response.data.errors);
+          // if (response.data.errors) Swal.fire({ title: "ERROR RES: ", text: response.data.errors[0].message, icon: 'error' });
           else page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
         }).catch(error => { console.log(error); });
       },
