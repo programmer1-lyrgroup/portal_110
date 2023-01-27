@@ -706,8 +706,7 @@
             }`
           })
         }).then( async response => {
-          if (response.data.errors) console.log(response.data.errors);
-          // if (response.data.errors) Swal.fire({ title: "ERROR RES: ", text: response.data.errors[0].message, icon: 'error' });
+          if (response.data.errors) Swal.fire({ title: "ERROR RES: ", text: response.data.errors[0].message, icon: 'error' });
           else page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
         }).catch(error => { console.log(error); });
       },
