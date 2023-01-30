@@ -71,4 +71,9 @@ class Location extends Model
   {
     return $this->HasMany(static::$locationLogtModel, 'location_id');
   }
+
+  public function setNameAttribute($value)
+  {
+    $this->attributes['name'] = trim($value);
+  }
 }

@@ -24,9 +24,6 @@
       <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="save_form_validate_{{$ObjectSuffix}}">
         <i class="icon icon-md flaticon-interface-1"></i> Save Document
       </button>
-      <button href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-3" id="update_form_{{$ObjectSuffix}}">
-        <i class="icon icon-md flaticon-interface-1"></i> Update Document
-      </button>
     </div>
   </div>
 </div>
@@ -241,6 +238,7 @@
       </div>
       <div class="modal-footer p-3">
         <button type="button" class="btn btn-light-success font-weight-bold" id="save_form_{{$ObjectSuffix}}"><i class="fas fa-print"></i> Save </button>
+        <button type="button" class="btn btn-light-success font-weight-bold" id="update_form_{{$ObjectSuffix}}"><i class="fas fa-print"></i> Update </button>
         <button type="button" class="btn btn-light font-weight-bold" data-dismiss="modal"><i class="fas fa-window-close"></i> Cancel </button>
       </div>
     </div>
@@ -259,20 +257,6 @@
     let CSRF_token;
 
     let document_entry_form;
-
-    let entry_control_number;
-    let entry_file_visibility;
-    let entry_category;
-    let entry_branch;
-    let entry_reference_source;
-    let entry_reference_number;
-    let entry_location;
-    let entry_memo_date;
-    let entry_subject;
-    let entry_date_effectivity;
-    let entry_date_expiration;
-    let entry_remarks;
-    let entry_submitted_by;
     
     let document_id; // for update
 
@@ -431,18 +415,17 @@
 
         await page_code.initiate_page();
 
-        if (!(!document_id || !document_id.trim())) {
-          page_code.get_data_document_details(document_id);
-          $(`#update_form_${ObjectSuffix}`).prop('disabled', false).show();
-        } else {
-          $(`#save_form_validate_${ObjectSuffix}`).prop('disabled', false).show();
-        }
+        if (!(!document_id || !document_id.trim())) page_code.get_data_document_details(document_id);
         
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
         $(`#save_form_validate_${ObjectSuffix}`).click(function(e){
           document_entry_form.validate().then(async function (response) {
             if(response === 'Valid') {
               // show preview
+              await page_code.hide_hearder_buttons();
+              if (!(!document_id || !document_id.trim())) $(`#update_form_${ObjectSuffix}`).prop('disabled', false).show();
+              else $(`#save_form_${ObjectSuffix}`).prop('disabled', false).show();
+
               let data_form = await get_data_form();
               $(`#div_modal_preview_form_${ObjectSuffix}`).modal('toggle');
               $(`#preview_control_number_${ObjectSuffix}`).html(data_form.control_number);
@@ -468,6 +451,12 @@
           await page_code.save_CreateRU_data(await get_data_form());
         });
 
+        $("#update_form_{{$ObjectSuffix}}").click(async function(e){
+          $(`#div_modal_preview_form_${ObjectSuffix}`).modal('hide');
+          await page_code.disable_form();
+          await page_code.update_CRUpdate_data(await get_data_form());
+        });
+
         $("#button_header_discard_{{$ObjectSuffix}}").click( async function (e) {
           Swal.fire({
             title: 'Do you want to exit with unsave form?',
@@ -480,18 +469,6 @@
               page_code.redirect_to("/documents");
             }
           })
-        });
-
-        $("#update_form_{{$ObjectSuffix}}").click(function(e){
-          document_entry_form.validate().then( function (response) {
-            if(response === 'Valid') {
-              page_code.update_CreateRU_data().then( function () {
-                page_code.disable_form();
-              });
-            } else {
-              Swal.fire({ icon: 'error', title: 'Error', text: 'Check input fields.' });
-            }
-          });
         });
 
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
@@ -508,8 +485,6 @@
       // -- INIT PAGE ------------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
       initiate_page : async function () {
-        await page_code.hide_hearder_buttons();
-
         // +++++ init dates ++++++++++++++++++++++++++++++++++++
         await pfn_init_datepicker(`#text_memo_date_${ObjectSuffix}`, null, moment());
         await pfn_init_datepicker(`#text_date_effectivity_${ObjectSuffix}`, null, moment());
@@ -642,7 +617,7 @@
               }
             }`
           })
-        }).then(response => {
+        }).then(async response => {
           if (response.data.errors) {
             Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
           } else {
@@ -657,6 +632,7 @@
             $(`#text_reference_source_${ObjectSuffix}`).val(res_data.ref_type_id).trigger('change');
             $(`#text_reference_number_${ObjectSuffix}`).val(res_data.ref_no);
             $(`#text_location_${ObjectSuffix}`).val(res_data.file_location_id).trigger('change');
+            $(`#text_branch_${ObjectSuffix}`).val(res_data.new_bchdept_code).trigger('change');
             $(`#text_memo_date_${ObjectSuffix}`).val(res_data.memo_date);
             $(`#text_subject_${ObjectSuffix}`).val(res_data.subject);
             $(`#text_date_effectivity_${ObjectSuffix}`).val(res_data.date_effectivity);
@@ -665,11 +641,12 @@
 
             if (!(!res_data.date_expiration || !res_data.date_expiration.trim())) {
               $(`#text_date_expiration_${ObjectSuffix}`).val(res_data.date_expiration);
-              $(`#text_checkbox_date_expiration_${ObjectSuffix}`).prop('checked', false).trigger('change');
+              $(`#text_checkbox_date_expiration_${ObjectSuffix}`).prop('checked', false).prop('disabled', true ).trigger('change');
             } else {
               $(`#text_checkbox_date_expiration_${ObjectSuffix}`).prop('checked', true).trigger('change');
             }
           }
+          await page_code.disable_form()
         }).catch(error => { console.log(error); });
       },
 
@@ -711,7 +688,7 @@
         }).catch(error => { console.log(error); });
       },
 
-      update_CreateRU_data : async function(){
+      update_CRUpdate_data : async function(data){
         await Swal.fire({
           title: 'Do you want to save this Transaction?',
           showDenyButton: true,
@@ -719,50 +696,40 @@
           confirmButtonText: 'Save',
           denyButtonText: `Cancel`,
         }).then( async (result) => {
-          entry_control_number = jQuery("#text_control_number_" + ObjectSuffix).val();
-          entry_file_visibility = jQuery("#text_file_visibility_" + ObjectSuffix).val();
-          entry_category = jQuery("#text_category_" + ObjectSuffix).val();
-          entry_reference_source = jQuery("#text_reference_source_" + ObjectSuffix).val();
-          entry_reference_number = jQuery("#text_reference_number_" + ObjectSuffix).val();
-          entry_location = jQuery("#text_location_" + ObjectSuffix).val();
-          entry_memo_date = jQuery("#text_memo_date_" + ObjectSuffix).val();
-          entry_subject = jQuery("#text_subject_" + ObjectSuffix).val();
-          entry_date_effectivity = jQuery("#text_date_effectivity_" + ObjectSuffix).val();
-          entry_date_expiration = ((jQuery("#text_date_expiration_" + ObjectSuffix).val())?'"'+moment(jQuery("#text_date_expiration_" + ObjectSuffix).val()).format('Y-MM-DD')+'"':null);
-          entry_remarks = jQuery("#text_remarks_" + ObjectSuffix).val();
-          entry_submitted_by = jQuery("#text_submitted_by_" + ObjectSuffix).val();
-            
           if (result.isConfirmed) {
             await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
               method: "post",
               headers: {
                 'Content-type': 'application/json',
-                'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
+                'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}`
               },
               data: JSON.stringify({
                 query: `mutation {
                   HO_Archive_Document_Update (
-                    ho_document_id:`+document_id+` 
-                    control_no: "`+entry_control_number+`"
-                    file_visibility: "`+entry_file_visibility+`"
-                    ref_doc: "`+entry_reference_source+`" 
-                    ref_no: "`+entry_reference_number+`"
-                    location_id: `+parseInt(entry_location)+`
-                    memo_date: "`+moment(entry_memo_date).format('Y-MM-DD')+`"
-                    subject: "`+entry_subject+`"
-                    date_effectivity: "`+moment(entry_date_effectivity).format('Y-MM-DD')+`"
-                    date_expiration: `+entry_date_expiration+`
-                    category_id: "`+entry_category+`"
-                    branch_code: "`+entry_branch+`"
-                    remarks: "`+entry_remarks+`"
-                    submitted_by: "${entry_submitted_by}"
+                    ho_document_id: ${document_id} 
+                    control_no: "${data.control_number}"
+                    file_visibility: "${data.file_visibility}"
+                    ref_doc: "${data.reference_source}" 
+                    ref_no: "${data.reference_number}"
+                    allow_dup_Refno: "N",
+                    location_id: ${parseInt(data.location_id)}
+                    memo_date: "${moment(data.memo_date).format('Y-MM-DD')}"
+                    subject: "${data.subject}"
+                    date_effectivity: "${moment(data.date_effectivity).format('Y-MM-DD')}"
+                    date_expiration: "${moment(data.date_expiration).format('Y-MM-DD')}"
+                    category_id: "${data.category}"
+                    branch_code: "${data.branch}"
+                    remarks: "${data.remarks}"
+                    submitted_by: "${data.submitted_by}"
                   ) {
                     Level Message ID Status
                   }
                 }`
               }) 
             }).then( response => {
-              page_code.redirect_to("/document/show/"+response.data.data.HO_Archive_Document_Create[0].ID);
+              console.log('update response');
+              console.log(response);
+              page_code.redirect_to(`/document/show/${response.data.data.HO_Archive_Document_Update[0].ID}`);
             }).catch(error => { console.log(error); });
           } else if (result.isDenied) {
             Swal.fire('Transaction NOT saved!', '', 'info');
@@ -779,7 +746,8 @@
         jQuery(`#text_category_${ObjectSuffix}`).prop('disabled', disabled);
         jQuery(`#text_reference_source_${ObjectSuffix}`).prop('disabled', disabled);
         jQuery(`#text_reference_number_${ObjectSuffix}`).prop('disabled', disabled);
-        jQuery(`#text_location_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_branch_${ObjectSuffix}`).prop('disabled', disabled);
+        jQuery(`#text_location_${ObjectSuffix}`).prop('disabled', !disabled);
         jQuery(`#text_memo_date_${ObjectSuffix}`).prop('disabled', disabled).prop('readonly', !disabled);
         jQuery(`#text_subject_${ObjectSuffix}`).prop('disabled', disabled);
         jQuery(`#text_date_effectivity_${ObjectSuffix}`).prop('disabled', disabled).prop('readonly', !disabled);
@@ -790,8 +758,8 @@
 
       hide_hearder_buttons : function (disabled = true) {
         jQuery("#button_header_discard_" + ObjectSuffix).prop('disabled', !disabled);
-        jQuery("#save_form_validate_" + ObjectSuffix).prop('disabled', disabled).hide();
         jQuery("#update_form_" + ObjectSuffix).prop('disabled', disabled).hide();
+        jQuery("#save_form_" + ObjectSuffix).prop('disabled', disabled).hide();
       },
 
       redirect_to : function (link) {
