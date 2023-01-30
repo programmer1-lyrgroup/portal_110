@@ -343,7 +343,7 @@
         // Hide the StickyToolbar
         MainApp.hide_APP_StickyToolbar();
         
-        jQuery("#button_header_update_" + ObjectSuffix).hide();
+        // jQuery("#button_header_update_" + ObjectSuffix).hide();
         jQuery("#button_header_deactivate_" + ObjectSuffix).hide();
         jQuery("#button_header_print_separation_" + ObjectSuffix).hide();
         jQuery("#button_header_print_" + ObjectSuffix).hide();
