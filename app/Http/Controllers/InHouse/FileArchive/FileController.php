@@ -9,6 +9,7 @@ use App\Exports\z011\FilesExport;
 
 use App\Models\BusinessUnit\Branch;
 use App\Models\FileArchive\File;
+use App\Models\FileArchive\Location;
 
 use Auth;
 use Excel;
@@ -17,6 +18,18 @@ use Storage;
 
 class FileController extends Controller
 {
+  public function transfer_location(Request $request)
+  {
+    $location = Location::find($request->location_id);
+    $file = File::find($request->file_id);
+
+    $file->location()->dissociate();
+    $file->location()->associate($location);
+    $file->save();
+
+    return response()->success($file);
+  }
+
   public function export_excel()
   {
     return Excel::download(new FilesExport, 'file_archive.xlsx');
@@ -73,22 +86,5 @@ class FileController extends Controller
     $pdf->save($dest);
 
     return response()->success($NEW_FILE_NAME);
-
-
-     // control_no: "00019"
-     //        archive_no: "2205-00001"
-     //        subject: "SIGNATORIES FOR BPI APOKON BRANCH"
-     //        ref_no: "RES003-2022"
-     //        ref_doc: "ePDF"
-     //        memo_date: "2022-02-11"
-     //        category_id: "CLGL1"//------relationship done
-     //        date_effectivity: "2022-02-11"
-     //        file_visibility: "PUBLIC"
-     //        date_expiration: null
-     //        location_id: 1 //------relationship
-     //        submitted_by: null
-     //        remarks: ""
-     //        branch_code: "B005" //------relationship done
-
   }
 }

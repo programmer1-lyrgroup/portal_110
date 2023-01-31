@@ -248,6 +248,7 @@ Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 
 
 Route::get('/z011/files/export_excel', [FileArchive\FileController::class, 'export_excel'])->name('z011.files.export_excel');
 Route::post('/z011/file/receipt', [FileArchive\FileController::class, 'receipt'])->name('z011.files.receipt');
+Route::post('/z011/file/transfer_location', [FileArchive\FileController::class, 'transfer_location'])->name('z011.file.transfer_location');
 
 Route::post('/z011/locations', [FileArchive\LocationController::class, 'index'])->name('z011.locations');
 Route::post('/z011/location/store', [FileArchive\LocationController::class, 'store'])->name('z011.location.store');

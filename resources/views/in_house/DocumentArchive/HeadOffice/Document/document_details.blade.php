@@ -29,10 +29,16 @@
         <div class="dropdown-menu p-0 m-0 dropdown-menu-md dropdown-menu-right py-3">
           <!--begin::Navigation-->
           <ul class="navi navi-hover py-5">
-            <li class="navi-item" id="button_header_update_{{$ObjectSuffix}}">
+            <!-- <li class="navi-item" id="button_header_update_{{$ObjectSuffix}}">
               <a href="javascript:;" class="navi-link" onclick="javascript:MainApp.setPage(this);" attr-href="{{url('/')}}/headOffice/archive/transaction/store/{{$document_id}}">
                 <span class="navi-icon"><i class="flaticon-edit-1 text-primary"></i></span>
                 <span class="navi-text"> Update </span>
+              </a>
+            </li> -->
+            <li class="navi-item" id="button_header_transfer_location_{{$ObjectSuffix}}">
+              <a href="javascript:;" class="navi-link" id="button_transfer_location_form_modal_{{$ObjectSuffix}}">
+                <span class="navi-icon"><i class="fas fa-file-export text-info"></i></span>
+                <span class="navi-text"> Transfer Location </span>
               </a>
             </li>
             <li class="navi-item" id="button_header_deactivate_{{$ObjectSuffix}}">
@@ -50,8 +56,8 @@
             </li>
             <li class="navi-item">
               <a href="javascript:;" class="navi-link" id="button_print_{{$ObjectSuffix}}">
-                <span class="navi-icon"><i class="mdi mdi-printer mdi-24px text-info mr-2"></i></span>
-                <span class="navi-text"> Printsss </span>
+                <span class="navi-icon"><i class="flaticon2-print text-danger"></i></span>
+                <span class="navi-text"> Print </span>
               </a>
             </li>
           </ul>
@@ -329,6 +335,9 @@
       });
     };
 
+    let get_api_file_locations = async function () {
+      return await pfn_api(`{{ route('z011.locations') }}`).catch( error => { console.log(`ERROR RES ${error}`); });
+    };
 
     // ----------------------------------------------------------------------------------------------
     // -- (End of) Namespace Global Variable
@@ -367,9 +376,53 @@
         // +++++ init modals +++++++++++++++++++++++++++++++++++
         
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
-        jQuery("#button_deactivate_form_modal_" + ObjectSuffix).on("click", function() {
-          jQuery("#div_modal_deactivation_form_" + ObjectSuffix).modal('toggle');
+        $(`#button_deactivate_form_modal_${ObjectSuffix}`).on("click", function() {
+          $(`#div_modal_deactivation_form_${ObjectSuffix}`).modal('toggle');
         });
+
+        $(`#button_transfer_location_form_modal_${ObjectSuffix}`).on("click", async function() {
+          let locations = [];
+          await get_api_file_locations().then(async response => {
+            $(response.data.data).each(function( index, value ) {
+              locations.push({value: value.id, text: value.name});
+            })
+          });
+
+          let selected_location = await Swal.fire({
+            title: 'Select field validation',
+            input: 'select',
+            inputOptions: locations.reduce((obj, item) => {
+              obj[item.value] = item.text;
+              return obj;
+            }, {}),
+            inputPlaceholder: 'Select a Location',
+            showCancelButton: true
+          });
+
+          if (selected_location.value) {
+            console.log('selected_location.value');
+            console.log(selected_location.value);
+            await pfn_api(`{{ route('z011.file.transfer_location') }}`, {
+              file_id: document_id,
+              location_id: selected_location.value
+            }).then(async response => {
+              Swal.fire(`File transferred!`);
+
+              let aHref = document.createElement("a");
+              aHref.setAttribute("href", "javascript:void(0);");
+              aHref.setAttribute("class", "hide");
+              aHref.setAttribute("attr-href", "{{url('/')}}/headOffice/archive/document/show/"+document_id);
+              aHref.setAttribute("onclick","javascript:MainApp.setPage(this);");
+              aHref.click();
+              aHref.remove();
+
+            }).catch( error => { console.log(`ERROR RES ${error}`); });
+          } else {
+            Swal.fire('You select nothing', '', 'error')
+          }
+        });
+
+        
 
         jQuery(`#button_print_${ObjectSuffix}`).on('click',async function() {
           await axios(`{{ route('z011.files.receipt') }}`, {
