@@ -48,6 +48,8 @@ class TransactionModel extends Model
     'reference_date',
     'code',
     'type',
+    'document_date',
+    'location',
     'received_by',
     'submitted_by',
     'remarks'

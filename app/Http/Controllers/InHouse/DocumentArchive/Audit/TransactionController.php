@@ -17,6 +17,7 @@ use App\Models\DocumentArchive\Audit\GroupModel;
 use App\Models\DocumentArchive\Audit\GroupCommentModel;
 use App\Models\DocumentArchive\Audit\LibraryModel;
 use App\Models\DocumentArchive\Audit\TransactionModel;
+use App\Models\DocumentArchive\Location;
 
 use Carbon\Carbon;
 use Auth;
@@ -83,16 +84,18 @@ class TransactionController extends Controller
         // get data
         $transactions = TransactionModel::withCount(['groups'])
             ->with([
-              'groups',
-              'groups.comment',
+              'groups:group_id,location_id,document_type_libcode,branch_code,month_year,status',
+              'groups.comment:id,group_id,description',
               'groups.branch:new_bchdept_code,name,business_unit,bu_code_alpha,company',
-              'groups.document_type:LibCode,Description'
+              'groups.document_type:LibCode,Description',
+              'groups.location:id,name',
             ])
             // ->where('reference_number','like','%'.trim($rr_number).'%')
             // ->where('type','like','%'.trim($type).'%')
             // ->where('received_by','like','%'.trim($received_by).'%')
             // ->where('submitted_by','like','%'.trim($submitted_by).'%')
             // ->whereBetween('datecreated',[trim($date_from), trim($date_to)])
+            ->take(400)
             ->get();
 
         return response()->success($transactions, 'success');
@@ -113,33 +116,29 @@ class TransactionController extends Controller
         $ObjectSuffix = $this->ObjectSuffix;
         $Transaction_New = $this->Transaction_New;
 
-        if ($type == 'tt001') {
-          return view('in_house.DocumentArchive.Audit.Transaction.Form.incoming_form', compact('ObjectSuffix','Transaction_New','transaction_type'));
-        } else if ($type == 'tt002') {
-          return view('in_house.DocumentArchive.Audit.Transaction.Form.return_form', compact('ObjectSuffix','Transaction_New','transaction_type'));
-        } else if ($type == 'tt003') {
-          return view('in_house.DocumentArchive.Audit.Transaction.Form.borrowing_form', compact('ObjectSuffix','Transaction_New','transaction_type'));
-        } else if ($type == 'tt004') {
-          return view('in_house.DocumentArchive.Audit.Transaction.Form.outgoing_form', compact('ObjectSuffix','Transaction_New','transaction_type'));
-        } else {
-          return view('in_house.DocumentArchive.Audit.Transaction.transactions', compact('ObjectSuffix','Transaction_New'));
-        }
+        if ($type == 'tt001') return view('in_house.DocumentArchive.Audit.Transaction.Form.incoming_form', compact('ObjectSuffix','Transaction_New','transaction_type'));
+        else if ($type == 'tt002') return view('in_house.DocumentArchive.Audit.Transaction.Form.return_form', compact('ObjectSuffix','Transaction_New','transaction_type'));
+        else if ($type == 'tt003') return view('in_house.DocumentArchive.Audit.Transaction.Form.borrowing_form', compact('ObjectSuffix','Transaction_New','transaction_type'));
+        else if ($type == 'tt004') return view('in_house.DocumentArchive.Audit.Transaction.Form.outgoing_form', compact('ObjectSuffix','Transaction_New','transaction_type'));
+        else return view('in_house.DocumentArchive.Audit.Transaction.transactions', compact('ObjectSuffix','Transaction_New'));
       }else{
         try {
           $current_user = EmployeeModel::find(Auth::user()->EMPID);
+          $location = Location::find($request->location);
+          $branch = BranchModel::find($request->branch_code);
+
           $trasaction_info = array(
               'reference_number' => $request->rr_number,
               'reference_date' => Carbon::parse($request->rr_date),
               'code' => Str::uuid()->toString(),
               'received_by' => $current_user->FIRSTNAME.' '.$current_user->LASTNAME,
               'submitted_by' => $request->submitted_by,
+              'document_date' => Carbon::parse($request->month_year)->format('Y-d-m'),
+              'location' => $location->name,
               'remarks' => $request->remarks
             );
 
           if ($type == 'tt001') { // TRANSACTION (Incoming)
-            $branch = BranchModel::find($request->branch_code);
-            $group_location = $request->location;
-
             // Creating TRANSACTION (Incoming)
             $transaction = TransactionModel::create(array_merge($trasaction_info, ['type' => 'INCOMING']));
 
@@ -150,12 +149,12 @@ class TransactionController extends Controller
               $group = GroupModel::create([
                 "name" => null,
                 "month_year" => Carbon::parse($request->month_year)->format('Y-d-m'),
-                "location" => $group_location,
                 'status' => "IN"
               ]);
 
               if (isset($document_type['comment'])) $group->comment()->create(array('description' => $document_type['comment']));
 
+              $group->location()->associate($location);
               $group->transactions()->attach($transaction);
               $group->document_type()->associate($doc_type);
               $group->branch()->associate($branch);
@@ -204,9 +203,7 @@ class TransactionController extends Controller
 
   public function show(Request $request)
   {
-    $transaction = TransactionModel::find($request->transaction_id)->with(['group']);
-
-    return response()->success($transaction);
+    return response()->success($transaction = TransactionModel::find($request->transaction_id)->with(['group']));
   }
 
   public function insert_document(Request $request, $transaction_id)
@@ -214,7 +211,6 @@ class TransactionController extends Controller
     $current_user = EmployeeModel::find(Auth::user()->EMPID);
     $transaction = TransactionModel::find($transaction_id);
     $branch = BranchModel::find($request->store_code);
-    
     
     // Creating GROUP
     $document_types = $request->document_types;
@@ -244,7 +240,15 @@ class TransactionController extends Controller
   {
     $data = [
       'data' => TransactionModel::with([
-            'groups'
+            'groups:group_id,branch_code,month_year'
+          ])
+          ->select([
+            'transaction_id',
+            'reference_number',
+            'reference_date',
+            'type',
+            'received_by',
+            'submitted_by'
           ])
           // ->whereBetween('datecreated',[trim($date_from), trim($date_to)])
           ->get()
@@ -281,10 +285,11 @@ class TransactionController extends Controller
   {
     $data = [
       'data' => TransactionModel::with([
-              'groups',
-              'groups.comment',
+              'groups:group_id,location_id,document_type_libcode,branch_code,month_year,status',
+              'groups.comment:id,group_id,description',
               'groups.branch:bu_code_alpha,business_unit,company,co_code,name,new_bchdept_code',
-              'groups.document_type:LibCode,Description'
+              'groups.document_type:LibCode,Description',
+              'groups.location:id,name',
             ])->find($request->transaction_id)
     ];
 
@@ -312,8 +317,6 @@ class TransactionController extends Controller
     $NEW_FILE_NAME = uniqid() . 'empPDF' . Auth::user()->EMPID . '.pdf';
     $dest = Storage::disk('portal_public')->getDriver()->getAdapter()->getPathPrefix() . '/tmp/pdf/' . $NEW_FILE_NAME;
     $pdf->save($dest);
-
-    
 
     return response()->success($NEW_FILE_NAME);
   }

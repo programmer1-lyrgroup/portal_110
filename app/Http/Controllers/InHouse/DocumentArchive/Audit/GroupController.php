@@ -96,7 +96,7 @@ class GroupController extends Controller
                   $query->where('location',$location);
                 })
                 ->when(empty($store_code), function ($query) {
-                  $query->take(1000);
+                  $query->take(600);
                 })->get();
 
         return response()->success($groups, 'Success');

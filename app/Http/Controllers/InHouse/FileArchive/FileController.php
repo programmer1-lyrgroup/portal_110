@@ -20,11 +20,8 @@ class FileController extends Controller
 {
   public function transfer_location(Request $request)
   {
-    $location = Location::find($request->location_id);
     $file = File::find($request->file_id);
-
-    $file->location()->dissociate();
-    $file->location()->associate($location);
+    $file->location()->associate(Location::find($request->location_id));
     $file->save();
 
     return response()->success($file);

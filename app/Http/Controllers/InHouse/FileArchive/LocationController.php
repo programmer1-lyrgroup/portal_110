@@ -20,7 +20,7 @@ class LocationController extends Controller
   { 
     if($request->isMethod('post')){
       if ($request->init_page == true) return view('system.z011_File_Archive.Location.locations', array('ObjectSuffix' => HTMLObjectSuffix::get_HTMLObjectSuffix()) );  
-      else return response()->success(Location::withCount('files')->orderBy('created_at', 'DESC')->get(), 'success');
+      else return response()->success(Location::getLocation(), 'success');
     } else return response()->error('Bad Access!');
   }
 
@@ -30,9 +30,14 @@ class LocationController extends Controller
       if($request->init_page) return null;
       else{
         try {
-          $location = Location::create(array('name' => $request->name, 'active' => 1));
+          $user = Auth::user();
 
-          $location_log = LocationLog::create(array('action' => 'created', 'responsible' => Auth::user()->EMPID));
+          $location = Location::create(array('name' => $request->name, 'active' => 1));
+          $location->created_by()->associate($user);
+          $location->updated_by()->associate($user);
+          $location->save();
+
+          $location_log = LocationLog::create(array('action' => 'created', 'responsible' => $user->id));
           $location_log->location()->associate($location);
           $location_log->save();
 

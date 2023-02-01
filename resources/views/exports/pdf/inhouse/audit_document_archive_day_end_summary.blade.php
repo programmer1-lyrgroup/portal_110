@@ -56,7 +56,7 @@
         <td style="width: 14%;"> {{ $transaction->reference_number }} </td>
         <td style="width: 16%;"> {{ Carbon\Carbon::parse($transaction->reference_date)->format('m-d-Y') }} </td>
         <td style="width: 14%;"> {{ $transaction->groups->first()->branch_code }} </td>
-        <td style="width: 14%;"> {{ Carbon\Carbon::parse($transaction->month_year)->format('F Y') }} </td>
+        <td style="width: 14%;"> {{ Carbon\Carbon::parse($transaction->groups->first()->month_year)->format('F Y') }} </td>
         <td style="width: 9%;"> {{ $transaction->type }} </td>
         <td style="width: 14%;"> {{ $transaction->received_by }} </td>
         <td style="width: 14%;"> {{ $transaction->submitted_by }} </td>

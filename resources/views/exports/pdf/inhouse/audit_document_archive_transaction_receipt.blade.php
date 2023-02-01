@@ -75,7 +75,7 @@
     </tr>
 		<tr>
       <td style="width: 15%; font-size: 11px;"> LOCATION: </td>
-      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->groups->first()->location }} </td>
+      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->groups->first()->location->name }} </td>
       <td style="width: 15%; font-size: 11px; padding-left: 15px;"> DOCUMENT DATE: </td>
       <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">
         {{ Carbon\Carbon::parse($data->groups->first()->month_year)->format('m-y') }}

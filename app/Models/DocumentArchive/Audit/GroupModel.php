@@ -20,6 +20,8 @@ use App\Models\DocumentArchive\Audit\GroupCommentModel;
 use App\Models\DocumentArchive\Audit\LibraryModel;
 use App\Models\DocumentArchive\Audit\TransactionModel;
 
+use App\Models\DocumentArchive\Location;
+
 class GroupModel extends Model
 {
   use HasFactory;
@@ -52,7 +54,6 @@ class GroupModel extends Model
    */
   protected $fillable = [
     'month_year',
-    'location',
     'status'
   ];
 
@@ -106,6 +107,13 @@ class GroupModel extends Model
   protected static $libraryModel = LibraryModel::class;
 
   /**
+   * The Data Location model.
+   *
+   * @var string
+   */
+  protected static $locationModel = Location::class;
+
+  /**
    * The Transaction model.
    *
    * @var string
@@ -150,6 +158,16 @@ class GroupModel extends Model
   public function document_type(): BelongsTo
   {
     return $this->BelongsTo(static::$libraryModel, 'document_type_libcode', 'LibCode');
+  }
+
+  /**
+   * Returns the location relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+   */
+  public function location(): BelongsTo
+  {
+    return $this->BelongsTo(static::$locationModel, 'location_id');
   }
 
   /**

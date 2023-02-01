@@ -381,24 +381,24 @@
       },
 
       action_data_table_transactions:function () {
-        jQuery(table_name_transactions + " tbody").on('click',"button#button_edit_incoming_details", function(e){
-          var nRow = jQuery(this).parents('tr')[0];
+        $(table_name_transactions + " tbody").on('click',"button#button_edit_incoming_details", function(e){
+          var nRow = $(this).parents('tr')[0];
           var aData = dt_transactions.row( nRow ).data();
           console.log(aData);
 
-          jQuery("#label_confirmed_by_" + ObjectSuffix)
+          $(`#label_confirmed_by_${ObjectSuffix}`)
             .text((aData.type === 'INCOMING')?"Encoder Name":(aData.type === 'BORROW')?"Borrower":(aData.type === 'RETURN')?"Return By": "ConfirmedBy");
-          jQuery("#text_detail_rr_number_" + ObjectSuffix).val(aData.reference_number);
-          jQuery("#text_detail_rr_date_" + ObjectSuffix).val(moment(aData.reference_date).format('MMMM DD, Y'));
-          jQuery("#text_details_remarks_" + ObjectSuffix).val(aData.remarks);
-          jQuery("#text_detail_branch_" + ObjectSuffix).val(`${aData.groups[0].branch.company} - ${aData.groups[0].branch.name}`);
-          jQuery("#text_detail_business_unit_" + ObjectSuffix).val(`[${aData.groups[0].branch.bu_code_alpha}] - ${aData.groups[0].branch.business_unit}`);
-          jQuery("#text_detail_month_year_" + ObjectSuffix).val(moment(aData.groups[0].month_year).format('MMMM Y'));
-          jQuery("#text_details_location_" + ObjectSuffix).val(aData.groups[0].location);
-          jQuery("#text_confirmed_by_" + ObjectSuffix).val(aData.received_by);
-          jQuery("#text_purpose_" + ObjectSuffix).val(aData.submitted_by);
-          jQuery("#text_status_" + ObjectSuffix).removeClass("bg-sucess bg-primary bg-warning bg-info bg-danger");
-          jQuery("#text_status_" + ObjectSuffix)
+          $(`#text_detail_rr_number_${ObjectSuffix}`).val(aData.reference_number);
+          $(`#text_detail_rr_date_${ObjectSuffix}`).val(moment(aData.reference_date).format('MMMM DD, Y'));
+          $(`#text_details_remarks_${ObjectSuffix}`).val(aData.remarks);
+          $(`#text_detail_branch_${ObjectSuffix}`).val(`${aData.groups[0].branch.company} - ${aData.groups[0].branch.name}`);
+          $(`#text_detail_business_unit_${ObjectSuffix}`).val(`[${aData.groups[0].branch.bu_code_alpha}] - ${aData.groups[0].branch.business_unit}`);
+          $(`#text_detail_month_year_${ObjectSuffix}`).val(moment(aData.groups[0].month_year).format('MMMM Y'));
+          $(`#text_details_location_${ObjectSuffix}`).val(aData.groups[0].location.name);
+          $(`#text_confirmed_by_${ObjectSuffix}`).val(aData.received_by);
+          $(`#text_purpose_${ObjectSuffix}`).val(aData.submitted_by);
+          $(`#text_status_${ObjectSuffix}`).removeClass("bg-sucess bg-primary bg-warning bg-info bg-danger");
+          $(`#text_status_${ObjectSuffix}`)
             .addClass((aData.type === 'INCOMING') ? "bg-success": (aData.type === 'BORROW') ? "bg-warning":(aData.type === 'RETURN') ? "bg-info": "bg-danger")
             .text(aData.type);
 
@@ -415,9 +415,9 @@
           });
           
           $(`#text_details_doctypes_${ObjectSuffix}`).html("");
-          jQuery.each(aData.groups, function (index, value) {
+          $.each(aData.groups, function (index, value) {
             let comment = (value.comment) ? 'Comment: '+ value.comment.description : '';
-            jQuery("#text_details_doctypes_" + ObjectSuffix).append(`
+            $(`#text_details_doctypes_${ObjectSuffix}`).append(`
               <div class="d-flex align-items-center pb-2">
                 <div class="d-flex flex-column flex-grow-1">
                   <p class="text-dark-75 font-weight-bold text-hover-primary font-size-lg mb-1">
@@ -430,7 +430,7 @@
           });
 
           index_transactions_summary.fill_data_transaction_attached_group(aData.groups);
-          jQuery("#div_modal_transaction_details_" + ObjectSuffix).modal('toggle');
+          $("#div_modal_transaction_details_" + ObjectSuffix).modal('toggle');
         });
       },
 

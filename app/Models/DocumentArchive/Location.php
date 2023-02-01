@@ -12,6 +12,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Models\DocumentArchive\Document;
 use App\Models\DocumentArchive\LocationLog;
 
+use App\Models\DocumentArchive\Audit\GroupModel;
+
+
 class Location extends Model
 {
   use HasFactory;
@@ -45,7 +48,7 @@ class Location extends Model
    *
    * @var string
    */
-  protected static $documentModel = Document::class;
+  protected static $documentModel = GroupModel::class;
 
   /**
    * The Location Log model.

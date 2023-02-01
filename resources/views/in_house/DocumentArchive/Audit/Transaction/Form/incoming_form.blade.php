@@ -137,12 +137,14 @@
                   <div class="col-4">
                     <label class="col-form-label" for="text_document_month_year_{{$ObjectSuffix}}"> DOCUMENT DATE </label>
                     <input type="text" class="form-control" id="text_document_month_year_{{$ObjectSuffix}}" maxlength="14" disabled />
-                    <span class="form-text text-danger" id="text_document_error_month_year_{{$ObjectSuffix}}"> Branch Required! Select one. </span>
+                    <span class="form-text text-danger" id="text_document_error_month_year_{{$ObjectSuffix}}"> Feild Required! Select one. </span>
                   </div>
                   <div class="col-8">
                     <label class="col-form-label" for="text_document_location_{{$ObjectSuffix}}"> LOCATION </label>
-                    <input type="text" class="form-control" id="text_document_location_{{$ObjectSuffix}}" maxlength="90" disabled />
-                    <span class="form-text text-danger" id="text_document_error_location_{{$ObjectSuffix}}"> Branch Required! Select one. </span>
+                    <select name="text_document_location_{{$ObjectSuffix}}" class="form-control" id="text_document_location_{{$ObjectSuffix}}" style="width: 100%">
+                      <option value="" disabled selected> --Select branch-- </option>
+                    </select>
+                    <span class="form-text text-danger" id="text_document_error_location_{{$ObjectSuffix}}"> Location Required! Select one. </span>
                   </div>
                 </div>
                 <div class="row">
@@ -218,6 +220,16 @@
         });
         $(`#text_document_branch_${ObjectSuffix}`).append(current_text);
       });
+
+      await get_data_api_location().then( async response => {
+        let current_text = '';
+        $(response.data.data).each(function( index, value ) {
+          let active = (!value.active) ? 'disabled' : null;
+          current_text = current_text + `<option value="${value.id}" ${active}> ${value.name} </option>`;
+        });
+        $(`#text_document_location_${ObjectSuffix}`).append(current_text);
+      });
+      
     };
 
     let get_form_data = async function () {
@@ -300,6 +312,10 @@
       return await pfn_api(`{{ route('z005.companies') }}`).catch(error => { console.log(`ERROR RES: ${error}`); });
     };
 
+    let get_data_api_location = async function () {
+      return await pfn_api(`{{ route('z010.locations') }}`).catch(error => { console.log(`ERROR RES: ${error}`); });
+    };
+
     let get_business_unit = async function (id) {      
       return await pfn_api("{{ route('z005.business_unit.show') }}", { id: id }).catch(error => { console.log(`ERROR RES: ${error}`); });
     };
@@ -350,8 +366,9 @@
 
         // +++++ init select +++++++++++++++++++++++++++++++++++
         pfn_init_select2([
-          {input_id: "#text_document_type_" + ObjectSuffix, place_holder: "Select Document Type"},
-          {input_id: `#text_document_branch_${ObjectSuffix}`, place_holder: "Select Document Type"}
+          {input_id: `#text_document_type_${ObjectSuffix}`, place_holder: "Select Document Type"},
+          {input_id: `#text_document_branch_${ObjectSuffix}`, place_holder: "Select Branch"},
+          {input_id: `#text_document_location_${ObjectSuffix}`, place_holder: "Select Location"}
         ]);
 
         // +++++ init tables +++++++++++++++++++++++++++++++++++
