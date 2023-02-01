@@ -212,7 +212,7 @@ class TransactionController extends Controller
   {
     $current_user = EmployeeModel::find(Auth::user()->EMPID);
     $transaction = TransactionModel::find($transaction_id);
-    $branch = Branch::find($request->store_code);
+    $branch = Branch::where('new_bchdept_code',$request->branch_code)->get();
     
     // Creating GROUP
     $document_types = $request->document_types;
