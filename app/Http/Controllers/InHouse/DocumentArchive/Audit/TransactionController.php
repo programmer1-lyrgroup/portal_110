@@ -9,7 +9,8 @@ use Illuminate\Support\Str;
 use App\External\HTMLObjectSuffix;
 use App\Models\Application\File\CustomerModel;
 
-use App\Models\DocumentArchive\Audit\External\BranchModel;
+use App\Models\BusinessUnit\Branch;
+
 use App\Models\DocumentArchive\Audit\External\EmployeeModel;
 
 use App\Models\DocumentArchive\Audit\DocumentModel;
@@ -125,7 +126,7 @@ class TransactionController extends Controller
         try {
           $current_user = EmployeeModel::find(Auth::user()->EMPID);
           $location = Location::find($request->location);
-          $branch = BranchModel::find($request->branch_code);
+          $branch = Branch::where('new_bchdept_code',$request->branch_code)->get();
 
           $trasaction_info = array(
               'reference_number' => $request->rr_number,
@@ -135,6 +136,7 @@ class TransactionController extends Controller
               'submitted_by' => $request->submitted_by,
               'document_date' => Carbon::parse($request->month_year)->format('Y-d-m'),
               'location' => $location->name,
+              'store_code' => $branch->new_bchdept_code,
               'remarks' => $request->remarks
             );
 
@@ -210,7 +212,7 @@ class TransactionController extends Controller
   {
     $current_user = EmployeeModel::find(Auth::user()->EMPID);
     $transaction = TransactionModel::find($transaction_id);
-    $branch = BranchModel::find($request->store_code);
+    $branch = Branch::find($request->store_code);
     
     // Creating GROUP
     $document_types = $request->document_types;

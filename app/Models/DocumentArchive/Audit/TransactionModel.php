@@ -50,6 +50,7 @@ class TransactionModel extends Model
     'type',
     'document_date',
     'location',
+    'store_code',
     'received_by',
     'submitted_by',
     'remarks'
