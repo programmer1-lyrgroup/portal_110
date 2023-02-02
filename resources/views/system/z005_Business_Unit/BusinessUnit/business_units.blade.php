@@ -5,24 +5,18 @@
         <h5 class="text-dark font-weight-bold my-1 mr-5"> Business Unit </h5>
         <ul class="breadcrumb breadcrumb-transparent breadcrumb-dot font-weight-bold p-0 my-2 font-size-sm">
           <li class="breadcrumb-item text-muted">
-            <a href="javascript:;" class='text-primary' onclick="javascript:MainApp.setPage(this);" attr-href="{{url('/')}}/headOffice/archive/documents"> Summary</a>
+            <a href="javascript:;" class='text-primary' onclick="javascript:MainApp.setPage(this);" attr-href="{{ route('z005.business_units') }}"> Summary </a>
           </li>
         </ul>
       </div>
     </div>
-    <div class="d-flex align-items-center">
+   <!--  <div class="d-flex align-items-center">
       <div class="dropdown dropdown-inline" data-toggle="tooltip" title="Quick actions" data-placement="left">
         <a href="#" class="btn btn-light-primary font-weight-bolder btn-sm mr-lg-5" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           <i class="icon icon-md flaticon-interface-1"></i> Actions
         </a>
         <div class="dropdown-menu p-0 m-0 dropdown-menu-md dropdown-menu-right py-3">
           <ul class="navi navi-hover py-5">
-            <li class="navi-item">
-              <a href="#" class="navi-link" onclick="javascript:MainApp.setPage(this);" attr-href="{{url('/')}}/headOffice/archive/transaction/store">
-                <span class="navi-icon"><i class="flaticon-add text-primary"></i></span>
-                <span class="navi-text"> Create New Document </span>
-              </a>
-            </li>
             <li class="navi-separator my-3"></li>
             <li class="navi-header">
               <span class="text-primary text-uppercase font-weight-bold"> Export Documents </span>
@@ -33,38 +27,17 @@
                 <span class="navi-text"> Export Excel</span>
               </a>
             </li>
-            <li class="navi-item">
-              <a href="javascript:;" class="navi-link" id="button_print_report_{{$ObjectSuffix}}">
-                <span class="navi-icon"><i class="mdi mdi-printer mdi-24px text-info mr-2"></i></span>
-                <span class="navi-text"> Print Day-end Report  </span>
-              </a>
-            </li>
           </ul>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </div>
 <div class="d-flex flex-column-fluid pb-40">
   <div class="container pb-40">
     <div class="card card-custom card-sticky">
       <div class="card-header pb-3"> BUs </div>
-      <div class="card-body pt-5" id="content_business_units_{{$ObjectSuffix}}">
-
-        <ul>
-          <li> sadkjfksdj l </li>
-          <li> sadkjfksdj l </li>
-          <li> sadkjfksdj l </li>
-          <li> Title
-            <ul>
-              <li>kasjdfksdkf</li>
-              <li>kasjdfksdkf</li>
-              <li>kasjdfksdkf</li>
-              <li>kasjdfksdkf</li>
-            </ul>
-          </li>
-        </ul>
-      </div>
+      <div class="card-body pt-5" id="content_business_units_{{$ObjectSuffix}}"></div>
     </div>
   </div>
 </div>
@@ -124,16 +97,16 @@
             let current_text = "<ul>";
             $(response.data.data).each(function( index, value ) {
               current_text = current_text + `<li> BU Name: [${value.new_business_unit_alpha}] ${value.name} </li>`;
-              current_text = current_text + `<li> Copanies <ul>`;
+              current_text = current_text + `<ul>`;
               $(value.companies).each(function( index, value ) {
-                current_text = current_text + `<li> Company Name [${value.code}] ${value.name} </li>`;
-                current_text = current_text + `<li> Branches <ul>`;
+                current_text = current_text + `<li> Company Name: [${value.code}] ${value.name} </li>`;
+                current_text = current_text + `<ul>`;
                   $(value.branches).each(function( index, value ) {
-                    current_text = current_text + `<li> Branches Name [${value.new_bchdept_code}] ${value.name} </li>`;
+                    current_text = current_text + `<li> Branch Name: [${value.new_bchdept_code}] ${value.name} </li>`;
                   }); 
-                current_text = current_text + `</ul></li>`;
+                current_text = current_text + `</ul>`;
               }); 
-              current_text = current_text + `</ul> </li>`;
+              current_text = current_text + `</ul>`;
             }); 
             current_text = current_text + "</ul>";
 
