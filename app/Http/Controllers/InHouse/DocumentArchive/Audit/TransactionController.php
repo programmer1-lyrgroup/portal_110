@@ -96,7 +96,7 @@ class TransactionController extends Controller
             // ->where('received_by','like','%'.trim($received_by).'%')
             // ->where('submitted_by','like','%'.trim($submitted_by).'%')
             // ->whereBetween('datecreated',[trim($date_from), trim($date_to)])
-            ->orderBy('created_at', 'DESC')
+            ->orderBy('datecreated', 'DESC')
             ->take(400)
             ->get();
 
