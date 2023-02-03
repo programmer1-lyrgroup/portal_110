@@ -340,23 +340,6 @@
           else Swal.fire({ icon: 'error', title: 'Oops...', text: 'Something went wrong!' });
         });
 
-        // const { value: ipAddress } = await Swal.fire({
-        //   title: 'Enter your IP address',
-        //   input: 'text',
-        //   inputLabel: 'Your IP address',
-        //   inputValue: inputValue,
-        //   showCancelButton: true,
-        //   inputValidator: (value) => {
-        //     if (!value) {
-        //       return 'You need to write something!'
-        //     }
-        //   }
-        // })
-
-        // if (ipAddress) {
-        //   Swal.fire(`Your IP address is ${ipAddress}`)
-        // }
-
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
         $(`#text_document_branch_${ObjectSuffix}`).on("change", async function(e){
           $("#text_document_bussiness_unit_" + ObjectSuffix).val($(this).find(':selected').attr('data-descr'));
@@ -574,7 +557,7 @@
                   <td style="width: 50%;"> </td>
                   <td style="width: 15%; font-size: 11px; padding-left: 15px;"> ARR: </td>
                   <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">
-                    ${moment(transaction_data.rr_number).format('MM/DD/Y')}
+                    ${transaction_data.rr_number}
                   </td>
                 </tr>
                 <tr>
@@ -607,7 +590,7 @@
                     [${transaction_data.branch.new_bchdept_code}] ${transaction_data.branch.name}
                   </td>
                   <td style="width6: 15%; font-size: 11px; padding-left: 15px;"> DATE RECEIVED: </td>
-                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${ moment().format("MMMM DD, YYYY") } </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${ moment(transaction_data.rr_date).format("MMMM DD, YYYY") } </td>
                 </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> LOCATION: </td>
