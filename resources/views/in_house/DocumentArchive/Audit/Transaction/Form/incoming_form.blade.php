@@ -128,9 +128,6 @@
                   <span class="card-label mt-2 font-weight-bolder text-dark"> Document Details </span>
                   <span class="text-muted mt-2 font-weight-bold font-size-sm"> 3 Doctype Selected </span>
                 </h3>
-                <div class="card-toolbar">
-                  <!-- <button type="button" class="btn btn-success font-weight-bolder font-size-sm" id="show_create_folder_form_modal"> Create New Folder </button> -->
-                </div>
               </div>
               <div class="card-body">
                 <div class="form-group row mb-3">
@@ -225,7 +222,7 @@
         let current_text = '';
         $(response.data.data).each(function( index, value ) {
           let active = (!value.active) ? 'disabled' : null;
-          current_text = current_text + `<option value="${value.id}" ${active}> ${value.name} </option>`;
+          current_text = current_text + `<option value="${value.id}" ${active} location-name="${value.name}"> ${value.name} </option>`;
         });
         $(`#text_document_location_${ObjectSuffix}`).append(current_text);
       });
@@ -236,13 +233,14 @@
       let branch = await get_branch($(`#text_document_branch_${ObjectSuffix}`).find(':selected').attr('branch-id'));
       return {
         rr_number: $(`#text_transaction_rr_number_${ObjectSuffix}` ).val(),
-        rr_date: moment($(`#text_transaction_rr_date_${ObjectSuffix}` ).val()).format('MM/DD/Y'),
+        rr_date: moment($(`#text_transaction_rr_date_${ObjectSuffix}` ).val()),
         submitted_by: $(`#text_transaction_submitted_by_${ObjectSuffix}`).val(),
         remarks: $(`#text_transaction_remarks_${ObjectSuffix}` ).val(),
         branch: branch.data.data,
         branch_code: branch.data.data.new_bchdept_code,
         month_year: moment($(`#text_document_month_year_${ObjectSuffix}` ).val()).format('MM-DD-Y'),
-        location: $(`#text_document_location_${ObjectSuffix}` ).val(),
+        location: $(`#text_document_location_${ObjectSuffix}`).val(),
+        location_name:$(`#text_document_location_${ObjectSuffix}`).find(':selected').attr('location-name'),
         document_types: incoming_CRU.get_selected_document_types()
       };
     };
@@ -332,10 +330,32 @@
         incoming_CRU.initiate_page();
         
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
-        $("#button_save_" + ObjectSuffix).on("click",function() {
+        $(`#button_save_${ObjectSuffix}`).on("click",function() {
           if (incoming_CRU.validate_data_for_transaction()) incoming_CRU.save_CreateRU_data();
           else Swal.fire({ icon: 'error', title: 'Oops...', text: 'Something went wrong!' });
         });
+
+        $(`#button_add_location_${ObjectSuffix}`).on("click",function() {
+          if (incoming_CRU.validate_data_for_transaction()) incoming_CRU.save_CreateRU_data();
+          else Swal.fire({ icon: 'error', title: 'Oops...', text: 'Something went wrong!' });
+        });
+
+        // const { value: ipAddress } = await Swal.fire({
+        //   title: 'Enter your IP address',
+        //   input: 'text',
+        //   inputLabel: 'Your IP address',
+        //   inputValue: inputValue,
+        //   showCancelButton: true,
+        //   inputValidator: (value) => {
+        //     if (!value) {
+        //       return 'You need to write something!'
+        //     }
+        //   }
+        // })
+
+        // if (ipAddress) {
+        //   Swal.fire(`Your IP address is ${ipAddress}`)
+        // }
 
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
         $(`#text_document_branch_${ObjectSuffix}`).on("change", async function(e){
@@ -553,7 +573,9 @@
                   <td style="width: 15%;"> </td>
                   <td style="width: 50%;"> </td>
                   <td style="width: 15%; font-size: 11px; padding-left: 15px;"> ARR: </td>
-                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${transaction_data.rr_number} </td>
+                  <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;">
+                    ${moment(transaction_data.rr_number).format('MM/DD/Y')}
+                  </td>
                 </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> DOCUMENT NAME: </td>
@@ -589,7 +611,7 @@
                 </tr>
                 <tr>
                   <td style="width: 15%; font-size: 11px;"> LOCATION: </td>
-                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${ transaction_data.location} </td>
+                  <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${ transaction_data.location_name} </td>
                   <td style="width: 15%; font-size: 11px; padding-left: 15px;"> DOCUMENT DATE: </td>
                   <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> ${moment(transaction_data.month_year).format("MM-YYYY")} </td>
                 </tr>

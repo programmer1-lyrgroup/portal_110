@@ -127,7 +127,7 @@ class TransactionController extends Controller
         try {
           $current_user = EmployeeModel::find(Auth::user()->EMPID);
           $location = Location::find($request->location);
-          $branch = Branch::where('new_bchdept_code',$request->branch_code)->get();
+          $branch = Branch::where('new_bchdept_code',$request->branch_code)->first();
 
           $trasaction_info = array(
               'reference_number' => $request->rr_number,
