@@ -233,12 +233,12 @@
       let branch = await get_branch($(`#text_document_branch_${ObjectSuffix}`).find(':selected').attr('branch-id'));
       return {
         rr_number: $(`#text_transaction_rr_number_${ObjectSuffix}` ).val(),
-        rr_date: moment($(`#text_transaction_rr_date_${ObjectSuffix}` ).val()),
+        rr_date: $(`#text_transaction_rr_date_${ObjectSuffix}` ).val(),
         submitted_by: $(`#text_transaction_submitted_by_${ObjectSuffix}`).val(),
         remarks: $(`#text_transaction_remarks_${ObjectSuffix}` ).val(),
         branch: branch.data.data,
         branch_code: branch.data.data.new_bchdept_code,
-        month_year: moment($(`#text_document_month_year_${ObjectSuffix}` ).val()).format('MM-DD-Y'),
+        month_year: $(`#text_document_month_year_${ObjectSuffix}` ).val(),
         location: $(`#text_document_location_${ObjectSuffix}`).val(),
         location_name:$(`#text_document_location_${ObjectSuffix}`).find(':selected').attr('location-name'),
         document_types: incoming_CRU.get_selected_document_types()
@@ -638,8 +638,16 @@
           width: '70%'
         }).then( async result => {
           if (result.isConfirmed) {
-            await pfn_api(`{{url('/')}}/audit/archive/transaction/store/tt001`, transaction_data).then( async response => {
-              console.log(response.data.data.transaction_id);
+            await pfn_api(`{{url('/')}}/audit/archive/transaction/store/tt001`, {
+              rr_number: transaction_data.rr_number,
+              rr_date: moment(transaction_data.rr_date).format('MM-DD-Y'),
+              submitted_by: transaction_data.submitted_by,
+              remarks: transaction_data.remarks,
+              branch_code: transaction_data.branch_code,
+              month_year: moment(transaction_data.month_year).format('MM-DD-Y'),
+              location: transaction_data.location,
+              document_types: transaction_data.document_types, 
+            }).then( async response => {
               await pfn_api(`{{url('/')}}/audit/archive/transaction/receipt`, { 
                 transaction_id: response.data.data.transaction_id
               }).then(response => {
