@@ -91,10 +91,9 @@
         scrollX: true,
         pageLength: 50,
         lengthMenu: [[5,30,50,100,250,500,-1], [5,30,50,100,250,500,"All"]],
-        order: [[0,'asc']],
+        order: [[3,'desc']],
         columns: columns,
         columnDefs: columnDefs,
-        order: [[1, "desc"]]
       });
     };
 
