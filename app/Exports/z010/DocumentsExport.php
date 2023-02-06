@@ -13,8 +13,8 @@ class DocumentsExport implements FromView
   {
     $documents = GroupModel::select([
             'group_id',
+            'location_id',
             'month_year',
-            'location',
             'datecreated',
             'branch_code',
             'document_type_libcode'
@@ -23,6 +23,7 @@ class DocumentsExport implements FromView
             'branch:id,company_id,bu_code_alpha,new_bchdept_code,name',
             'branch.company:id,name',
             'document_type:LibCode,Description',
+            'location:id,name',
             'transactions:transaction_id,reference_number'
           ])
           ->get();
