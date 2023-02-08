@@ -131,11 +131,11 @@ class TransactionController extends Controller
 
           $trasaction_info = array(
               'reference_number' => $request->rr_number,
-              'reference_date' => Carbon::parse($request->rr_date),
+              'reference_date' => Carbon::parse($request->rr_date)->format('Y-m-d'),
               'code' => Str::uuid()->toString(),
               'received_by' => $current_user->FIRSTNAME.' '.$current_user->LASTNAME,
               'submitted_by' => $request->submitted_by,
-              'document_date' => Carbon::parse($request->month_year)->format('Y-d-m'),
+              'document_date' => Carbon::parse($request->month_year)->format('Y-m-d'),
               'location' => $location->name,
               'store_code' => $branch->new_bchdept_code,
               'remarks' => $request->remarks
@@ -151,7 +151,7 @@ class TransactionController extends Controller
               $doc_type = LibraryModel::find($document_type['code']);
               $group = GroupModel::create([
                 "name" => null,
-                "month_year" => Carbon::parse($request->month_year)->format('Y-d-m'),
+                "month_year" => Carbon::parse($request->month_year)->format('Y-m-d'),
                 'status' => "IN"
               ]);
 
@@ -221,7 +221,7 @@ class TransactionController extends Controller
       $doc_type = LibraryModel::find($document_type['code']);
       $group = GroupModel::create([
         "name" => null,
-        "month_year" => Carbon::parse($request->month_year)->format('Y-d-m'),
+        "month_year" => Carbon::parse($request->month_year)->format('Y-m-d'),
         "location" => $request->location,
         'status' => "IN"
       ]);

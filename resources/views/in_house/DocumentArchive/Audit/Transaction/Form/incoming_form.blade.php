@@ -623,11 +623,11 @@
           if (result.isConfirmed) {
             await pfn_api(`{{url('/')}}/audit/archive/transaction/store/tt001`, {
               rr_number: transaction_data.rr_number,
-              rr_date: moment(transaction_data.rr_date).format('MM-DD-Y'),
+              rr_date: moment(transaction_data.rr_date).format('Y-MM-DD'),
               submitted_by: transaction_data.submitted_by,
               remarks: transaction_data.remarks,
               branch_code: transaction_data.branch_code,
-              month_year: moment(transaction_data.month_year).format('MM-DD-Y'),
+              month_year: moment(transaction_data.month_year).format('Y-MM-DD'),
               location: transaction_data.location,
               document_types: transaction_data.document_types, 
             }).then( async response => {
