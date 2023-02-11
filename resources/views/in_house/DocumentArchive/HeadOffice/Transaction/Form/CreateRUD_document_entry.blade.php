@@ -654,9 +654,6 @@
       // -- FOR SAVING DATA ------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
       save_CreateRU_data : async function(data){
-
-        let date_expiration = (data.date_expiration)? `"${moment(data.date_expiration).format('Y-MM-DD')}"` : null;
-
         await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
           method: "post",
           headers: {
