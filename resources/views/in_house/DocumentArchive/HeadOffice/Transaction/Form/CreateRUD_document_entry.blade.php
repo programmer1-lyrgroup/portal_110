@@ -398,7 +398,7 @@
         memo_date: $(`#text_memo_date_${ObjectSuffix}`).val(),
         subject: $(`#text_subject_${ObjectSuffix}`).val(),
         date_effectivity: $(`#text_date_effectivity_${ObjectSuffix}`).val(),
-        date_expiration: (($(`#text_date_expiration_${ObjectSuffix}`).val())?`"${moment($(`#text_date_expiration_${ObjectSuffix}`).val()).format('Y-MM-DD')}"`:null),
+        date_expiration: (($('#text_checkbox_date_expiration_{{$ObjectSuffix}}').is(":checked"))? null:`"${$(`#text_date_expiration_${ObjectSuffix}`).val()}"`),
         remarks: $(`#text_remarks_${ObjectSuffix}`).val(),
         submitted_by: $(`#text_submitted_by_${ObjectSuffix}`).val()
       };
@@ -654,6 +654,9 @@
       // -- FOR SAVING DATA ------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
       save_CreateRU_data : async function(data){
+
+        let date_expiration = (data.date_expiration)? `"${moment(data.date_expiration).format('Y-MM-DD')}"` : null;
+
         await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
           method: "post",
           headers: {
@@ -672,7 +675,7 @@
                 memo_date: "${moment(data.memo_date).format('Y-MM-DD')}"
                 subject: "${data.subject}"
                 date_effectivity: "${moment(data.date_effectivity).format('Y-MM-DD')}"
-                date_expiration: "${moment(data.date_expiration).format('Y-MM-DD')}"
+                date_expiration: ${(data.date_expiration)? `"${moment(data.date_expiration).format('Y-MM-DD')}"` : null}
                 category_id: "${data.category}"
                 branch_code: "${data.branch}"
                 remarks: "${data.remarks}"
