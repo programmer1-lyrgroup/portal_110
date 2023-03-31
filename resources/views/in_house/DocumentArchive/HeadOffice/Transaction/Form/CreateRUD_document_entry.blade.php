@@ -487,7 +487,7 @@
       initiate_page : async function () {
         // +++++ init dates ++++++++++++++++++++++++++++++++++++
         await pfn_init_datepicker(`#text_memo_date_${ObjectSuffix}`, null, moment());
-        await pfn_init_datepicker(`#text_date_effectivity_${ObjectSuffix}`, null, moment());
+        await pfn_init_datepicker(`#text_date_effectivity_${ObjectSuffix}`, null, null);
         await pfn_init_datepicker(`#text_date_expiration_${ObjectSuffix}`, null, null);
 
         // +++++ init select +++++++++++++++++++++++++++++++++++
