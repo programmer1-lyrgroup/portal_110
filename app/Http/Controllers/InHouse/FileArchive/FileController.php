@@ -8,8 +8,11 @@ use Illuminate\Http\Request;
 use App\Exports\z011\FilesExport;
 
 use App\Models\BusinessUnit\Branch;
-use App\Models\FileArchive\File;
-use App\Models\FileArchive\Location;
+use App\Models\FileArchive\{
+  Category,
+  Location,
+  File
+};
 
 use Auth;
 use Excel;
@@ -18,6 +21,14 @@ use Storage;
 
 class FileController extends Controller
 {
+  public function update_category(Request $request, $category_id, $file_id)
+  {
+    $file = File::find($file_id)->category()->associate(Category::where('cat_item_code', $category_id)->first());
+    $file->save();
+
+    return response()->str_success($file);
+  }
+
   public function transfer_location(Request $request)
   {
     $file = File::find($request->file_id);

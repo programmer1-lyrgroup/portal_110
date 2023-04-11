@@ -10,11 +10,15 @@ use App\Http\Controllers\InHouse\DocumentArchive\IncomingController;
 
 use App\Http\Controllers\InHouse;
 
-use App\Http\Controllers\InHouse\BusinessUnit;
-use App\Http\Controllers\InHouse\DocumentArchive;
-use App\Http\Controllers\InHouse\FileArchive;
-use App\Http\Controllers\InHouse\SystemManagement;
-use App\Http\Controllers\InHouse\DocumentArchive\Audit;
+use App\Http\Controllers\InHouse\{
+  DocumentArchive\Audit,
+  BusinessUnit,
+  DocumentArchive,
+  FileArchive,
+  Manufacturing,
+  SystemManagement
+};
+
  
 Route::get('/phpmyinfo', function () {
     phpinfo();
@@ -182,10 +186,10 @@ Route::post('/legal/archive/transaction/store/{type}', [InHouse\DocumentArchive\
 // Route::post('/Manufacturing/Production/wood_material_request/update', [InHouse\Manufacturing\WoodMaterialRequestController::class, 'update_record']);
 
   // FRANKLIN
-Route::post('/mf/manufacturing/parts_catalogues', [InHouse\Manufacturing\PartsCatalogueController::class, 'index']);
-Route::post('/mf/manufacturing/parts_catalogue/show/{catalogue_id}', [InHouse\Manufacturing\PartsCatalogueController::class, 'show']);
+Route::post('/mf/manufacturing/parts_catalogues', [InHouse\Manufacturing\PartsCatalogueController::class, 'index_old']);
+Route::post('/mf/manufacturing/parts_catalogue/show/{catalogue_id}', [InHouse\Manufacturing\PartsCatalogueController::class, 'show_old']);
 
-Route::post('/mf/manufacturing/job_order/requests', [InHouse\Manufacturing\JobOrderController::class, 'index']);
+Route::post('/mf/manufacturing/job_order/requests', [InHouse\Manufacturing\JobOrderController::class, 'index_old']);
 
 
 // ************************************************************************************************************************
@@ -243,19 +247,46 @@ Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 
 // --------------------------------------------------------------------------------------------------------------------------
 
 // **************************************************************************************************************************
-// START [ z011 ] DOCUMENT ARCHIVE
+// START [ z011 ] FILE ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Route::get('/z011/files/export_excel', [FileArchive\FileController::class, 'export_excel'])->name('z011.files.export_excel');
+Route::post('/z011/file/update_category/{category_id}/{file_id}', [FileArchive\FileController::class, 'update_category'])->name('z011.files.update_category');
 Route::post('/z011/file/receipt', [FileArchive\FileController::class, 'receipt'])->name('z011.files.receipt');
 Route::post('/z011/file/transfer_location', [FileArchive\FileController::class, 'transfer_location'])->name('z011.file.transfer_location');
 
 Route::post('/z011/locations', [FileArchive\LocationController::class, 'index'])->name('z011.locations');
 Route::post('/z011/location/store', [FileArchive\LocationController::class, 'store'])->name('z011.location.store');
 
+Route::post('/z011/category/store', [FileArchive\CategoryController::class, 'store'])->name('z011.category.store');
 
 // **************************************************************************************************************************
-// END > [ z011 ] DOCUMENT ARCHIVE
+// END > [ z011 ] FILE ARCHIVE
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+// --------------------------------------------------------------------------------------------------------------------------
+
+// **************************************************************************************************************************
+// START [ z013 ] MANUFACTURING (PRODUCTION)
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Route::post('/z013/parts_catalogues', [Manufacturing\PartsCatalogueController::class, 'index'])->name('z013.parts_catalogues');
+Route::post('/z013/parts_catalogue/show={id}', [Manufacturing\PartsCatalogueController::class, 'show'])->name('z013.parts_catalogue.show');
+Route::post('/z013/parts_catalogue/store', [Manufacturing\PartsCatalogueController::class, 'store'])->name('z013.parts_catalogue.store');
+Route::post('/z013/parts_catalogue/store_wood_part', [Manufacturing\PartsCatalogueController::class, 'store_wood_part'])->name('z013.parts_catalogue.store_wood_part');
+Route::post('/z013/parts_catalogue/store_material', [Manufacturing\PartsCatalogueController::class, 'store_material'])->name('z013.parts_catalogue.store_material');
+Route::post('/z013/parts_catalogue/store_item', [Manufacturing\PartsCatalogueController::class, 'store_item'])->name('z013.parts_catalogue.store_item');
+Route::post('/z013/parts_catalogue/complete={id}', [Manufacturing\PartsCatalogueController::class, 'complete'])->name('z013.parts_catalogue.complete');
+
+Route::post('/z013/job_orders/{department?}', [Manufacturing\JobOrderController::class, 'index'])->name('z013.job_orders');
+Route::post('/z013/job_order/show={id}/{department?}', [Manufacturing\JobOrderController::class, 'show'])->name('z013.job_order.show');
+Route::post('/z013/job_order/store', [Manufacturing\JobOrderController::class, 'store'])->name('z013.job_order.store');
+Route::post('/z013/job_order/item_release/{job_order_id}/{department}', [Manufacturing\JobOrderController::class, 'item_release'])->name('z013.job_order.item_release');
+Route::post('/z013/job_order/task/complete/{id}/{actual_quantity}', [Manufacturing\JobOrderTaskController::class, 'complete'])->name('z013.job_order.task.complete');
+
+
+// **************************************************************************************************************************
+// END > [ z013 ] MANUFACTURING (PRODUCTION)
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 // --------------------------------------------------------------------------------------------------------------------------

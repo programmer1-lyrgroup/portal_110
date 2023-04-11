@@ -142,6 +142,21 @@
     let set_data_filter;
     let get_data_filter;
 
+    // ----------------------------------------------------- API ---------------
+    let pfn_api = async function (link, pdata = null) {
+      return await axios(link, {
+        method: "post",
+        headers: { 'Content-type': 'application/json', 'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}` },
+        data: JSON.stringify(pdata)
+      });
+    };
+
+    let get_data_api_document_categories = async function () {
+      return await pfn_api(`{{ url('/portal-gql-api/public/LYRApiGQL@2022') }}`, {
+        query: `query{ HO_Archive_Category_Main { code category Categories { code cat_item_code cat_item_name } } }`
+      }).catch(error => { console.log(error); });
+    };
+
     // let pfn_set_document_filter = async function () {
     //   jQuery("#text_incoming_rr_number_" + ObjectSuffix ).prop('disabled', false);
     //   jQuery("#text_incoming_rr_date_" + ObjectSuffix ).prop('disabled', false);
@@ -192,7 +207,7 @@
             method: "post",
             headers: {
               'Content-type': 'application/json',
-              'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
+              'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}`
             }
           }).then(response => {
             AppUtility.open_window(response.data.data,'emp', CSRF_token);
@@ -252,7 +267,12 @@
                   `</button>`;
               }
             },
-            { targets: [3], width: 50, className: "text-nowrap" },
+            { targets: [3], width: 50, className: "text-nowrap",
+              render: function (data, type, row, meta) {
+                if (data == 'OTHERS') return `<button class="btn btn-warning" id="button_change_category" title='Open group'> ${data} </button>`;
+                else return data;
+              }
+            },
             { targets: [4], width: 5, className: "text-nowrap",
               render : function (data, type, row, meta) {
                 return `<span data-container="body" data-toggle="popover" data-placement="top" data-content="${row.business_unit_code}"> ${data} </span>`;
@@ -345,6 +365,51 @@
             `);
           });
           $(`#div_modal_attachment_${ObjectSuffix}`).modal('toggle');
+        });
+
+        $(`${table_name_documents} tbody`).on('click',"button#button_change_category", async function(e){
+          var nRow = $(this).parents('tr')[0];
+          var aData = dt_documents.row( nRow ).data();
+
+          let inputOptionTitle = {};
+
+          await get_data_api_document_categories().then( response => {
+            if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
+            else {
+              $(response.data.data.HO_Archive_Category_Main).each(function( index, value ) {
+                let inputOptions = {};
+                $(value.Categories).each(function( index2, value2 ) { inputOptions[value2.cat_item_code] = value2.cat_item_name; });
+                inputOptionTitle[value.category] = inputOptions;
+              });
+            }
+          });
+
+          Swal.fire({
+            title: 'Select Category',
+            input: 'select',
+            inputOptions: inputOptionTitle,
+            inputPlaceholder: 'Select new category',
+            showCancelButton: true,
+            inputValidator: (value) => {
+              return new Promise((resolve) => {
+                if (!value) resolve('You need to select something');
+                else resolve()
+              })
+            }
+          }).then(async response => {
+            if (response.isConfirmed) {
+              await pfn_api(`{{ route('z011.files.update_category', ['category_id' => ':category_id', 'file_id' => ':file_id' ]) }}`
+                  .replace(':category_id', response.value)
+                  .replace(':file_id', aData.ho_document_id)
+              ).then( response => {
+                console.log('response for file controller');
+                console.log(response);
+                // if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
+                // else Swal.fire({ title: "UPDATED!", icon: 'success' });
+              }).catch( error => { console.log(error); });
+            }
+          });
+          
         });
       },
 
