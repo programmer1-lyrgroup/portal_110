@@ -21,14 +21,6 @@ use Storage;
 
 class FileController extends Controller
 {
-  public function update_category(Request $request, $category_id, $file_id)
-  {
-    $file = File::find($file_id)->category()->associate(Category::where('cat_item_code', $category_id)->first());
-    $file->save();
-
-    return response()->str_success($file);
-  }
-
   public function transfer_location(Request $request)
   {
     $file = File::find($request->file_id);
