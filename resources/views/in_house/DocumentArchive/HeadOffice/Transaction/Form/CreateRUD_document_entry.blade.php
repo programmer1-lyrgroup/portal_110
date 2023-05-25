@@ -59,7 +59,7 @@
                     </div>
                     <div class="col-12">
                       <label class="col-form-label" for="text_branch_{{$ObjectSuffix}}"> SOURCE OF DOCUMENT <span style="color:red;"> *</span></label>
-                      <select name="text_branch_{{$ObjectSuffix}}" class="form-control" id="text_branch_{{$ObjectSuffix}}">
+                      <select name="text_branch_{{$ObjectSuffix}}" class="form-control" id="text_branch_{{$ObjectSuffix}}" style="width: 100%">
                         <option value="" disabled selected> --Select branch-- </option>
                       </select>
                     </div>
@@ -96,19 +96,19 @@
                       <div class="form-group row mb-1">
                         <div class="col-12">
                           <label class="col-form-label" for="text_reference_source_{{$ObjectSuffix}}"> REFERENCE SOURCE <span style="color:red;"> *</span></label>
-                          <select name="text_reference_source_{{$ObjectSuffix}}" class="form-control" id="text_reference_source_{{$ObjectSuffix}}">
+                          <select name="text_reference_source_{{$ObjectSuffix}}" class="form-control" id="text_reference_source_{{$ObjectSuffix}}" style="width: 100%">
                             <option value="" disabled selected> --Select branch-- </option>
                           </select>
                         </div>
                         <div class="col-12">
                           <label class="col-form-label" for="text_category_{{$ObjectSuffix}}"> CATEGORY <span style="color:red;"> *</span></label>
-                          <select name="text_category_{{$ObjectSuffix}}" class="form-control select2-container input-lg step2-select" id="text_category_{{$ObjectSuffix}}">
+                          <select name="text_category_{{$ObjectSuffix}}" class="form-control select2-container input-lg step2-select" id="text_category_{{$ObjectSuffix}}" style="width: 100%">
                             <option value="" disabled selected> --Select branch-- </option>
                           </select>
                         </div>
                         <div class="col-12">
                           <label class="col-form-label" for="text_file_visibility_{{$ObjectSuffix}}"> FILE VISIBILITY <span style="color:red;"> *</span></label>
-                          <select name="text_file_visibility_{{$ObjectSuffix}}" class="form-control" id="text_file_visibility_{{$ObjectSuffix}}">
+                          <select name="text_file_visibility_{{$ObjectSuffix}}" class="form-control" id="text_file_visibility_{{$ObjectSuffix}}" style="width: 100%">
                             <option value="" disabled selected> --Select Visibility-- </option>
                             <option> PUBLIC </option>
                             <option> PRIVATE </option>
@@ -116,7 +116,7 @@
                         </div>
                         <div class="col-12">
                           <label class="col-form-label" for="text_location_{{$ObjectSuffix}}"> LOCATION <span style="color:red;"> *</span></label>
-                          <select name="text_location_{{$ObjectSuffix}}" class="form-control" id="text_location_{{$ObjectSuffix}}">
+                          <select name="text_location_{{$ObjectSuffix}}" class="form-control" id="text_location_{{$ObjectSuffix}}" style="width: 100%">
                             <option value="" disabled selected> --Select location-- </option>
                           </select>
                         </div>
