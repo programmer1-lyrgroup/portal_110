@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 use App\Models\DocumentArchive\Audit\LibraryModel;
 
+use App\Models\z010_DocumentArchive\DocumentType;
+
 use App\Models\BusinessUnit\Company;
 
 class BusinessUnit extends Model
@@ -58,6 +60,13 @@ class BusinessUnit extends Model
   protected static $doctypeModel = LibraryModel::class;
 
   /**
+   * The z010 Document Type model.
+   *
+   * @var string
+   */
+  protected static $z010DocumentTypeModel = DocumentType::class;
+
+  /**
    * Returns the companies contents relationship.
    *
    * @return \Illuminate\Database\Eloquent\Relations\HasMany
@@ -78,5 +87,17 @@ class BusinessUnit extends Model
                 ->withTimestamps()
                 ->using('App\Models\DocumentArchive\Audit\BusinesUnitDoctypeModel')
                 ->orderBy('business_unit_doctype.created_at','asc');
+  }
+
+  /**
+   * Returns the document atttachments relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+   */
+  public function z010_document_attachments(): BelongsToMany
+  {
+    return $this->belongsToMany(static::$z010DocumentTypeModel, 'z010_document_archives.business_unit_document_type', 'bu_id', 'doc_type_id')
+                ->withTimestamps()
+                ->using('App\Models\z010_DocumentArchive\BusinessUnitDocumentTypePivot');
   }
 }

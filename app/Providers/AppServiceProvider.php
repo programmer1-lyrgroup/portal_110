@@ -32,6 +32,14 @@ class AppServiceProvider extends ServiceProvider
       ]);
     });
 
+    Response::macro('str_success', function ($data, $message = 'Success!') {
+      return response()->json([
+        'success' => true,
+        'data' => json_encode($data),
+        'message' => $message
+      ]);
+    });
+
     Response::macro('error', function ($message) {
       return response()->json([
           'success' => false,

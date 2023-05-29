@@ -10,7 +10,11 @@ use Illuminate\Notifications\Notifiable;
 use RTippin\Messenger\Contracts\MessengerProvider;
 use RTippin\Messenger\Traits\Messageable;
 
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
 use Laravel\Sanctum\HasApiTokens;
+
+use App\Models\Employee;
 
 class User extends Authenticatable implements MessengerProvider
 {
@@ -18,39 +22,70 @@ class User extends Authenticatable implements MessengerProvider
     use Messageable; //Default trait to satisfy MessengerProvider interface
 
     use HasApiTokens;
+
+  /**
+   * The Database associated with the model.
+   *
+   * @var string
+   */
+  protected $connection = 'mysql';
+
+  /**
+   * The table associated with the model.
+   *
+   * @var stringB
+   */
+  protected $table = 'users';
     
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        'name',
-		    'username',
-        'email',
-        'password',
-        'sanctum_key_value',
-        'sanctum_key_id'
-    ];
+  /**
+   * The attributes that are mass assignable.
+   *
+   * @var array
+   */
+  protected $fillable = [
+      'name',
+	    'username',
+      'email',
+      'password',
+      'sanctum_key_value',
+      'sanctum_key_id'
+  ];
 
-    /**
-     * The attributes that should be hidden for arrays.
-     *
-     * @var array
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
+  /**
+   * The attributes that should be hidden for arrays.
+   *
+   * @var array
+   */
+  protected $hidden = [
+      'password',
+      'remember_token',
+  ];
 
-    /**
-     * The attributes that should be cast to native types.
-     *
-     * @var array
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-    ];
+  /**
+   * The attributes that should be cast to native types.
+   *
+   * @var array
+   */
+  protected $casts = [
+      'email_verified_at' => 'datetime',
+  ];
+    
+  /**
+   * The Employee model.
+   *
+   * @var string
+   */
+  protected static $employeeModel = Employee::class;
+
+  /**
+   * Returns the branch relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+   */
+  public function employee(): BelongsTo
+  {
+    return $this->BelongsTo(static::$employeeModel, 'EMPID', 'EMPID');
+  }
 
     // RTippin=>MessengerProvider
     public static function getProviderSettings(): array

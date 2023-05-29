@@ -12,6 +12,7 @@ use App\Http\Controllers\InHouse;
 
 use App\Http\Controllers\InHouse\{
   DocumentArchive\Audit,
+  z010_DocumentArchive,
   BusinessUnit,
   DocumentArchive,
   FileArchive,
@@ -125,6 +126,9 @@ Route::post('/audit/archive/transaction/insertDocument/{transaction_id}', [Audit
 Route::post('/audit/archive/transaction/receipt', [Audit\TransactionController::class, 'receipt']);
 Route::post('/audit/archive/transaction/dayEndReport', [Audit\TransactionController::class, 'day_end_report']);
 
+Route::post('/audit/archive/locations', [DocumentArchive\LocationController::class, 'index']);
+Route::post('/audit/archive/location/store', [DocumentArchive\LocationController::class, 'store']);
+
 Route::post('/audit/archive/library/documentTypes', [Audit\LibraryController::class, 'document_types']);
 
 Route::post('/audit/archive/external/branch/branches', [Audit\External\BranchController::class, 'branches']);
@@ -206,6 +210,7 @@ Route::post('/z005/business_units', [BusinessUnit\BusinessUnitController::class,
 Route::post('/z005/business_unit/show', [BusinessUnit\BusinessUnitController::class, 'show'])->name('z005.business_unit.show');
 Route::post('/z005/business_unit/z010_attaching_document_types', [BusinessUnit\BusinessUnitController::class, 'z010_attaching_document_types'])
     ->name('z005.business_unit.z010_attaching_document_types');
+Route::post('/z005/z010/document_attachments/{bu_id}', [BusinessUnit\BusinessUnitController::class, 'z010_get_document_attachments'])->name('z005.z010.document_attachments');
 
 Route::post('/audit/archive/external/business_unit/attachDoctypes', [Audit\External\BusinessUnitController::class, 'attach_doctypes']);
 
@@ -235,10 +240,20 @@ Route::post('/z009/systems', [SystemManagement\SystemController::class, 'index']
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Route::get('/z010/documents/export_excel', [DocumentArchive\Audit\GroupController::class, 'export_excel'])->name('z010.documents.export_excel');
-Route::get('/z010/documents/export_excel_view', [DocumentArchive\Audit\GroupController::class, 'export_view'])->name('z010.documents.export_excel_view');
 
-Route::post('/z010/locations', [DocumentArchive\LocationController::class, 'index'])->name('z010.locations');
-Route::post('/z010/location/store', [DocumentArchive\LocationController::class, 'store'])->name('z010.location.store');
+Route::post('/z010/document_types', [z010_DocumentArchive\DocumentTypeController::class, 'index'])->name('z010.document_types');
+
+Route::post('/z010/transactions', [z010_DocumentArchive\TransactionController::class, 'index'])->name('z010.transactions');
+Route::post('/z010/transaction/store', [z010_DocumentArchive\TransactionController::class, 'store'])->name('z010.transaction.store');
+Route::post('/z010/transaction/receipt={id}', [z010_DocumentArchive\TransactionController::class, 'receipt'])->name('z010.transaction.receipt');
+
+Route::post('/z010/batches', [z010_DocumentArchive\BatchController::class, 'index'])->name('z010.batches');
+
+Route::post('/z010/locations', [z010_DocumentArchive\LocationController::class, 'index'])->name('z010.locations');
+Route::post('/z010/location/store', [z010_DocumentArchive\LocationController::class, 'store'])->name('z010.location.store');
+
+Route::get('/z010/export/excel/document_summary', [z010_DocumentArchive\BatchController::class, 'export_excel_document_summary'])->name('z010.export.excel.document_summary');
+Route::get('/z010/view/excel/document_summary', [z010_DocumentArchive\BatchController::class, 'view_excel_document_summary'])->name('z010.view.excel.document_summary');
 
 // **************************************************************************************************************************
 // END > [ z010 ] DOCUMENT ARCHIVE

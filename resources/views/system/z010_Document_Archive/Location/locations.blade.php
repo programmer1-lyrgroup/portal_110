@@ -142,7 +142,7 @@
         // +++++ Set Default value +++++++++++++++++++++++++++++
         await get_data_api_locations().then( async response => {
           if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
-          else page_code.fill_data_table_locations(response.data.data);
+          else page_code.fill_data_table_locations(JSON.parse(response.data.data));
         });
 
         // +++++ init validations ++++++++++++++++++++++++++++++
@@ -157,7 +157,7 @@
       init_data_tables : async function() {
         let columns_locations = [
           { data: "name", title: "<b> LOCATION NAME </b>"},
-          { data: "documents_count", title: "<b> CONTENT </b>"},
+          { data: "batches_count", title: "<b> CONTENT </b>"},
           { data: "active", title: "<b class='text-nowrap'> STATUS </b>" },
           { data: "created_at", title: "<b> CREATED AT </b>"}
         ];

@@ -33,4 +33,11 @@ class BusinessUnitController extends Controller
 
     return response()->success($business_unit, 'Success');
   }
+
+  public function z010_get_document_attachments(BusinessUnit $bu_id)
+  {
+    return response()->str_success($bu_id->z010_document_attachments()->get());
+  }
+
+ 
 }

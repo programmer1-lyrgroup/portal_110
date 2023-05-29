@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use App\External\HTMLObjectSuffix;
 use App\Models\Application\File\CustomerModel;
 
-use App\Exports\z010\DocumentsExport;
+use App\Exports\z010\DocumentsOldExport;
 
 use App\Models\DocumentArchive\Audit\GroupModel;
 use App\Models\DocumentArchive\Audit\TransactionModel;
@@ -97,9 +97,10 @@ class GroupController extends Controller
                 })
                 ->when(empty($store_code), function ($query) {
                   $query->take(600);
-                })->get();
+                })
+                ->get();
 
-        return response()->success($groups, 'Success');
+        return response()->str_success($groups, 'Success');
       }
     } else {
       return response()->json(['Level'=>"Error",'Message'=>'Bad Access!']);
@@ -108,7 +109,7 @@ class GroupController extends Controller
 
   public function export_excel() 
   {
-    return Excel::download(new DocumentsExport, 'document_archive.xlsx');
+    return Excel::download(new DocumentsOldExport, 'document_archive.xlsx');
   }
 }
 
