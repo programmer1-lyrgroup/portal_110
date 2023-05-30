@@ -264,11 +264,11 @@
           { targets: [1], className: "text-nowrap", 
             render: function (data, type, full, meta) { return moment(data).format('Y-MM-DD'); }
           },
-          { targets: [2], searchable: false, orderable: false },
+          { targets: [2], className: "text-nowrap", searchable: false, orderable: false },
           { targets: [3], className: "text-nowrap" },
           { targets: [4], className: "text-nowrap" }
         ];
-        dt_transactions = await pfn_data_table(`#table_transactions_${ObjectSuffix}`, columns_transactions, columnDefs_transactions, [4,'desc']);
+        dt_transactions = await pfn_data_table(`#table_transactions_${ObjectSuffix}`, columns_transactions, columnDefs_transactions, [1,'desc']);
         dt_transactions.columns.adjust().draw();
         page_code.action_data_table_transactions();
       },
@@ -279,12 +279,8 @@
       },
 
       action_data_table_transactions: async () => {
-        $(`#table_transactions_${ObjectSuffix} tbody`).on('click',"button#button_show_transaction_details", async e => {
-          var nRow = $(this).parents('tr')[0];
-          var aData = dt_transactions.row( nRow ).data();
-          console.log(aData);
-
-          await pfn_api(`{{ route('z010.transaction.show', ['id' => ':id']) }}`.replace(':id', aData.id)).then( async response => {
+        $(`#table_transactions_${ObjectSuffix} tbody`).on('click',"button#button_show_transaction_details", async function(e) {
+          await pfn_api(`{{ route('z010.transaction.show', ['id' => ':id']) }}`.replace(':id', dt_transactions.row( $(this).parents('tr')[0] ).data().id)).then( async response => {
             if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
             else {
               let transaction = JSON.parse(response.data.data);
