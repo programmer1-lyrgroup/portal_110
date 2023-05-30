@@ -244,6 +244,7 @@ Route::get('/z010/documents/export_excel', [DocumentArchive\Audit\GroupControlle
 Route::post('/z010/document_types', [z010_DocumentArchive\DocumentTypeController::class, 'index'])->name('z010.document_types');
 
 Route::post('/z010/transactions', [z010_DocumentArchive\TransactionController::class, 'index'])->name('z010.transactions');
+Route::post('/z010/transaction/show={id}', [z010_DocumentArchive\TransactionController::class, 'show'])->name('z010.transaction.show');
 Route::post('/z010/transaction/store', [z010_DocumentArchive\TransactionController::class, 'store'])->name('z010.transaction.store');
 Route::post('/z010/transaction/receipt={id}', [z010_DocumentArchive\TransactionController::class, 'receipt'])->name('z010.transaction.receipt');
 

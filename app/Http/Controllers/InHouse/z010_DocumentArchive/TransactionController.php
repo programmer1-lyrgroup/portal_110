@@ -28,32 +28,32 @@ class TransactionController extends Controller
     if($request->init_page) return view('system.z010_Document_Archive.Transaction.transactions', array('ObjectSuffix'=> HTMLObjectSuffix::get_HTMLObjectSuffix()));  
     else{
       // set Filter
-      $rr_number = (isset($request->rr_number->onther)) ? $request->rr_number : '';
-      $type = (isset($request->type)) ? $request->type : '';
-      $received_by = (isset($request->received_by)) ? $request->received_by : '';
-      $submitted_by = (isset($request->submitted_by)) ? $request->submitted_by : '';
-      $date_from = (isset($request->date_from)) ? Carbon::parse($request->date_from)->startOfDay() : Carbon::now()->startOfMonth()->startOfDay();
-      $date_to = (isset($request->date_to)) ? Carbon::parse($request->date_to)->endOfDay() : Carbon::now()->endOfMonth()->endOfDay();
+      $date_start = (!empty(trim($request->date_start))) ? Carbon::parse($request->date_start) : Carbon::now();
+      $date_end = (!empty(trim($request->date_end))) ? Carbon::parse(trim($request->date_end)) : Carbon::now();
+      
       // get data
-      $transactions = Transaction::take(100)->get();
-      // $transactions = TransactionModel::withCount(['groups'])
-      //     ->with([
-      //       'groups:group_id,location_id,document_type_libcode,branch_code,month_year,status',
-      //       'groups.comment:id,group_id,description',
-      //       'groups.branch:new_bchdept_code,name,business_unit,bu_code_alpha,company',
-      //       'groups.document_type:LibCode,Description',
-      //       'groups.location:id,name',
-      //     ])
-      //     // ->where('reference_number','like','%'.trim($rr_number).'%')
-      //     // ->where('type','like','%'.trim($type).'%')
-      //     // ->where('received_by','like','%'.trim($received_by).'%')
-      //     // ->where('submitted_by','like','%'.trim($submitted_by).'%')
-      //     // ->whereBetween('datecreated',[trim($date_from), trim($date_to)])
-      //     ->orderBy('datecreated', 'DESC')
-      //     ->take(400)
-      //     ->get();
+      $transactions = Transaction::select('id','reference_number','reference_date','remarks','received_by','submitted_by')
+          ->when(!empty(trim($request->reference_number)), function ($query) use ($request) { return $query->where('reference_number' ,'like', '%'.trim($request->reference_number).'%'); })
+          ->whereBetween('reference_date', [$date_start->startOfDay()->format('Y-m-d H:i:s'), $date_end->endOfDay()->format('Y-m-d H:i:s')])
+          ->orderBy('created_at', 'desc')
+          ->get();
 
       return response()->str_success($transactions, 'success');
+    }
+  }
+
+  public function show(Request $request, $id)
+  {
+    if($request->init_page) return;  
+    else {
+      $transaction = Transaction::select('id','batch_id','reference_number','reference_date','remarks','received_by','submitted_by','type','location')
+          ->with([
+            'batch:id,branch_id,document_date',
+            'batch.branch:id,name,new_bchdept_code',
+            'batch.attachments:id,description'
+          ])
+          ->find($id);
+      return response()->str_success($transaction , 'success');
     }
   }
 

@@ -21,33 +21,15 @@
       <div class="card-header pb-3">
         <div class="form-group row col-lg-12 col-md-12 col-sm-12 pb-4 pt-4 m-0 pl-0 pr-0">
           <div class="col-lg-2 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_reference_number_{{$ObjectSuffix}}"> REFERENCE NUMBER: </label>
+            <label class="col-form-label" for="input_filter_reference_number_{{$ObjectSuffix}}"> Reference Number: </label>
             <input type="text" class="form-control" id="input_filter_reference_number_{{$ObjectSuffix}}" maxlength="60">
           </div>
-          <div class="col-lg-2 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_subject_{{$ObjectSuffix}}"> SUBJECT: </label>
-            <input type="text" class="form-control" id="input_filter_subject_{{$ObjectSuffix}}" maxlength="60">
-          </div>
-          <div class="col-lg-2 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_visibility_{{$ObjectSuffix}}"> VISIBILITY: </label>
-            <select class="form-control" id="input_filter_visibility_{{$ObjectSuffix}}">
-              <option value=""> ALL </option>
-              <option value="PUBLIC"> PUBLIC </option>
-              <option value="PRIVATE"> PRIVATE </option>
-            </select>
-          </div>
-          <div class="col-lg-2 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_bussiness_unit_{{$ObjectSuffix}}"> BUSSINESS UNIT: </label>
-            <select name="input_filter_bussiness_unit_{{$ObjectSuffix}}" class="form-control" id="input_filter_bussiness_unit_{{$ObjectSuffix}}">
-              <option value="" disabled selected> ALL </option>
-            </select>
-          </div>
           <div class="col-lg-3 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_memo_date_from_{{$ObjectSuffix}}"> MEMO DATE: </label>
-            <div class="input-group" id="input_filter_memo_date_div_{{$ObjectSuffix}}">
-              <input type="text" class="form-control" id="input_filter_memo_date_from_{{$ObjectSuffix}}" placeholder="From" readonly />
+            <label class="col-form-label" for="input_filter_reference_date_start_{{$ObjectSuffix}}"> Reference Date: </label>
+            <div class="input-group" id="input_filter_reference_date_div_{{$ObjectSuffix}}">
+              <input type="text" class="form-control" id="input_filter_reference_date_start_{{$ObjectSuffix}}" placeholder="From" readonly />
               <div class="input-group-append"><span class="input-group-text px-1"><i class="la la-calendar icon icon-2x"></i></span></div>
-              <input type="text" class="form-control" id="input_filter_memo_date_to_{{$ObjectSuffix}}" placeholder="To" readonly />
+              <input type="text" class="form-control" id="input_filter_reference_date_end_{{$ObjectSuffix}}" placeholder="To" readonly />
             </div>
           </div>
           <div class="col-lg-1 col-md-12 col-sm-12 d-flex justify-content-center align-items-end p-0">
@@ -57,6 +39,79 @@
       </div>
       <div class="card-body pt-5">
         <table class="table table-bordered table-head-custom table-checkable table-hover dataTable dtr-inline" style="width:100%" id="table_transactions_{{$ObjectSuffix}}"></table>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Modal Transaction Detials -->
+<div class="modal fade" id="div_modal_transaction_details_{{$ObjectSuffix}}" data-backdrop="static"  role="dialog"  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-body ribbon ribbon-top ribbon-ver" style="padding-top: 10px;padding-bottom: 10px;">
+        <div class="ribbon-target text-uppercase" id="text_detail_type_{{$ObjectSuffix}}" style="top: -4px; right: 40px; width: 100px;"></div>
+        <div class="row my-5">
+          <div class="col-12">
+            <h3 class="font-size-lg text-dark font-weight-bold"> TRANSACTION DETAILS </h3>
+          </div>
+        </div>
+        <div class="form-group row mb-2">
+          <div class="col-6">
+            <label for="text_detail_reference_number_{{$ObjectSuffix}}"> Reference Number </label>
+            <input type="text" class="form-control" id="text_detail_reference_number_{{$ObjectSuffix}}" disabled>
+          </div>
+          <div class="col-6">
+            <label for="text_detail_submitted_by_{{$ObjectSuffix}}"> Submitted By </label>
+            <input type="text" class="form-control" id="text_detail_submitted_by_{{$ObjectSuffix}}" disabled>
+          </div>
+        </div>
+        <div class="form-group row mb-2">
+          <div class="col-6">
+            <label for="text_detail_reference_date_{{$ObjectSuffix}}"> Reference Date </label>
+            <input type="text" class="form-control" id="text_detail_reference_date_{{$ObjectSuffix}}" disabled>
+          </div>
+          <div class="col-6">
+            <label for="text_detail_received_by_{{$ObjectSuffix}}"> Received By </label>
+            <input type="text" class="form-control" id="text_detail_received_by_{{$ObjectSuffix}}" disabled>
+          </div>
+        </div>
+        <div class="form-group row mb-2">
+          <div class="col-12">
+            <label for="text_details_remarks_{{$ObjectSuffix}}"> Remarks </label>
+            <input type="text" class="form-control" id="text_details_remarks_{{$ObjectSuffix}}" disabled>
+          </div>
+        </div>
+        <div class="separator separator-dashed separator-border-2 separator-info my-5"></div>
+        <div class="row my-5">
+          <div class="col-12">
+            <h3 class="font-size-lg text-dark font-weight-bold"> DOCUMENT DETAILS </h3>
+          </div>
+        </div>
+        <div class="form-group row mb-2">
+          <div class="col-6">
+            <label for="text_detail_dococument_date_{{$ObjectSuffix}}"> Document Date </label>
+            <input type="text" class="form-control" id="text_detail_dococument_date_{{$ObjectSuffix}}" disabled>
+          </div>
+          <div class="col-6">
+            <label for="text_detail_location_{{$ObjectSuffix}}"> Location </label>
+            <input type="text" class="form-control" id="text_detail_location_{{$ObjectSuffix}}" disabled>
+          </div>
+        </div>
+        <div class="form-group row mb-2">
+          <div class="col-12">
+            <label for="text_detail_document_stored_code_{{$ObjectSuffix}}"> Stored Code </label>
+            <input type="text" class="form-control" id="text_detail_document_stored_code_{{$ObjectSuffix}}" disabled>
+          </div>
+        </div>
+        <div class="form-group row mb-2">
+          <div class="col-12">
+            <label> Attachments </label>
+            <div class="border pt-5" id="text_detail_document_attachments_{{$ObjectSuffix}}"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer p-3">
+        <button type="button" class="btn btn-light-info font-weight-bold" id="button_print_transaction_details_{{$ObjectSuffix}}"><i class="fas fa-print"></i> Print </button>
+        <button type="button" class="btn btn-light-danger font-weight-bold" data-dismiss="modal"><i class="fas fa-window-close"></i> Close </button>
       </div>
     </div>
   </div>
@@ -91,9 +146,45 @@
       });
     };
 
+    let init_range_datepicker = async (data = []) => {
+      $(data).each((index, value) => {
+        let maxDate = moment();
+        let start = moment().subtract(7, 'day');
+        let end = maxDate;
+
+        $(value.start_date).val( start.format('MM-DD-YYYY'));
+        $(value.end_date).val( end.format('MM-DD-YYYY'));
+        $(value.div_date).daterangepicker({
+          ranges: {
+            'Today': [moment(), moment()],
+            'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+            'Last 7 Days': [moment().subtract(6, 'days'), maxDate],
+            'Last 30 Days': [moment().subtract(29, 'days'), maxDate],
+            'Last 3 Months':[moment().subtract(3, 'months'), maxDate],
+            'Last 6 Months':[moment().subtract(6, 'months'), maxDate],
+            'Last 1 Year':[moment().subtract(1, 'year'), maxDate],
+            'This Month': [moment().startOf('month'), maxDate],
+            'This Year': [moment().startOf('year'), maxDate],
+            'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            'Last Year': [moment().subtract(1, 'year').startOf('year'), moment().subtract(1, 'year').endOf('year')]
+          },
+          showDropdowns: true,
+          linkedCalendars: false, 
+          cancelClass: 'btn-secondary',
+          alwaysShowCalendars: true,
+          startDate: start,
+          endDate: end,
+          maxDate: maxDate
+        }, function(start, end, label) {
+          $(value.start_date).val(start.format('MM-DD-YYYY'));
+          $(value.end_date).val(end.format('MM-DD-YYYY'));
+        });
+      });
+    };
+
     // ----------------------------------------------------- API ---------------
     let pfn_api = async function (link, pdata = null) {
-      return await axios(`${link}`, {
+      return await axios(link, {
         method: "post",
         headers: { 'Content-type': 'application/json', 'Authorization': `Bearer ${local_timeout_key_interval}|${web_registry_value}` },
         data: JSON.stringify(pdata)
@@ -101,28 +192,13 @@
     };
 
     let f_get_data_api_transactions = async function () {
-      await pfn_api(`{{ route('z010.transactions') }}`).then( async response => {
-        if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
-        else page_code.fill_data_table_transactions(JSON.parse(response.data.data));
-      }).catch( error => { console.log(error); });
-    };
-
-    let f_create_data_api_job_order = async function () {
-      await pfn_api(`{{ route('z013.job_order.store') }}`, {
-        number: 'sample',
-        purchase_order_number: 'sample',
-        date: 'sample',
-        due_date: 'sample',
-        item_quantity: 'sample',
-        completed: 'sample',
-        completed_at: 'sample',
-        requested_by: 'sample',
-        requested_at: 'sample',
-        approved_by: 'sample',
-        approved_at: 'sample'
+      await pfn_api(`{{ route('z010.transactions') }}`, {
+        reference_number: $(`#input_filter_reference_number_${ObjectSuffix}`).val(),
+        date_start: moment($(`#input_filter_reference_date_start_${ObjectSuffix}`).val()).format('YYYY-MM-DD'),
+        date_end: moment($(`#input_filter_reference_date_end_${ObjectSuffix}`).val()).format('YYYY-MM-DD')
       }).then( async response => {
         if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
-        else console.log(response);
+        else page_code.fill_data_table_transactions(JSON.parse(response.data.data));
       }).catch( error => { console.log(error); });
     };
 
@@ -137,12 +213,10 @@
         await page_code.initiate_page();
 
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
-        $(`#button_search_job_order_${ObjectSuffix}`).click( e => {
-          e.preventDefault();
-        });
+        $(`#button_search_${ObjectSuffix}`).click( async e => { await f_get_data_api_transactions(); });
 
-        $(`#table_transactions_${ObjectSuffix} tbody`).on('click',"button#button_transaction_print", async function(e){
-          await pfn_api(`{{ route('z010.transaction.receipt', ['id' => ':id']) }}`.replace(':id', dt_transactions.row( $(this).parents('tr')[0] ).data().id)).then( async response => {
+        $(`#button_print_transaction_details_${ObjectSuffix}`).on('click', async function(e){
+          await pfn_api(`{{ route('z010.transaction.receipt', ['id' => ':id']) }}`.replace(':id', $(this).attr('transaction_id'))).then( async response => {
             if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
             else AppUtility.open_window(JSON.parse(response.data.data),'emp',"{{ csrf_token() }}");
           }).catch( error => { console.log(error); });
@@ -155,12 +229,19 @@
       // -------------------------------------------------------------------------------------
       initiate_page : async function () {
         // +++++ init dates ++++++++++++++++++++++++++++++++++++
+        await init_range_datepicker([
+          { start_date: `#input_filter_reference_date_start_${ObjectSuffix}`, end_date: `#input_filter_reference_date_end_${ObjectSuffix}`, div_date: `#input_filter_reference_date_div_${ObjectSuffix}` }
+        ]);
+
         // +++++ init select +++++++++++++++++++++++++++++++++++
         // +++++ init tables +++++++++++++++++++++++++++++++++++
         await page_code.init_data_tables();
+
         // +++++ init modals +++++++++++++++++++++++++++++++++++
+        await page_code.init_modal_transaction_details();
+
         // +++++ Set Default value +++++++++++++++++++++++++++++
-        f_get_data_api_transactions();
+        await f_get_data_api_transactions();
 
         // +++++ init forms ++++++++++++++++++++++++++++++++++++
         // +++++ init validations ++++++++++++++++++++++++++++++
@@ -171,34 +252,78 @@
       // -------------------------------------------------------------------------------------
       init_data_tables : async function() {
         let columns_transactions = [
-          { data: "reference_number", title: "<b> ARR NUMBER </b>"},
-          { data: "reference_date", title: "<b> ARR DATE </b>"},
+          { data: "reference_number", title: "<b> REFERENCE NUMBER </b>"},
+          { data: "reference_date", title: "<b> REFERENCE DATE </b>"},
+          { data: "remarks", title: "<b> REMARKS </b>"},
           { data: "received_by", title: "<b class='text-nowrap'> RECEIVED BY </b>" },
-          { data: "submitted_by", title: "<b class='text-nowrap'> SUBMITTED BY </b>" },
-          { data: "updated_at", title: "<b> LAST UPDATE </b>"},
-          { data: "id", title: "<b> ID </b>"}
+          { data: "submitted_by", title: "<b class='text-nowrap'> SUBMITTED BY </b>" }
         ];
         let columnDefs_transactions = [
-          { targets: [0], className: "text-nowrap" },
-          { targets: [1], className: "text-nowrap" },
-          { targets: [2], className: "text-nowrap" },
+          { targets: [0], className: "text-nowrap",
+            render: function (data, type, full, meta) { return `<button class="btn btn-link-primary font-weight-bold" id="button_show_transaction_details"> ${data} </button>`; }
+          },
+          { targets: [1], className: "text-nowrap", 
+            render: function (data, type, full, meta) { return moment(data).format('Y-MM-DD'); }
+          },
+          { targets: [2], searchable: false, orderable: false },
           { targets: [3], className: "text-nowrap" },
-          { targets: [4], searchable: false, orderable: true,
-            render: function(data, type, full, meta){ return moment(data).format('Y-MM-DD HH:mm'); }
-          },
-          { targets: [5], className: "text-nowrap",
-            render: function(data, type, full, meta) {
-              return `<button class="btn btn-light-primary btn-icon" id="button_transaction_print" title='Show folder'> <i class="la la-file-text-o"></i> </button>`;
-            }
-          },
+          { targets: [4], className: "text-nowrap" }
         ];
         dt_transactions = await pfn_data_table(`#table_transactions_${ObjectSuffix}`, columns_transactions, columnDefs_transactions, [4,'desc']);
         dt_transactions.columns.adjust().draw();
+        page_code.action_data_table_transactions();
       },
 
       fill_data_table_transactions: async (pData, clear = true) => {
         if (clear) dt_transactions.search('').columns().search('').clear().draw();
         dt_transactions.rows.add(pData).draw(true);
+      },
+
+      action_data_table_transactions: async () => {
+        $(`#table_transactions_${ObjectSuffix} tbody`).on('click',"button#button_show_transaction_details", async e => {
+          var nRow = $(this).parents('tr')[0];
+          var aData = dt_transactions.row( nRow ).data();
+          console.log(aData);
+
+          await pfn_api(`{{ route('z010.transaction.show', ['id' => ':id']) }}`.replace(':id', aData.id)).then( async response => {
+            if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
+            else {
+              console.log(JSON.parse(response.data.data));
+              let transaction = JSON.parse(response.data.data);
+
+              $(`#text_detail_type_${ObjectSuffix}`).text(transaction.type);
+              $(`#text_detail_reference_number_${ObjectSuffix}`).val(transaction.reference_number);
+              $(`#text_detail_reference_date_${ObjectSuffix}`).val(moment(transaction.reference_date).format('MMMM DD, Y'));
+              $(`#text_detail_submitted_by_${ObjectSuffix}`).val(transaction.submitted_by);
+              $(`#text_detail_received_by_${ObjectSuffix}`).val(transaction.received_by);
+              $(`#text_details_remarks_${ObjectSuffix}`).val(transaction.remarks);
+              $(`#text_detail_location_${ObjectSuffix}`).val(transaction.location);
+              $(`#text_detail_dococument_date_${ObjectSuffix}`).val(moment(transaction.batch.document_date).format('MMMM Y'));
+              $(`#text_detail_document_stored_code_${ObjectSuffix}`).val(`[${transaction.batch.branch.new_bchdept_code}]`);
+              
+              $(`#text_detail_document_attachments_${ObjectSuffix}`).html("");
+              let text_attachments = '<ul>';
+              $(transaction.batch.attachments).each( async (index, value) => { text_attachments = text_attachments + `<li> ${value.description} </li>` });
+              $(`#text_detail_document_attachments_${ObjectSuffix}`).append(`${text_attachments} </ul>`);
+    
+              $(`#button_print_transaction_details_${ObjectSuffix}`).attr("transaction_id", transaction.id);
+
+              $(`#div_modal_transaction_details_${ObjectSuffix}`).modal('toggle');
+            }
+          }).catch( error => { console.log(error); });
+        });
+      },
+
+      // -------------------------------------------------------------------------------------
+      // -- MODALS ---------------------------------------------------------------------------
+      // -------------------------------------------------------------------------------------
+      init_modal_transaction_details: async function(){
+        jQuery(`#div_modal_transaction_details_${ObjectSuffix}`).modal({
+          backdrop:"static"
+          ,keyboard:true
+          ,focus:true
+          ,show:false
+        });
       }
     };
   }();
@@ -211,28 +336,3 @@
     $("#hidden_page_load").val("document");
   }catch(e){MainApp.alertErrorBasic(e);}
 </script>
-
-              <!-- return `
-              <div class="btn-group btn-group-sm" role="group" aria-label="First group">
-                <button class="btn btn-light-primary btn-icon" id="button_transaction_print" title='Show folder'> <i class="la la-file-text-o"></i> </button>
-              </div>
-              return `<a href="{{ route('z010.transaction.receipt', ['id' => ':id']) }}" target="_blank"> ${data} </a>`.replace(':id', data);
-
-
-
-                 jQuery(`#transaction_detial_print_${ObjectSuffix}`).on("click", async function() {
-          await axios("{{url('/')}}/audit/archive/transaction/receipt", {
-            method: "post",
-            headers: {
-              'Content-type': 'application/json',
-              'Authorization': "Bearer " + local_timeout_key_interval+"|"+web_registry_value
-            },
-            data: JSON.stringify({
-              transaction_id: jQuery(`#transaction_detial_print_${ObjectSuffix}`).attr("transaction_id")
-            })
-          }).then(response => {
-            AppUtility.open_window(response.data.data,'emp',CSRF_token);
-          }).catch(error => { console.log(error); });
-
-
-              `; -->
