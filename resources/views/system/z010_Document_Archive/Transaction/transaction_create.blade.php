@@ -32,19 +32,19 @@
                   <div class="form-group row">
                     <label class="col-xl-3 col-lg-3 col-form-label text-right"> Reference Number <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
-                      <input type="text" name="text_transaction_number" class="form-control form-control-lg" id="text_transaction_number_{{$ObjectSuffix}}" value="2211111" maxlength="7" autocomplete="off"/>
+                      <input type="text" name="text_transaction_number" class="form-control form-control-lg" id="text_transaction_number_{{$ObjectSuffix}}" maxlength="7" autocomplete="off"/>
                     </div>
                   </div>
                   <div class="form-group row">
                     <label class="col-xl-3 col-lg-3 col-form-label text-right"> Reference Date <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
-                      <input type="text" name="text_transaction_date" class="form-control form-control-lg" id="text_transaction_date_{{$ObjectSuffix}}" value="05/23/2023" maxlength="10" readonly />
+                      <input type="text" name="text_transaction_date" class="form-control form-control-lg" id="text_transaction_date_{{$ObjectSuffix}}" maxlength="10" readonly />
                     </div>
                   </div>
                   <div class="form-group row">
                     <label class="col-xl-3 col-lg-3 col-form-label text-right"> Remarks </label>
                     <div class="col-lg-9 col-xl-9">
-                      <input type="text" name="text_transaction_remarks" class="form-control form-control-lg" id="text_transaction_remarks_{{$ObjectSuffix}}" value="002111" maxlength="70" autocomplete="off" />
+                      <input type="text" name="text_transaction_remarks" class="form-control form-control-lg" id="text_transaction_remarks_{{$ObjectSuffix}}" maxlength="70" autocomplete="off" />
                     </div>
                   </div>
                   <div class="form-group row">
@@ -68,7 +68,7 @@
                   <div class="form-group row">
                     <label class="col-xl-3 col-lg-3 col-form-label text-right"> Date (Month Year) <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
-                      <input type="text" name="text_document_date" class="form-control form-control-lg" id="text_document_date_{{$ObjectSuffix}}" value="MAY 2023" maxlength="14" readonly />
+                      <input type="text" name="text_document_date" class="form-control form-control-lg" id="text_document_date_{{$ObjectSuffix}}" maxlength="14" readonly />
                     </div>
                   </div>
                   <div class="form-group row">
@@ -105,7 +105,7 @@
                   <div class="form-group row">
                     <label class="col-xl-3 col-lg-3 col-form-label text-right"> Submitted By <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
-                      <input type="text" name="text_responsible_submitted_by" class="form-control form-control-lg" id="text_responsible_submitted_by_{{$ObjectSuffix}}" value="Framnk req" maxlength="50" autocomplete="off"/>
+                      <input type="text" name="text_responsible_submitted_by" class="form-control form-control-lg" id="text_responsible_submitted_by_{{$ObjectSuffix}}" maxlength="50" autocomplete="off"/>
                     </div>
                   </div>
                   <div class="form-group row">
@@ -117,11 +117,8 @@
                   </div>
                 </div>
               </div>
-              <div class="d-flex justify-content-between border-top mt-5 pt-10">
-                <div>
-                  <button type="submit" class="btn btn-light-success font-weight-bolder text-uppercase px-9 py-4 mr-2" id="button_preview_transaction_form_{{$ObjectSuffix}}"> Submit </button>
-                  <button type="reset" class="btn btn-light-primary font-weight-bolder text-uppercase px-9 py-4"> Clear </button>
-                </div>
+              <div class="d-flex justify-content-between border-top mt-5 pt-8">
+                <button type="submit" class="btn btn-light-success font-weight-bolder text-uppercase px-9 py-4 mr-2" id="button_preview_transaction_form_{{$ObjectSuffix}}"> Submit </button>
               </div>
             </form>
           </div>

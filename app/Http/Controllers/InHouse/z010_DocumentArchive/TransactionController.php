@@ -51,8 +51,8 @@ class TransactionController extends Controller
             'batch:id,branch_id,document_date',
             'batch.branch:id,name,new_bchdept_code',
             'batch.attachments:id,description'
-          ])
-          ->find($id);
+          ])->find($id);
+          
       return response()->str_success($transaction , 'success');
     }
   }
