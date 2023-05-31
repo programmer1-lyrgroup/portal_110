@@ -310,6 +310,7 @@
             if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
             else {
               let transaction = JSON.parse(response.data.data);
+              console.log(JSON.parse(response.data.data));
               $(`#text_detail_type_${ObjectSuffix}`).text(transaction.type);
               $(`#text_detail_reference_number_${ObjectSuffix}`).val(transaction.reference_number);
               $(`#text_detail_reference_date_${ObjectSuffix}`).val(moment(transaction.reference_date).format('MMMM DD, Y'));

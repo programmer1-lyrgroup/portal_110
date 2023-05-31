@@ -254,9 +254,10 @@
       }).then( async response => {
         if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
         else {
-          await pfn_api(`{{ route('z010.transaction.receipt', ['id' => ':id']) }}`.replace(':id', JSON.parse(response.data.data).id)).then(response => {
+          await pfn_api(`{{ route('z010.transaction.receipt', ['id' => ':id']) }}`.replace(':id', JSON.parse(response.data.data).id)).then(async response => {
             AppUtility.open_window(JSON.parse(response.data.data),'emp',"{{ csrf_token() }}");
-            page_code.redirect_to(`{{ route('z010.transactions') }}`);
+            $(`#div_modal_job_order_preview_${ObjectSuffix}`).modal('toggle');
+            await page_code.redirect_to(`{{ route('z010.transactions') }}`);
           }).catch(error => { console.log(`ERROR RES: ${error}`); });
         }
       }).catch( error => { console.log(error); });
