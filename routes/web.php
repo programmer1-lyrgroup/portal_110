@@ -256,6 +256,7 @@ Route::post('/z010/location/store', [z010_DocumentArchive\LocationController::cl
 
 Route::post('/z010/tools', [z010_DocumentArchive\ToolController::class, 'index'])->name('z010.tools');
 
+Route::get('/z010/export/excel/transaction_summary', [z010_DocumentArchive\TransactionController::class, 'export_excel_transaction_summary'])->name('z010.export.excel.transaction_summary');
 Route::get('/z010/export/excel/document_summary', [z010_DocumentArchive\BatchController::class, 'export_excel_document_summary'])->name('z010.export.excel.document_summary');
 Route::get('/z010/view/excel/document_summary', [z010_DocumentArchive\BatchController::class, 'view_excel_document_summary'])->name('z010.view.excel.document_summary');
 

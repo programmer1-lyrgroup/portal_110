@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 
 use App\External\HTMLObjectSuffix;
 
+use App\Exports\z010\TransactionSummaryExport;
+
 use App\Models\BusinessUnit\Branch;
 use App\Models\Employee;
 
@@ -18,6 +20,7 @@ use App\Models\z010_DocumentArchive\Batch;
 
 use Carbon\Carbon;
 use Storage;
+use Excel;
 use Auth;
 use PDF;
 
@@ -72,7 +75,7 @@ class TransactionController extends Controller
           array(
             'reference_number' => $request->transaction_number,
             'reference_date' => Carbon::parse($request->transaction_date)->format('Y-m-d'),
-            'type' => ($transaction_type == "IN") ? "INCOMING" : ($transaction_type == "OUT") ? "OUTGOING": "ERROR",
+            'type' => "INCOMING",
             'location' => $location->name,
             'submitted_by' => $request->transaction_submitted_by,
             'received_by' => $current_user->FIRSTNAME.' '.$current_user->LASTNAME,
@@ -96,7 +99,6 @@ class TransactionController extends Controller
         $batch->branch()->associate($branch);
         $batch->save();
 
-
         $transaction->created_by()->associate($current_user);
         $transaction->updated_by()->associate($current_user);
         $transaction->batch()->associate($batch);
@@ -105,6 +107,11 @@ class TransactionController extends Controller
         return response()->str_success($transaction, 'success');
       } catch (QueryException $e) { return response()->error([$e->getMessage()]); }
     }
+  }
+
+  public function export_excel_transaction_summary()
+  {
+    return Excel::download(new TransactionSummaryExport, 'transaction_summary.xlsx');
   }
 
   public function receipt($id)
