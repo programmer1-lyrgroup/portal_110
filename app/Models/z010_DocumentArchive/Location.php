@@ -6,7 +6,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+use App\Models\z010_DocumentArchive\LocationLog;
 use App\Models\z010_DocumentArchive\Batch;
 
 class Location extends Model
@@ -45,6 +47,13 @@ class Location extends Model
   protected static $batchModel = Batch::class;
 
   /**
+   * The Location Log model.
+   *
+   * @var string
+   */
+  protected static $locationLogtModel = LocationLog::class;
+
+  /**
    * Returns the locations relationship.
    *
    * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
@@ -54,6 +63,16 @@ class Location extends Model
     return $this->belongsToMany(static::$batchModel, 'batch_location', 'location_id', 'batch_id')
                 ->withTimestamps()
                 ->using('App\Models\z010_DocumentArchive\BatchLocationPivot');
+  }
+
+  /**
+   * Returns the Location Logs relationship.
+   *
+   * @return \Illuminate\Database\Eloquent\Relations\HasMany
+   */
+  public function logs(): HasMany
+  {
+    return $this->HasMany(static::$locationLogtModel, 'location_id');
   }
 
   public function setNameAttribute($value='')

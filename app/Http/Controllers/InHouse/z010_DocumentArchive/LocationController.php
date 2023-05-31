@@ -9,6 +9,7 @@ use Illuminate\Database\QueryException;
 
 use App\External\HTMLObjectSuffix;
 
+use App\Models\z010_DocumentArchive\LocationLog;
 use App\Models\z010_DocumentArchive\Location;
 
 use Auth;
@@ -28,7 +29,7 @@ class LocationController extends Controller
       try {
         $location = Location::create(array('name' => $request->name, 'active' => 1));
 
-        $location_log = LocationLog::create(array('action' => 'created', 'responsible' => Auth::user()->EMPID));
+        $location_log = LocationLog::create(array('action' => 'created', 'created_by_id' => Auth::user()->EMPID));
         $location_log->location()->associate($location);
         $location_log->save();
 

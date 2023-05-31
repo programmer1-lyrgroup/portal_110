@@ -232,7 +232,7 @@
             Swal.fire({ title: "SUCCESS!", icon: 'success' })
             await get_data_api_locations().then( async response => {
               if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
-              else page_code.fill_data_table_locations(response.data.data);
+              else await page_code.fill_data_table_locations(JSON.parse(response.data.data));
             });
           }
         }).catch( error => { console.log(error); });
