@@ -30,7 +30,7 @@
               <span class="text-primary text-uppercase font-weight-bold"> Export Report </span>
             </li>
             <li class="navi-item">
-              <a href="javascript:;" class="navi-link" onclick="javascript:MainApp.setPage(this);" attr-href="{{ route('z010.transaction.store') }}">
+              <a href="javascript:;" class="navi-link" onclick="javascript:MainApp.setPage(this);" attr-href="{{ route('z010.export.excel.transaction_summary') }}">
                 <span class="navi-icon"><i class="fas fa-file-excel icon-lg text-success mr-2"></i></span>
                 <span class="navi-text"> Trasaction Summary </span>
               </a>
