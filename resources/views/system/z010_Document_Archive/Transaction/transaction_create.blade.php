@@ -17,10 +17,10 @@
 </div>
 <div class="d-flex flex-column-fluid">
   <div class="container">
-    <div class="card card-custom">
-      <div class="card-body p-0">
-        <div class="row justify-content-center my-10 px-8 my-lg-10 px-lg-10">
-          <div class="col-xl-12 col-xxl-7 p-10 border border-muted">
+    <div class="row justify-content-center">
+      <div class="col-xl-11 col-xxl-9">
+        <div class="card card-custom">
+          <div class="card-body">
             <form class="form " id="transaction_create_form_{{$ObjectSuffix}}">
               <div class="row pb-10">
                 <div class="col-xl-12">
@@ -30,25 +30,25 @@
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Reference Number <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Reference Number <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <input type="text" name="text_transaction_number" class="form-control form-control-lg" id="text_transaction_number_{{$ObjectSuffix}}" maxlength="7" autocomplete="off"/>
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Reference Date <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Reference Date <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <input type="text" name="text_transaction_date" class="form-control form-control-lg" id="text_transaction_date_{{$ObjectSuffix}}" maxlength="10" readonly />
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Remarks </label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Remarks </label>
                     <div class="col-lg-9 col-xl-9">
                       <input type="text" name="text_transaction_remarks" class="form-control form-control-lg" id="text_transaction_remarks_{{$ObjectSuffix}}" maxlength="70" autocomplete="off" />
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Type <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Type <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <select name="text_transaction_type" class="form-control form-control-lg" id="text_transaction_type_{{$ObjectSuffix}}" style="width: 100%" disabled>
                         <option value="IN" selected> INCOMING </option>
@@ -66,13 +66,13 @@
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Date (Month Year) <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Date (Month Year) <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <input type="text" name="text_document_date" class="form-control form-control-lg" id="text_document_date_{{$ObjectSuffix}}" maxlength="14" readonly />
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Locations <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Locations <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <select name="text_document_location" class="form-control form-control-lg" id="text_document_location_{{$ObjectSuffix}}" style="width: 100%">
                         <option value="" disabled selected> --Select parts catalogue-- </option>
@@ -80,7 +80,7 @@
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Branch (store code) <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Branch (store code) <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <select name="text_document_branch" class="form-control form-control-lg" id="text_document_branch_{{$ObjectSuffix}}" style="width: 100%">
                         <option value="" disabled selected> --Select parts catalogue-- </option>
@@ -88,7 +88,7 @@
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Attachments <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Attachments <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <table class="table table-borderless table-head-custom table-checkable table-hover dataTable dtr-inline" id="table_document_attachments_{{$ObjectSuffix}}" style="width:100%"></table>
                     </div>
@@ -103,13 +103,13 @@
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Submitted By <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Submitted By <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <input type="text" name="text_responsible_submitted_by" class="form-control form-control-lg" id="text_responsible_submitted_by_{{$ObjectSuffix}}" maxlength="50" autocomplete="off"/>
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label text-right"> Received by <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Received by <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <input type="text" class="form-control form-control-lg" id="text_job_order_received_by_{{$ObjectSuffix}}" value="{{ Auth::user()->getProviderName() }}" disabled />
                       <span class="form-text text-info"> Auto fill with current user logged in. </span>
@@ -281,19 +281,19 @@
             <table class="w-100">
               <tr>
                 <td class="font-weight-bold text-muted"> Reference Number: </td>
-                <td class="font-weight-bold text-right"> ${form_data.transaction_number} </td>
+                <td class="font-weight-bold"> ${form_data.transaction_number} </td>
               </tr>
               <tr>
                 <td class="font-weight-bold text-muted"> Reference Date: </td>
-                <td class="font-weight-bold text-right"> ${form_data.transaction_date} </td>
+                <td class="font-weight-bold"> ${form_data.transaction_date} </td>
               </tr>
               <tr>
                 <td class="font-weight-bold text-muted"> Remarks: </td>
-                <td class="font-weight-bold text-right"> ${form_data.transaction_remarks} </td>
+                <td class="font-weight-bold"> ${form_data.transaction_remarks} </td>
               </tr>
               <tr>
                 <td class="font-weight-bold text-muted"> Type: </td>
-                <td class="font-weight-bold text-right"> ${form_data.transaction_type} </td>
+                <td class="font-weight-bold"> ${form_data.transaction_type} </td>
               </tr>
             </table>
             <div class="separator separator-dashed my-5"></div>
@@ -301,19 +301,19 @@
             <table class="w-100">
               <tr>
                 <td class="font-weight-bold text-muted"> Date: </td>
-                <td class="font-weight-bold text-right"> ${form_data.document_date}</td>
+                <td class="font-weight-bold"> ${form_data.document_date}</td>
               </tr>
               <tr>
                 <td class="font-weight-bold text-muted"> Location: </td>
-                <td class="font-weight-bold text-right"> ${form_data.document_location} </td>
+                <td class="font-weight-bold"> ${form_data.document_location} </td>
               </tr>
               <tr>
                 <td class="font-weight-bold text-muted"> Branch: </td>
-                <td class="font-weight-bold text-right"> ${form_data.document_branch} </td>
+                <td class="font-weight-bold"> ${form_data.document_branch} </td>
               </tr>
               <tr>
                 <td class="font-weight-bold text-muted"> Attachments (${form_data.document_attachments.length}): </td>
-                <td class="font-weight-bold text-right"> ${document_attachments} </td>
+                <td class="font-weight-bold"> ${document_attachments} </td>
               </tr>
             </table>
             <div class="separator separator-dashed my-5"></div>
@@ -321,11 +321,11 @@
             <table class="w-100">
               <tr>
                 <td class="font-weight-bold text-muted"> submitted by: </td>
-                <td class="font-weight-bold text-right"> ${form_data.submitted_by} </td>
+                <td class="font-weight-bold"> ${form_data.submitted_by} </td>
               </tr>
               <tr>
                 <td class="font-weight-bold text-muted"> Received by: </td>
-                <td class="font-weight-bold text-right"> ${form_data.received_by} </td>
+                <td class="font-weight-bold"> ${form_data.received_by} </td>
               </tr>
             </table>
           </div>
@@ -377,7 +377,7 @@
         // +++++ CHANGE function ++++++++++++++++++++++++++++++
         $(`#text_document_branch_${ObjectSuffix}`).on("change", async function (e) {
           await f_get_data_api_business_unit_document_attachments($(this).find(':selected').attr('bu-id')).then( async response => {
-            await page_code.fill_data_table_document_attachments(JSON.parse(response.data.data));
+            await page_code.fill_data_table_document_attachments(JSON.parse(response.data.data).z010_document_attachments);
           }); 
         });
       },

@@ -46,6 +46,13 @@ class Transaction extends Model
   ];
 
   /**
+   * {@inheritDoc}
+   */
+  protected $dates = [
+    'reference_date'
+  ];
+
+  /**
    * The Batch model.
    *
    * @var string

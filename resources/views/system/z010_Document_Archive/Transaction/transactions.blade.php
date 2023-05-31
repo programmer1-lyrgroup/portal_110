@@ -11,8 +11,34 @@
       </div>
     </div>
     <div class="d-flex align-items-center">
-      <a href="javascript:;" class="btn btn-light-success font-weight-bolder btn-sm mr-lg-5 border border-success" onclick="javascript:MainApp.setPage(this);" attr-href="{{ route('z010.transaction.store') }}"> Create New Transaction </a>
-    </div>  
+      <div class="dropdown dropdown-inline" data-toggle="tooltip" title="Quick actions" data-placement="left">
+        <a href="#" class="btn btn-light-success font-weight-bolder btn-sm mr-lg-5 border border-success" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <i class="icon icon-md flaticon-interface-1"></i> Actions
+        </a>
+        <div class="dropdown-menu p-0 m-0 dropdown-menu-md dropdown-menu-right pb-2">
+          <ul class="navi navi-hover py-3">
+            <li class="navi-header">
+              <span class="text-primary text-uppercase font-weight-bold"> Trasaction </span>
+            </li>
+            <li class="navi-item">
+              <a href="javascript:;" class="navi-link" onclick="javascript:MainApp.setPage(this);" attr-href="{{ route('z010.transaction.store') }}">
+                <span class="navi-icon"><i class="fas fas fa-file-medical icon-lg text-primary mr-2"></i></span>
+                <span class="navi-text"> New Transaction </span>
+              </a>
+            </li>
+            <li class="navi-header">
+              <span class="text-primary text-uppercase font-weight-bold"> Export Report </span>
+            </li>
+            <li class="navi-item">
+              <a href="javascript:;" class="navi-link" onclick="javascript:MainApp.setPage(this);" attr-href="{{ route('z010.transaction.store') }}">
+                <span class="navi-icon"><i class="fas fa-file-excel icon-lg text-success mr-2"></i></span>
+                <span class="navi-text"> Trasaction Summary </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 <div class="d-flex flex-column-fluid">

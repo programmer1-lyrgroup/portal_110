@@ -207,10 +207,11 @@ Route::post('/mf/manufacturing/job_order/requests', [InHouse\Manufacturing\JobOr
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Route::post('/z005/business_units', [BusinessUnit\BusinessUnitController::class, 'index'])->name('z005.business_units');
-Route::post('/z005/business_unit/show', [BusinessUnit\BusinessUnitController::class, 'show'])->name('z005.business_unit.show');
-Route::post('/z005/business_unit/z010_attaching_document_types', [BusinessUnit\BusinessUnitController::class, 'z010_attaching_document_types'])
-    ->name('z005.business_unit.z010_attaching_document_types');
-Route::post('/z005/z010/document_attachments/{bu_id}', [BusinessUnit\BusinessUnitController::class, 'z010_get_document_attachments'])->name('z005.z010.document_attachments');
+Route::post('/z005/business_unit/show={id}', [BusinessUnit\BusinessUnitController::class, 'show'])->name('z005.business_unit.show');
+Route::post('/z005/business_unit/z010_attaching_document_types', [BusinessUnit\BusinessUnitController::class, 'z010v1_attaching_document_types'])->name('z005.business_unit.z010_attaching_document_types');
+
+Route::post('/z005/z010/document_attachments/{bu_id}', [BusinessUnit\BusinessUnitController::class, 'z010_document_attached'])->name('z005.z010.document_attachments');
+Route::post('/z005/z010/attaching_document_attachments', [BusinessUnit\BusinessUnitController::class, 'z010_attaching_document_attachments'])->name('z005.z010.attaching_document_attachments');
 
 Route::post('/audit/archive/external/business_unit/attachDoctypes', [Audit\External\BusinessUnitController::class, 'attach_doctypes']);
 
@@ -252,6 +253,8 @@ Route::post('/z010/batches', [z010_DocumentArchive\BatchController::class, 'inde
 
 Route::post('/z010/locations', [z010_DocumentArchive\LocationController::class, 'index'])->name('z010.locations');
 Route::post('/z010/location/store', [z010_DocumentArchive\LocationController::class, 'store'])->name('z010.location.store');
+
+Route::post('/z010/tools', [z010_DocumentArchive\ToolController::class, 'index'])->name('z010.tools');
 
 Route::get('/z010/export/excel/document_summary', [z010_DocumentArchive\BatchController::class, 'export_excel_document_summary'])->name('z010.export.excel.document_summary');
 Route::get('/z010/view/excel/document_summary', [z010_DocumentArchive\BatchController::class, 'view_excel_document_summary'])->name('z010.view.excel.document_summary');
