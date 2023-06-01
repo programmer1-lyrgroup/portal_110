@@ -252,10 +252,10 @@
         transaction_remarks: form_data.transaction_remarks,
         transaction_submitted_by: form_data.submitted_by
       }).then( async response => {
+        await $(`#div_modal_job_order_preview_${ObjectSuffix}`).modal('hide');
         if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
         else {
           await pfn_api(`{{ route('z010.transaction.receipt', ['id' => ':id']) }}`.replace(':id', JSON.parse(response.data.data).id)).then(async response => {
-            $(`#div_modal_job_order_preview_${ObjectSuffix}`).modal('hide');
             AppUtility.open_window(JSON.parse(response.data.data),'emp',"{{ csrf_token() }}");
             await page_code.redirect_to(`{{ route('z010.transactions') }}`);
           }).catch(error => { console.log(`ERROR RES: ${error}`); });

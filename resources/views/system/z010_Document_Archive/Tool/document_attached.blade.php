@@ -65,7 +65,15 @@
         // +++++ Set Default value +++++++++++++++++++++++++++++
         await page_code.get_business_unit();
         await page_code.get_document_types().then( response => {
-          $(JSON.parse(response.data.data)).each(function( index, value ) {
+          let sorted_document_types = JSON.parse(response.data.data).sort(function(a, b) {
+            var descriptionA = a.description.toLowerCase();
+            var descriptionB = b.description.toLowerCase();
+
+            if (descriptionA < descriptionB) return -1;
+            else if (descriptionA > descriptionB) return 1;
+            else return 0;
+          });
+          $(sorted_document_types).each(function( index, value ) {
             let checked = ($.inArray( value.id, arr_business_unit_doctypes) > -1) ? `checked="checked"` : null ;
             $(`#doctype_list`).append(`
               <label class="checkbox">
