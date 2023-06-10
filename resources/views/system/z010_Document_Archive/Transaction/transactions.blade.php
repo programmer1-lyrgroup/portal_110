@@ -319,7 +319,8 @@
               $(`#text_details_remarks_${ObjectSuffix}`).val(transaction.remarks);
               $(`#text_detail_location_${ObjectSuffix}`).val(transaction.location);
               $(`#text_detail_dococument_date_${ObjectSuffix}`).val(moment(transaction.batch.document_date).format('MMMM Y'));
-              $(`#text_detail_document_stored_code_${ObjectSuffix}`).val(`[${transaction.batch.branch.new_bchdept_code}]`);
+              let stored_code = `[${transaction.batch.branch.new_bchdept_code}] ${transaction.batch.branch.name} = [${transaction.batch.branch.company.business_unit.bu_code_alpha}] ${transaction.batch.branch.company.name}`;
+              $(`#text_detail_document_stored_code_${ObjectSuffix}`).val(stored_code);
               
               $(`#text_detail_document_attachments_${ObjectSuffix}`).html("");
               let text_attachments = '<ul>';
