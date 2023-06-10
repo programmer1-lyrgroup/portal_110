@@ -51,7 +51,7 @@
     </tr>
     <tr>
       <td style="width: 15%; font-size: 11px;"> DOCUMENT TYPE: </td>
-      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> FINANCIAL DOCUMENTS </td>
+      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->batch->document_type }} </td>
       <td style="width: 15%; font-size: 11px; padding-left: 15px;"> PREPARED BY: </td>
       <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->received_by }} </td>
     </tr>

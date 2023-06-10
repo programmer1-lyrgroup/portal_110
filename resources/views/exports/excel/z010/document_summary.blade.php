@@ -16,7 +16,7 @@
     @foreach($documents as $document)
       <tr>
         <td> {{ $loop->iteration }} </td>
-        <td> Finacial Documents </td>
+        <td> {{ $document->document_type }} </td>
         <td> {{ $document->branch->company->business_unit->bu_code_alpha }} </td>
         <td> {{ $document->branch->company->name }} </td>
         <td> [{{ $document->branch->new_bchdept_code }}] {{ $document->branch->name }} </td>
