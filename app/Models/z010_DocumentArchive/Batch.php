@@ -41,6 +41,7 @@ class Batch extends Model
   protected $fillable = [
     'status',
     'code',
+    'document_type',
     'document_date'
   ];
 
@@ -127,6 +128,7 @@ class Batch extends Model
           ])
           ->selectRaw('
             branch_id,
+            GROUP_CONCAT(batches.document_type) as document_type,
             GROUP_CONCAT(batches.id) as id,
             DATE_FORMAT(document_date, "%Y-%m") as month_year
           ')
