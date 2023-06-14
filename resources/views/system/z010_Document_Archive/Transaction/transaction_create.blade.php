@@ -68,7 +68,7 @@
                   <div class="form-group row">
                     <label class="col-xl-3 col-lg-3 col-form-label"> Branch (store code) <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
-                      <select name="text_document_branch" class="form-control form-control-lg" id="text_document_type{{$ObjectSuffix}}" style="width: 100%">
+                      <select name="text_document_type" class="form-control form-control-lg" id="text_document_type_{{$ObjectSuffix}}" style="width: 100%">
                         <option value="" disabled selected> --Select parts catalogue-- </option>
                         <option> Check payments Documents </option>
                         <option> Financial Documents </option>
@@ -357,7 +357,7 @@
         transaction_date: $(`#text_transaction_date_${ObjectSuffix}`).val(),
         transaction_remarks: $(`#text_transaction_remarks_${ObjectSuffix}`).val(),
         transaction_type: $(`#text_transaction_type_${ObjectSuffix}`).val(),
-        document_type: $(`#text_document_type${ObjectSuffix}`).val(),
+        document_type: $(`#text_document_type_${ObjectSuffix}`).val(),
         document_date: $(`#text_document_date_${ObjectSuffix}`).val(),
         document_location_id: $(`#text_document_location_${ObjectSuffix}`).val(),
         document_location: $(`#text_document_location_${ObjectSuffix}`).find(':selected').attr('location-name'),
@@ -427,7 +427,7 @@
         pfn_init_select2([
           {input_id: `#text_document_branch_${ObjectSuffix}`, place_holder: "Select Branch"},
           {input_id: `#text_document_location_${ObjectSuffix}`, place_holder: "Select Location"},
-          {input_id: `#text_document_type${ObjectSuffix}`, place_holder: "Select Document Type"}
+          {input_id: `#text_document_type_${ObjectSuffix}`, place_holder: "Select Document Type"}
         ]);
 
         // +++++ init tables +++++++++++++++++++++++++++++++++++
@@ -566,6 +566,13 @@
                 }
               },
               text_transaction_date: {
+                validators: {
+                  notEmpty: {
+                    message: 'This field is required.'
+                  }
+                }
+              },
+              text_document_type: {
                 validators: {
                   notEmpty: {
                     message: 'This field is required.'
