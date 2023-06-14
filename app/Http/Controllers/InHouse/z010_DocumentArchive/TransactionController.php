@@ -90,6 +90,7 @@ class TransactionController extends Controller
         $batch = Batch::create(
           array(
             'status' => (in_array($transaction_type, ["IN","OUT"])) ? $transaction_type : "ERR",
+            'document_type' => ucwords($request->document_type),
             'document_date' => Carbon::parse($request->document_date)->format('Y-m-d'),
             'code' => Str::uuid()->toString()
           )
