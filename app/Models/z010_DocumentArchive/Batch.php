@@ -39,10 +39,11 @@ class Batch extends Model
    * @var array
    */
   protected $fillable = [
-    'status',
-    'code',
+    'name',
     'document_type',
-    'document_date'
+    'document_date',
+    'status',
+    'code'
   ];
 
   /**

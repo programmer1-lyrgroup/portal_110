@@ -114,6 +114,10 @@
         </div>
         <div class="form-group row mb-2">
           <div class="col-12">
+            <label for="text_detail_dococument_name_{{$ObjectSuffix}}"> Document Name </label>
+            <input type="text" class="form-control" id="text_detail_dococument_name_{{$ObjectSuffix}}" disabled>
+          </div>
+          <div class="col-12">
             <label for="text_detail_dococument_type_{{$ObjectSuffix}}"> Document Type </label>
             <input type="text" class="form-control" id="text_detail_dococument_type_{{$ObjectSuffix}}" disabled>
           </div>
@@ -324,6 +328,7 @@
               $(`#text_detail_received_by_${ObjectSuffix}`).val(transaction.received_by);
               $(`#text_details_remarks_${ObjectSuffix}`).val(transaction.remarks);
               $(`#text_detail_location_${ObjectSuffix}`).val(transaction.location);
+              $(`#text_detail_dococument_name_${ObjectSuffix}`).val(transaction.batch.name);
               $(`#text_detail_dococument_type_${ObjectSuffix}`).val(transaction.batch.document_type);
               $(`#text_detail_dococument_date_${ObjectSuffix}`).val(moment(transaction.batch.document_date).format('MMMM Y'));
               let stored_code = `[${transaction.batch.branch.new_bchdept_code}] ${transaction.batch.branch.name} = [${transaction.batch.branch.company.business_unit.bu_code_alpha}] ${transaction.batch.branch.company.name}`;

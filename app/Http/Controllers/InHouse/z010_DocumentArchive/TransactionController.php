@@ -51,7 +51,7 @@ class TransactionController extends Controller
     else {
       $transaction = Transaction::select('id','batch_id','reference_number','reference_date','remarks','received_by','submitted_by','type','location')
           ->with([
-            'batch:id,branch_id,document_type,document_date',
+            'batch:id,branch_id,name,document_type,document_date',
             'batch.branch:id,company_id,name,new_bchdept_code',
             'batch.branch.company:id,business_unit_id,name',
             'batch.branch.company.business_unit:id,bu_code_alpha',
@@ -89,9 +89,10 @@ class TransactionController extends Controller
         // Creating DOCUMENT
         $batch = Batch::create(
           array(
-            'status' => (in_array($transaction_type, ["IN","OUT"])) ? $transaction_type : "ERR",
+            'name' => ucwords($request->document_name),
             'document_type' => ucwords($request->document_type),
             'document_date' => Carbon::parse($request->document_date)->format('Y-m-d'),
+            'status' => (in_array($transaction_type, ["IN","OUT"])) ? $transaction_type : "ERR",
             'code' => Str::uuid()->toString()
           )
         );

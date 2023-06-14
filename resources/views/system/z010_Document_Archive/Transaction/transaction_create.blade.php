@@ -66,7 +66,17 @@
                     </div>
                   </div>
                   <div class="form-group row">
-                    <label class="col-xl-3 col-lg-3 col-form-label"> Branch (store code) <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Document Name <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
+                    <div class="col-lg-9 col-xl-9">
+                      <select name="text_document_name" class="form-control form-control-lg" id="text_document_name_{{$ObjectSuffix}}" style="width: 100%">
+                        <option value="" disabled selected> --Select parts catalogue-- </option>
+                        <option> Monthly Branch Documents </option>
+                        <option> Treasury Disbursement </option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label class="col-xl-3 col-lg-3 col-form-label"> Document Type <i class="fas fa-asterisk text-danger icon-xs" data-toggle="tooltip" title="Require Field"></i></label>
                     <div class="col-lg-9 col-xl-9">
                       <select name="text_document_type" class="form-control form-control-lg" id="text_document_type_{{$ObjectSuffix}}" style="width: 100%">
                         <option value="" disabled selected> --Select parts catalogue-- </option>
@@ -254,6 +264,7 @@
       await pfn_api(`{{ route('z010.transaction.store') }}`, {
         document_location_id: form_data.document_location_id,
         document_branch_code: form_data.document_branch_code,
+        document_name: form_data.document_name,
         document_type: form_data.document_type,
         document_date: form_data.document_date,
         document_attachment_ids: form_data.document_attachment_ids,
@@ -292,52 +303,60 @@
             <h6 class="font-weight-bold mb-3"> Transaction Information </h6>
             <table class="w-100">
               <tr>
-                <td class="font-weight-bold text-muted"> Reference Number: </td>
-                <td class="font-weight-bold"> ${form_data.transaction_number} </td>
+                <td class="col-6 font-weight-bold text-muted"> Reference Number: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.transaction_number} </td>
               </tr>
               <tr>
-                <td class="font-weight-bold text-muted"> Reference Date: </td>
-                <td class="font-weight-bold"> ${form_data.transaction_date} </td>
+                <td class="col-6 font-weight-bold text-muted"> Reference Date: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.transaction_date} </td>
               </tr>
               <tr>
-                <td class="font-weight-bold text-muted"> Remarks: </td>
-                <td class="font-weight-bold"> ${form_data.transaction_remarks} </td>
+                <td class="col-6 font-weight-bold text-muted"> Remarks: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.transaction_remarks} </td>
               </tr>
               <tr>
-                <td class="font-weight-bold text-muted"> Type: </td>
-                <td class="font-weight-bold"> ${form_data.transaction_type} </td>
+                <td class="col-6 font-weight-bold text-muted"> Type: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.transaction_type} </td>
               </tr>
             </table>
             <div class="separator separator-dashed my-5"></div>
             <h6 class="font-weight-bold mb-3"> Document Information </h6>
             <table class="w-100">
               <tr>
-                <td class="font-weight-bold text-muted"> Date: </td>
-                <td class="font-weight-bold"> ${form_data.document_date}</td>
+                <td class="col-6 font-weight-bold text-muted"> Document Name: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.document_name} </td>
               </tr>
               <tr>
-                <td class="font-weight-bold text-muted"> Location: </td>
-                <td class="font-weight-bold"> ${form_data.document_location} </td>
+                <td class="col-6 font-weight-bold text-muted"> Document Type: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.document_type} </td>
               </tr>
               <tr>
-                <td class="font-weight-bold text-muted"> Branch: </td>
-                <td class="font-weight-bold"> ${form_data.document_branch} </td>
+                <td class="col-6 font-weight-bold text-muted"> Date: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.document_date}</td>
               </tr>
               <tr>
-                <td class="font-weight-bold text-muted"> Attachments (${form_data.document_attachments.length}): </td>
-                <td class="font-weight-bold"> ${document_attachments} </td>
+                <td class="col-6 font-weight-bold text-muted"> Location: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.document_location} </td>
+              </tr>
+              <tr>
+                <td class="col-6 font-weight-bold text-muted"> Branch: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.document_branch} </td>
+              </tr>
+              <tr>
+                <td class="col-6 font-weight-bold text-muted"> Attachments (${form_data.document_attachments.length}): </td>
+                <td class="col-6 font-weight-bold"> ${document_attachments} </td>
               </tr>
             </table>
             <div class="separator separator-dashed my-5"></div>
             <h6 class="font-weight-bold mb-3"> Responsible </h6>
             <table class="w-100">
               <tr>
-                <td class="font-weight-bold text-muted"> submitted by: </td>
-                <td class="font-weight-bold"> ${form_data.submitted_by} </td>
+                <td class="col-6 font-weight-bold text-muted"> submitted by: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.submitted_by} </td>
               </tr>
               <tr>
-                <td class="font-weight-bold text-muted"> Received by: </td>
-                <td class="font-weight-bold"> ${form_data.received_by} </td>
+                <td class="col-6 font-weight-bold text-muted"> Received by: </td>
+                <td class="col-6 font-weight-bold"> ${form_data.received_by} </td>
               </tr>
             </table>
           </div>
@@ -357,6 +376,7 @@
         transaction_date: $(`#text_transaction_date_${ObjectSuffix}`).val(),
         transaction_remarks: $(`#text_transaction_remarks_${ObjectSuffix}`).val(),
         transaction_type: $(`#text_transaction_type_${ObjectSuffix}`).val(),
+        document_name: $(`#text_document_name_${ObjectSuffix}`).val(),
         document_type: $(`#text_document_type_${ObjectSuffix}`).val(),
         document_date: $(`#text_document_date_${ObjectSuffix}`).val(),
         document_location_id: $(`#text_document_location_${ObjectSuffix}`).val(),
@@ -427,6 +447,7 @@
         pfn_init_select2([
           {input_id: `#text_document_branch_${ObjectSuffix}`, place_holder: "Select Branch"},
           {input_id: `#text_document_location_${ObjectSuffix}`, place_holder: "Select Location"},
+          {input_id: `#text_document_name_${ObjectSuffix}`, place_holder: "Select Document Name"},
           {input_id: `#text_document_type_${ObjectSuffix}`, place_holder: "Select Document Type"}
         ]);
 
@@ -566,6 +587,13 @@
                 }
               },
               text_transaction_date: {
+                validators: {
+                  notEmpty: {
+                    message: 'This field is required.'
+                  }
+                }
+              },
+              text_document_name: {
                 validators: {
                   notEmpty: {
                     message: 'This field is required.'
