@@ -3,7 +3,8 @@
   <thead>
     <tr>
       <th> No. </th>
-      <th> DOCUMENT </th>
+      <th> DOCUMENT NAME </th>
+      <th> DOCUMENT TYPE </th>
       <th> BU </th>
       <th> COMPANY </th>
       <th> STORE CODE </th>
@@ -16,7 +17,8 @@
     @foreach($documents as $document)
       <tr>
         <td> {{ $loop->iteration }} </td>
-        <td> {{ $document->document_type }} </td>
+        <td> {{ $document->name}} </td>
+        <td> {{ $document->document_type}} </td>
         <td> {{ $document->branch->company->business_unit->bu_code_alpha }} </td>
         <td> {{ $document->branch->company->name }} </td>
         <td> [{{ $document->branch->new_bchdept_code }}] {{ $document->branch->name }} </td>

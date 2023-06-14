@@ -129,8 +129,9 @@ class Batch extends Model
           ])
           ->selectRaw('
             branch_id,
-            GROUP_CONCAT(batches.document_type) as document_type,
             GROUP_CONCAT(batches.id) as id,
+            GROUP_CONCAT(DISTINCT batches.document_type) as document_type,
+            GROUP_CONCAT(DISTINCT batches.name) as name,
             DATE_FORMAT(document_date, "%Y-%m") as month_year
           ')
           ->groupBy('month_year','branch_id')
@@ -138,9 +139,6 @@ class Batch extends Model
           ->get();
   }
 }
-
-
-
 
 
     // ********************************************************

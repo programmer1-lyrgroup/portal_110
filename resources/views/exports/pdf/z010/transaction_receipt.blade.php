@@ -45,7 +45,7 @@
 	<table style="width: 100%; padding-top: 55px; font-family: verdana,arial,sans-serif;">
     <tr>
       <td style="width: 15%; font-size: 11px;"> DOCUMENT NAME: </td>
-      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> MONTHLY BRANCH DOCUMENTS </td>
+      <td style="width: 50%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->batch->name }} </td>
       <td style="width: 15%; font-size: 11px; padding-left: 15px;"> DEPARTMENT: </td>
       <td style="width: 20%; font-size: 11px; border-bottom: 1px solid black; text-transform: uppercase;"> DOCUMENT ARCHIVE </td>
     </tr>
