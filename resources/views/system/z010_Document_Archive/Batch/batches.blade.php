@@ -37,34 +37,26 @@
     <div class="card card-custom card-sticky">
       <div class="card-header pb-3">
         <div class="form-group row col-lg-12 col-md-12 col-sm-12 pb-4 pt-4 m-0 pl-0 pr-0">
-          <div class="col-lg-2 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_reference_number_{{$ObjectSuffix}}"> REFERENCE NUMBER: </label>
-            <input type="text" class="form-control" id="input_filter_reference_number_{{$ObjectSuffix}}" maxlength="60">
-          </div>
-          <div class="col-lg-2 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_subject_{{$ObjectSuffix}}"> SUBJECT: </label>
-            <input type="text" class="form-control" id="input_filter_subject_{{$ObjectSuffix}}" maxlength="60">
-          </div>
-          <div class="col-lg-2 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_visibility_{{$ObjectSuffix}}"> VISIBILITY: </label>
-            <select class="form-control" id="input_filter_visibility_{{$ObjectSuffix}}">
-              <option value=""> ALL </option>
-              <option value="PUBLIC"> PUBLIC </option>
-              <option value="PRIVATE"> PRIVATE </option>
+          <div class="col-lg-4 col-md-6 col-sm-12">
+            <label class="col-form-label" for="text_filter_store_code_{{$ObjectSuffix}}"> STORE CODE: </label>
+            <select name="text_filter_store_code_{{$ObjectSuffix}}" class="form-control" style="width: 100% !important;" id="text_filter_store_code_{{$ObjectSuffix}}">
+              <option value="" disabled selected> --Select store code-- </option>
             </select>
           </div>
           <div class="col-lg-2 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_bussiness_unit_{{$ObjectSuffix}}"> BUSSINESS UNIT: </label>
-            <select name="input_filter_bussiness_unit_{{$ObjectSuffix}}" class="form-control" id="input_filter_bussiness_unit_{{$ObjectSuffix}}">
-              <option value="" disabled selected> ALL </option>
-            </select>
+            <label class="col-form-label" for="text_filter_month_year_{{$ObjectSuffix}}"> Document Date </label>
+            <input type="text" class="form-control" id="text_filter_month_year_{{$ObjectSuffix}}" maxlength="14" readonly />
+          </div>
+          <div class="col-lg-2 col-md-6 col-sm-12">
+            <label class="col-form-label" for="text_filter_location_{{$ObjectSuffix}}"> Location </label>
+            <input type="text" class="form-control" id="text_filter_location_{{$ObjectSuffix}}" maxlength="14"/>
           </div>
           <div class="col-lg-3 col-md-6 col-sm-12">
-            <label class="col-form-label" for="input_filter_memo_date_from_{{$ObjectSuffix}}"> MEMO DATE: </label>
-            <div class="input-group" id="input_filter_memo_date_div_{{$ObjectSuffix}}">
-              <input type="text" class="form-control" id="input_filter_memo_date_from_{{$ObjectSuffix}}" placeholder="From" readonly />
+            <label class="col-form-label" for="input_filter_date_start_{{$ObjectSuffix}}" data-toggle="tooltip" title="Based on date created."> Date Range: </label>
+            <div class="input-group" id="input_filter_date_range_div_{{$ObjectSuffix}}">
+              <input type="text" class="form-control" id="input_filter_date_start_{{$ObjectSuffix}}" placeholder="From" readonly />
               <div class="input-group-append"><span class="input-group-text px-1"><i class="la la-calendar icon icon-2x"></i></span></div>
-              <input type="text" class="form-control" id="input_filter_memo_date_to_{{$ObjectSuffix}}" placeholder="To" readonly />
+              <input type="text" class="form-control" id="input_filter_date_end_{{$ObjectSuffix}}" placeholder="To" readonly />
             </div>
           </div>
           <div class="col-lg-1 col-md-12 col-sm-12 d-flex justify-content-center align-items-end p-0">
@@ -108,6 +100,109 @@
       });
     };
 
+    let init_range_datepicker = async (data = []) => {
+      $(data).each((index, value) => {
+        let maxDate = moment();
+        let start = moment().subtract(1, 'month');
+        let end = maxDate;
+
+        $(value.start_date).val( start.format('MM-DD-YYYY'));
+        $(value.end_date).val( end.format('MM-DD-YYYY'));
+        $(value.div_date).daterangepicker({
+          ranges: {
+            'Today': [moment(), moment()],
+            'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+            'Last 7 Days': [moment().subtract(6, 'days'), maxDate],
+            'Last 1 Month': [moment().subtract(1, 'month'), maxDate],
+            'Last 3 Months':[moment().subtract(3, 'months'), maxDate],
+            'Last 6 Months':[moment().subtract(6, 'months'), maxDate],
+            'Last 1 Year':[moment().subtract(1, 'year'), maxDate],
+            'This Month': [moment().startOf('month'), maxDate],
+            'This Year': [moment().startOf('year'), maxDate],
+            'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            'Last Year': [moment().subtract(1, 'year').startOf('year'), moment().subtract(1, 'year').endOf('year')]
+          },
+          showDropdowns: true,
+          linkedCalendars: false, 
+          cancelClass: 'btn-secondary',
+          alwaysShowCalendars: true,
+          startDate: start,
+          endDate: end,
+          maxDate: maxDate
+        }, function(start, end, label) {
+          $(value.start_date).val(start.format('MM-DD-YYYY'));
+          $(value.end_date).val(end.format('MM-DD-YYYY'));
+        });
+      });
+    };
+
+    let pfn_init_datepicker_month_year = async (data = []) => {
+      await jQuery(data).each(function( index, value ) {
+        $(value.input_id).datepicker({
+          todayHighlight: true,
+          autoclose: true,
+          clearBtn: true,
+          format: "MM yyyy",
+          orientation: "bottom auto",
+          startView: "months",
+          minViewMode: "months"
+        });
+      });
+    };
+
+    let pfn_init_select2 = async function (data = []) {
+      await jQuery(data).each(function( index, value ) {
+        jQuery(value.input_id).select2({
+          placeholder: value.place_holder,
+          allowClear: true,
+          dropdownAutoWidth : true,
+          maximumSelectionLength: 20,
+          matcher: modelSelectMatcher
+        });
+      });
+
+      function modelSelectMatcher(params, data) {
+        data.parentText = data.parentText || "";
+
+        // Always return the object if there is nothing to compare
+        if ($.trim(params.term) === '') return data;
+
+        // Do a recursive check for options with children
+        if (data.children && data.children.length > 0) {
+          // Clone the data object if there are children
+          // This is required as we modify the object to remove any non-matches
+          var match = $.extend(true, {}, data);
+
+          // Check each child of the option
+          for (var c = data.children.length - 1; c >= 0; c--) {
+            var child = data.children[c];
+            child.parentText += data.parentText + " " + data.text;
+
+            var matches = modelSelectMatcher(params, child);
+
+            // If there wasn't a match, remove the object in the array
+            if (matches == null) match.children.splice(c, 1);
+          }
+
+          // If any children matched, return the new object
+          if (match.children.length > 0) return match;
+
+          // If there were no matching children, check just the plain object
+          return modelSelectMatcher(params, match);
+        }
+
+        // If the typed-in term matches the text of this term, or the text from any parent term, then it's a match.
+        var original = (data.parentText + ' ' + data.text).toUpperCase();
+        var term = params.term.toUpperCase();
+
+        // Check if the text contains the term
+        if (original.indexOf(term) > -1) return data;
+
+        // If it doesn't contain the term, don't return anything
+        return null;
+      }
+    };
+
     // ----------------------------------------------------- API ---------------
     let pfn_api = async function (link, pdata = null) {
       return await axios(`${link}`, {
@@ -117,8 +212,18 @@
       });
     };
 
+    let f_get_data_api_companies = async function () {
+      return await pfn_api(`{{ route('z005.companies') }}`).catch(error => { console.log(`ERROR RES: ${error}`); });
+    };
+
     let f_get_data_api_batches = async function () {
-      await pfn_api(`{{ route('z010.batches') }}`).then( async response => {
+      return await pfn_api(`{{ route('z010.batches') }}`, {
+        branch_id: $(`#text_filter_store_code_${ObjectSuffix}`).find(':selected').attr('branch-id'),
+        document_date: (moment($(`#text_filter_month_year_${ObjectSuffix}`).val()).isValid())? moment($(`#text_filter_month_year_${ObjectSuffix}`).val()).format('YYYY-MM-DD') : null,
+        location_name: $(`#text_filter_location_${ObjectSuffix}`).val(),
+        date_start: moment($(`#input_filter_date_start_${ObjectSuffix}`).val()).format('YYYY-MM-DD'),
+        date_end: moment($(`#input_filter_date_end_${ObjectSuffix}`).val()).format('YYYY-MM-DD')
+      }).then( async response => {
         console.log(JSON.parse(response.data.data));
         if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
         else page_code.fill_data_table_batches(JSON.parse(response.data.data));
@@ -126,7 +231,7 @@
     };
 
     // ----------------------------------------------------- SETTER ---------------
-   
+
     // ----------------------------------------------------- GETTER ---------------
 
     return{
@@ -136,7 +241,7 @@
         await page_code.initiate_page();
 
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
-    
+        $(`#button_search_${ObjectSuffix}`).click( e => { console.log('clicked'); f_get_data_api_batches(); });
       },
 
       // -------------------------------------------------------------------------------------
@@ -144,12 +249,40 @@
       // -------------------------------------------------------------------------------------
       initiate_page : async function () {
         // +++++ init dates ++++++++++++++++++++++++++++++++++++
+        await init_range_datepicker([
+          { start_date: `#input_filter_date_start_${ObjectSuffix}`, end_date: `#input_filter_date_end_${ObjectSuffix}`, div_date: `#input_filter_date_range_div_${ObjectSuffix}` }
+        ]);
+
+        await pfn_init_datepicker_month_year([
+          { input_id: `#text_filter_month_year_${ObjectSuffix}` }
+        ]);
+
         // +++++ init select +++++++++++++++++++++++++++++++++++
+        await pfn_init_select2([
+          { input_id: `#text_filter_store_code_${ObjectSuffix}`, place_holder: "Select store code" }
+        ]);
+
         // +++++ init tables +++++++++++++++++++++++++++++++++++
         await page_code.init_data_tables();
+
         // +++++ init modals +++++++++++++++++++++++++++++++++++
         // +++++ Set Default value +++++++++++++++++++++++++++++
         f_get_data_api_batches();
+
+        await f_get_data_api_companies().then( async response => {
+          let current_text = '';
+          $(response.data.data).each(function( index, value ) {
+            current_text = current_text + `<optgroup label="${value.business_unit.bu_code_alpha} - ${value.name}">`;
+            $(value.branches).each(function( index, value2 ) {
+              current_text = current_text + `
+                <option value="${value2.new_bchdept_code}" branch-id="${value2.id}" branch-name="${value2.name}">
+                  ${value2.new_bchdept_code} - ${value2.name}
+                </option>`;
+            });
+            current_text = current_text + `</optgroup>`;
+          });
+          $(`#text_filter_store_code_${ObjectSuffix}`).append(current_text);
+        });
 
         // +++++ init forms ++++++++++++++++++++++++++++++++++++
         // +++++ init validations ++++++++++++++++++++++++++++++
