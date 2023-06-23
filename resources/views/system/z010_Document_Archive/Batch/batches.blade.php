@@ -248,7 +248,8 @@
           pfn_api(`{{ route('z010.document.show', ['id' => ':id']) }}`.replace(':id', dt_batches.row( $(this).parents('tr')[0] ).data().id )).then( response => {
             Swal.fire({
               html: `<ul class="text-left">${JSON.parse(response.data.data).attachments.map(item => `<li>${item.description}</li>`).join('')}</ul>`,
-              showConfirmButton: false
+              showConfirmButton: false,
+              width: '700px'
             });
           });
         });
