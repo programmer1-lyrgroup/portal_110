@@ -331,7 +331,7 @@
               $(`#text_detail_dococument_name_${ObjectSuffix}`).val(transaction.batch.name);
               $(`#text_detail_dococument_type_${ObjectSuffix}`).val(transaction.batch.document_type);
               $(`#text_detail_dococument_date_${ObjectSuffix}`).val(moment(transaction.batch.document_date).format('MMMM Y'));
-              let stored_code = `[${transaction.batch.branch.new_bchdept_code}] ${transaction.batch.branch.name} = [${transaction.batch.branch.company.business_unit.bu_code_alpha}] ${transaction.batch.branch.company.name}`;
+              let stored_code = `[${transaction.batch.branch.new_bchdept_code}] ${transaction.batch.branch.company.name} - ${transaction.batch.branch.name}`;
               $(`#text_detail_document_stored_code_${ObjectSuffix}`).val(stored_code);
               
               $(`#text_detail_document_attachments_${ObjectSuffix}`).html("");

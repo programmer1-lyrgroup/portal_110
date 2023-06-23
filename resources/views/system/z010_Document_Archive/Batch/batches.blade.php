@@ -114,13 +114,12 @@
             'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
             'Last 7 Days': [moment().subtract(6, 'days'), maxDate],
             'Last 1 Month': [moment().subtract(1, 'month'), maxDate],
-            'Last 3 Months':[moment().subtract(3, 'months'), maxDate],
-            'Last 6 Months':[moment().subtract(6, 'months'), maxDate],
             'Last 1 Year':[moment().subtract(1, 'year'), maxDate],
             'This Month': [moment().startOf('month'), maxDate],
             'This Year': [moment().startOf('year'), maxDate],
             'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
-            'Last Year': [moment().subtract(1, 'year').startOf('year'), moment().subtract(1, 'year').endOf('year')]
+            'Last Year': [moment().subtract(1, 'year').startOf('year'), moment().subtract(1, 'year').endOf('year')],
+            'From the Beginning': [moment("2022-01-01"), moment()]
           },
           showDropdowns: true,
           linkedCalendars: false, 
@@ -224,7 +223,6 @@
         date_start: moment($(`#input_filter_date_start_${ObjectSuffix}`).val()).format('YYYY-MM-DD'),
         date_end: moment($(`#input_filter_date_end_${ObjectSuffix}`).val()).format('YYYY-MM-DD')
       }).then( async response => {
-        console.log(JSON.parse(response.data.data));
         if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
         else page_code.fill_data_table_batches(JSON.parse(response.data.data));
       }).catch( error => { console.log(error); });
@@ -241,7 +239,19 @@
         await page_code.initiate_page();
 
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
-        $(`#button_search_${ObjectSuffix}`).click( e => { console.log('clicked'); f_get_data_api_batches(); });
+        $(`#button_search_${ObjectSuffix}`).click( e => {
+          dt_batches.search('').columns().search('').clear().draw();
+          f_get_data_api_batches();
+        });
+        
+        $(`#table_batches_${ObjectSuffix} tbody`).on('click',"button#button_show_attached_files", async function(e) {
+          pfn_api(`{{ route('z010.document.show', ['id' => ':id']) }}`.replace(':id', dt_batches.row( $(this).parents('tr')[0] ).data().id )).then( response => {
+            Swal.fire({
+              html: `<ul class="text-left">${JSON.parse(response.data.data).attachments.map(item => `<li>${item.description}</li>`).join('')}</ul>`,
+              showConfirmButton: false
+            });
+          });
+        });
       },
 
       // -------------------------------------------------------------------------------------
@@ -293,8 +303,8 @@
       // -------------------------------------------------------------------------------------
       init_data_tables : async function() {
         let columns_batches = [
-          { data: "branch", title: "<b> COMPANY </b>" },
-          { data: "branch", title: "<b> BRANCH </b>" },
+          { data: "id", title: "<b> DOCUMENT ID </b>" },
+          { data: "branch", title: "<b> STORED CODE </b>" },
           { data: "document_date", title: "<b class='text-nowrap'> DATE </b>" },
           { data: "attachments_count", title: "<b> ATTACHMENTS </b>" },
           { data: "locations", title: "<b> LOCATION </b>" },
@@ -302,26 +312,28 @@
           { data: "updated_at", title: "<b class='text-nowrap'> LAST UPDATE </b>" }
         ];
         let columnDefs_batches = [
-          { targets: [0], className: "text-nowrap text-left",
+          { targets: [0], className: "text-nowrap col-1",
             render: function (data, type, full, meta) {
-              return `[${data.company.business_unit.bu_code_alpha}] ${data.company.name}`;
+              return data;
             }
           },
-          { targets: [1], className: "text-nowrap text-left col-3",
+          { targets: [1], className: "text-nowrap text-left col-6",
             render: function (data, type, full, meta) {
-              return `[${data.new_bchdept_code}] ${data.name}`;
+              return `<span data-toggle="tooltip" title="[${data.company.business_unit.bu_code_alpha}] ${data.company.business_unit.name}"> [${data.new_bchdept_code}] ${data.company.name} - <strong> ${data.name} </strong></span>`;
             }
           },
           { targets: [2], className: "text-nowrap col-1",
             render: function (data, type, full, meta) { return moment(data).format('MM-YY'); }
           },
-          { targets: [3], className: "text-nowrap col-2",
-            render: function (data, type, full, meta) { return `${data} documents`; }
+          { targets: [3], className: "text-nowrap col-2",searchable: false , orderable: false,
+            render: function (data, type, full, meta) { return `<button class="btn btn-link-info font-weight-bold" id="button_show_attached_files"> ${data} documents </button>`; }
           },
           { targets: [4], className: "text-nowrap col-1",
             render: function (data, type, full, meta) { return data[0].name; }
           },
-          { targets: [5], className: "text-nowrap col-1" },
+          { targets: [5], className: "text-nowrap col-1",
+            render: function (data, type, full, meta) { return `<span class="label label-success label-pill label-inline"> ${data} </span>`; }
+          },
           { targets: [6], className: " col-1", searchable: false, orderable: true, visible: false,
             render: function(data, type, full, meta){ return moment(data).format('Y-MM-DD HH:mm'); }
           }

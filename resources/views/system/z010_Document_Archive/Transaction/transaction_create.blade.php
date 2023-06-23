@@ -393,7 +393,7 @@
     return {
       init:function(pObjectSuffix){
         ObjectSuffix = pObjectSuffix;
-
+        console.log('sss');
         page_code.initiate_page();
         
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 

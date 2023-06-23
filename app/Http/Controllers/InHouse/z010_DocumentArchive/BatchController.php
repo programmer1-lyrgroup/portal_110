@@ -31,7 +31,7 @@ class BatchController extends Controller
         ->with([
           'branch:id,new_bchdept_code,name,company_id',
           'branch.company:id,business_unit_id,name',
-          'branch.company.business_unit:id,bu_code_alpha',
+          'branch.company.business_unit:id,bu_code_alpha,name',
           'locations:id,name'
         ])
         ->when(!empty(trim($request->location_name)), function ($query) use ($request) {
@@ -51,6 +51,12 @@ class BatchController extends Controller
 
       return response()->str_success($batches, 'success');
     }
+  }
+
+  public function show($id)
+  {
+    $batch = Batch::with('attachments')->find($id);
+    return response()->str_success($batch, 'success');
   }
 
   public function export_excel_document_summary()

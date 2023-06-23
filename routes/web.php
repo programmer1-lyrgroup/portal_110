@@ -250,6 +250,7 @@ Route::post('/z010/transaction/store', [z010_DocumentArchive\TransactionControll
 Route::post('/z010/transaction/receipt={id}', [z010_DocumentArchive\TransactionController::class, 'receipt'])->name('z010.transaction.receipt');
 
 Route::post('/z010/batches', [z010_DocumentArchive\BatchController::class, 'index'])->name('z010.batches');
+Route::post('/z010/document={id}', [z010_DocumentArchive\BatchController::class, 'show'])->name('z010.document.show');
 
 Route::post('/z010/locations', [z010_DocumentArchive\LocationController::class, 'index'])->name('z010.locations');
 Route::post('/z010/location/store', [z010_DocumentArchive\LocationController::class, 'store'])->name('z010.location.store');
