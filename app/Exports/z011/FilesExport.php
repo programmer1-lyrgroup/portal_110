@@ -11,7 +11,7 @@ class FilesExport implements FromView
 {
   public function view(): View
   {
-    $files = File::select(["control_no","created_at","branch_code","category_id","subject"])
+    $files = File::select(["control_no","ref_no","remarks","created_at","branch_code","category_id","subject"])
         ->with([
           'z005_branch:new_bchdept_code,name,company_id',
           'z005_branch.company.business_unit:id,new_business_unit_alpha',
