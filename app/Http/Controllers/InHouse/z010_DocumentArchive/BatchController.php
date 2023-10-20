@@ -55,7 +55,7 @@ class BatchController extends Controller
 
   public function show($id)
   {
-    $batch = Batch::with('attachments')->find($id);
+    $batch = Batch::with('attachments','transactions:id,batch_id,reference_number,reference_date')->find($id);
     return response()->str_success($batch, 'success');
   }
 

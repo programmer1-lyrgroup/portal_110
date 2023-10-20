@@ -247,6 +247,21 @@
         $(`#table_batches_${ObjectSuffix} tbody`).on('click',"button#button_show_attached_files", async function(e) {
           pfn_api(`{{ route('z010.document.show', ['id' => ':id']) }}`.replace(':id', dt_batches.row( $(this).parents('tr')[0] ).data().id )).then( response => {
             Swal.fire({
+              html: `
+                <h4> Document Type </h4>
+                <ul class="text-left">${JSON.parse(response.data.data).attachments.map(item => `<li>${item.description}</li>`).join('')}</ul>
+                <h4> Transactions </h4>
+                <ul class="text-left">${JSON.parse(response.data.data).transactions.map(item => `<li>${item.reference_number} | ${ moment(item.reference_date).format('Y-MMMM-DD') } </li>`).join('')}</ul>
+              `,
+              showConfirmButton: false,
+              width: '700px'
+            });
+          });
+        });
+
+        $(`#table_batches_${ObjectSuffix} tbody`).on('click',"button#button_show_details", async function(e) {
+          pfn_api(`{{ route('z010.document.show', ['id' => ':id']) }}`.replace(':id', dt_batches.row( $(this).parents('tr')[0] ).data().id )).then( response => {
+            Swal.fire({
               html: `<ul class="text-left">${JSON.parse(response.data.data).attachments.map(item => `<li>${item.description}</li>`).join('')}</ul>`,
               showConfirmButton: false,
               width: '700px'
@@ -314,9 +329,7 @@
         ];
         let columnDefs_batches = [
           { targets: [0], className: "text-nowrap col-1",
-            render: function (data, type, full, meta) {
-              return data;
-            }
+            render: function (data, type, full, meta) { return `<button class="btn btn-link-info font-weight-bold" id="button_show_details"> ${data} documents </button>`; }
           },
           { targets: [1], className: "text-nowrap text-left col-6",
             render: function (data, type, full, meta) {
