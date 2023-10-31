@@ -225,6 +225,7 @@
       }).then( async response => {
         if (!response.data.success) Swal.fire({ title: "ERROR", text: response.data.message, icon: 'error' });
         else page_code.fill_data_table_batches(JSON.parse(response.data.data));
+        console.log(JSON.parse(response.data.data))
       }).catch( error => { console.log(error); });
     };
 
@@ -248,21 +249,11 @@
           pfn_api(`{{ route('z010.document.show', ['id' => ':id']) }}`.replace(':id', dt_batches.row( $(this).parents('tr')[0] ).data().id )).then( response => {
             Swal.fire({
               html: `
-                <h4> Document Type </h4>
-                <ul class="text-left">${JSON.parse(response.data.data).attachments.map(item => `<li>${item.description}</li>`).join('')}</ul>
                 <h4> Transactions </h4>
                 <ul class="text-left">${JSON.parse(response.data.data).transactions.map(item => `<li>${item.reference_number} | ${ moment(item.reference_date).format('Y-MMMM-DD') } </li>`).join('')}</ul>
+                <h4> Document Type </h4>
+                <ul class="text-left">${JSON.parse(response.data.data).attachments.map(item => `<li>${item.description}</li>`).join('')}</ul>
               `,
-              showConfirmButton: false,
-              width: '700px'
-            });
-          });
-        });
-
-        $(`#table_batches_${ObjectSuffix} tbody`).on('click',"button#button_show_details", async function(e) {
-          pfn_api(`{{ route('z010.document.show', ['id' => ':id']) }}`.replace(':id', dt_batches.row( $(this).parents('tr')[0] ).data().id )).then( response => {
-            Swal.fire({
-              html: `<ul class="text-left">${JSON.parse(response.data.data).attachments.map(item => `<li>${item.description}</li>`).join('')}</ul>`,
               showConfirmButton: false,
               width: '700px'
             });
@@ -328,9 +319,7 @@
           { data: "updated_at", title: "<b class='text-nowrap'> LAST UPDATE </b>" }
         ];
         let columnDefs_batches = [
-          { targets: [0], className: "text-nowrap col-1",
-            render: function (data, type, full, meta) { return `<button class="btn btn-link-info font-weight-bold" id="button_show_details"> ${data} documents </button>`; }
-          },
+          { targets: [0], className: "text-nowrap col-1" },
           { targets: [1], className: "text-nowrap text-left col-6",
             render: function (data, type, full, meta) {
               return `<span data-toggle="tooltip" title="[${data.company.business_unit.bu_code_alpha}] ${data.company.business_unit.name}"> [${data.new_bchdept_code}] ${data.company.name} - <strong> ${data.name} </strong></span>`;
@@ -343,7 +332,15 @@
             render: function (data, type, full, meta) { return `<button class="btn btn-link-info font-weight-bold" id="button_show_attached_files"> ${data} documents </button>`; }
           },
           { targets: [4], className: "text-nowrap col-1",
-            render: function (data, type, full, meta) { return data[0].name; }
+            render: function (data, type, full, meta) {
+              if (data.length > 1){
+                let list_of_location = '';
+                jQuery(data).each(function( index, value ) {
+                  list_of_location += value.name + ', '
+                });
+                return list_of_location;
+              } else return data[0].name;
+            }
           },
           { targets: [5], className: "text-nowrap col-1",
             render: function (data, type, full, meta) { return `<span class="label label-success label-pill label-inline"> ${data} </span>`; }
