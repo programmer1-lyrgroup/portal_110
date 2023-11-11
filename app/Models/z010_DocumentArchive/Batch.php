@@ -102,7 +102,6 @@ class Batch extends Model
   public function attachments(): BelongsToMany
   {
     return $this->belongsToMany(static::$documentTypehModel, 'batch_document_type', 'batch_id', 'document_type_id')
-                ->withTimestamps()
                 ->using('App\Models\z010_DocumentArchive\BatchDocumentTypePivot')
                 ->orderBy('batch_document_type.created_at','desc');
   }

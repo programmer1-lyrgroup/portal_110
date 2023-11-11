@@ -239,6 +239,7 @@ Route::post('/z009/systems', [SystemManagement\SystemController::class, 'index']
 // **************************************************************************************************************************
 // START [ z010 ] DOCUMENT ARCHIVE
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+use App\Models\z010_DocumentArchive\Location;
 
 Route::get('/z010/documents/export_excel', [DocumentArchive\Audit\GroupController::class, 'export_excel'])->name('z010.documents.export_excel');
 
@@ -258,6 +259,7 @@ Route::post('/z010/location/store', [z010_DocumentArchive\LocationController::cl
 Route::post('/z010/tools', [z010_DocumentArchive\ToolController::class, 'index'])->name('z010.tools');
 
 Route::get('/z010/export/excel/transaction_summary', [z010_DocumentArchive\TransactionController::class, 'export_excel_transaction_summary'])->name('z010.export.excel.transaction_summary');
+Route::get('/z010/export/excel/location_summary', [z010_DocumentArchive\LocationController::class, 'export_excel_location_summary'])->name('z010.export.excel.location_summary');
 Route::get('/z010/export/excel/document_summary', [z010_DocumentArchive\BatchController::class, 'export_excel_document_summary'])->name('z010.export.excel.document_summary');
 Route::get('/z010/view/excel/document_summary', [z010_DocumentArchive\BatchController::class, 'view_excel_document_summary'])->name('z010.view.excel.document_summary');
 

@@ -61,7 +61,6 @@ class Location extends Model
   public function batches(): BelongsToMany
   {
     return $this->belongsToMany(static::$batchModel, 'batch_location', 'location_id', 'batch_id')
-                ->withTimestamps()
                 ->using('App\Models\z010_DocumentArchive\BatchLocationPivot');
   }
 

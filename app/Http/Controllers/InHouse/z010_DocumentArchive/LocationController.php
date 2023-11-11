@@ -9,9 +9,12 @@ use Illuminate\Database\QueryException;
 
 use App\External\HTMLObjectSuffix;
 
+use App\Exports\z010\LocationSummaryExport;
+
 use App\Models\z010_DocumentArchive\LocationLog;
 use App\Models\z010_DocumentArchive\Location;
 
+use Excel;
 use Auth;
 
 class LocationController extends Controller
@@ -38,5 +41,10 @@ class LocationController extends Controller
         return response()->error([$e->getMessage()]);
       }
     }
+  }
+
+  public function export_excel_location_summary()
+  {
+    return Excel::download(new LocationSummaryExport, 'location_summary.xlsx');
   }
 }
