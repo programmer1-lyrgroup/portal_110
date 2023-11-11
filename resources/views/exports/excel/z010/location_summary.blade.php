@@ -10,7 +10,6 @@
     </tr>
   </thead>
   <tbody>
-    {{ dump($locations->first()) }}
     @foreach($locations as $location)
       @php
         $total_attachment_count_per_location = 0;
