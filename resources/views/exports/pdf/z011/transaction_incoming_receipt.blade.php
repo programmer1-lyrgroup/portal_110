@@ -59,13 +59,17 @@
       </td>
     </tr>
     <tr>
-      <td style="width: 20%;"> SOURCE OF FILE: </td>
-      <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;">
-        {{ $data->z005_branch->company->business_unit->new_business_unit_alpha }} - [{{ $data->z005_branch->new_bchdept_code }}] {{ $data->z005_branch->name }}
-      </td>
+      <td style="width: 20%;"> SUBMITTED BY: </td>
+      <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->submitted_by }} </td>
       <td style="width: 20%; padding-left: 5px;"> REMARKS: </td>
       <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->remarks }} </td>
     </tr>
+    <tr>
+      <td style="width: 20%;"> SOURCE OF FILE: </td>
+      <td style="width: 80%; border-bottom: 1px solid black; text-transform: uppercase;" colspan="3">
+        {{ $data->z005_branch->company->business_unit->new_business_unit_alpha }} - [{{ $data->z005_branch->new_bchdept_code }}] {{ $data->z005_branch->name }}
+      </td>
+    <tr>
   </table>
   <htmlpagefooter name="page-footer">
     <table style="font-family: verdana,arial,sans-serif;font-size:12px;width:100%;">
