@@ -9,15 +9,16 @@
   }
 </style>
 <body>
-  <table style="width: 100%; padding-top: 150px; font-family: verdana,arial,sans-serif;">
+  <table style="width: 100%; padding-top: 95px; font-family: verdana,arial,sans-serif;">
+    <tr>
+      <td style="width: 80%; font-size: 11px; text-transform: uppercase;">  </td>
+      <td style="width: 20%; font-size: 11px; text-transform: uppercase;"> {{ $data->control_no }} </td>
+    </tr>
+  </table>
+  <table style="width: 100%; padding-top: 55px; font-family: verdana,arial,sans-serif;">
     <tr>
       <td style="width: 20%;"> DEPARTMENT: </td>
       <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;"> FILE ARCHIVE </td>
-      <td colspan="2" style="width: 50%;"></td>
-    </tr>
-    <tr>
-      <td style="width: 20%;"> CONTROL NUMBER: </td>
-      <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->control_no }} </td>
       <td style="width: 20%; padding-left: 5px;"> ARCHIVE NUMBER: </td>
       <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->archive_no }} </td>
     </tr>
@@ -58,16 +59,12 @@
       </td>
     </tr>
     <tr>
-      <td style="width: 20%;"> SUBMITTED BY: </td>
-      <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->submitted_by }} </td>
-      <td style="width: 20%; padding-left: 5px;"> REMARKS: </td>
-      <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->remarks }} </td>
-    </tr>
-    <tr>
       <td style="width: 20%;"> SOURCE OF FILE: </td>
-      <td style="width: 80%; border-bottom: 1px solid black; text-transform: uppercase;" colspan="3">
+      <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;">
         {{ $data->z005_branch->company->business_unit->new_business_unit_alpha }} - [{{ $data->z005_branch->new_bchdept_code }}] {{ $data->z005_branch->name }}
       </td>
+      <td style="width: 20%; padding-left: 5px;"> REMARKS: </td>
+      <td style="width: 30%; border-bottom: 1px solid black; text-transform: uppercase;"> {{ $data->remarks }} </td>
     </tr>
   </table>
   <htmlpagefooter name="page-footer">
