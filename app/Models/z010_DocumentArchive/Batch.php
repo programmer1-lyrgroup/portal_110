@@ -127,15 +127,29 @@ class Batch extends Model
             'branch.company:id,name,business_unit_id',
             'branch.company.business_unit:id,bu_code_alpha'
           ])
+          // ->selectRaw('
+          //   branch_id,
+          //   GROUP_CONCAT(batches.id) as id,
+          //   GROUP_CONCAT(DISTINCT batches.document_type) as document_type,
+          //   GROUP_CONCAT(DISTINCT batches.name) as name,
+          //   DATE_FORMAT(document_date, "%Y-%m") as month_year
+          // ')
+          // ->groupBy('month_year','branch_id')
+          // ->orderBy('month_year', 'desc')
+          // ->first();
           ->selectRaw('
             branch_id,
             GROUP_CONCAT(batches.id) as id,
-            GROUP_CONCAT(DISTINCT batches.document_type) as document_type,
-            GROUP_CONCAT(DISTINCT batches.name) as name,
-            DATE_FORMAT(document_date, "%Y-%m") as month_year
+            GROUP_CONCAT(locations.name) as locations,
+            GROUP_CONCAT(z005_business_units.branches.id) as branches,
+            DATE_FORMAT(document_date, "%Y-%m") as month_year,
+            DATE_FORMAT(GROUP_CONCAT(batches.created_at), "%Y-%m-%d") as created_at
           ')
+          ->join('batch_location', 'batches.id', '=', 'batch_location.batch_id')
+          ->join('locations', 'batch_location.location_id', '=', 'locations.id')
+          ->join('z005_business_units.branches', 'batches.branch_id', '=', 'branches.id')
           ->groupBy('month_year','branch_id')
-          ->orderBy('month_year', 'desc')
+          ->orderBy('id', 'desc')
           ->get();
   }
 }
