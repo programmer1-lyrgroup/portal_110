@@ -10,6 +10,7 @@
       <th> STORE CODE </th>
       <th> MON </th>
       <th> YEAR </th>
+      <th> LOCATIONS </th>
       <th> ATTACHMENTS </th>
     </tr>
   </thead>
@@ -24,6 +25,7 @@
         <td> [{{ $document->branch->new_bchdept_code }}] {{ $document->branch->name }} </td>
         <td> {{ Carbon\Carbon::parse($document->month_year)->format('m') }} </td>
         <td> {{ Carbon\Carbon::parse($document->month_year)->format('Y') }} </td>
+        <td> {{ $document->locations}} </td>
         <td> {{ $document->attachments->count() }} @if($document->attachments->count() > 1) documents @else document @endif </td>
       </tr>
     @endforeach
