@@ -9,7 +9,7 @@
         <h5 class="text-dark font-weight-bold my-1 mr-5"> Head Office Archive Documents </h5>
         <ul class="breadcrumb breadcrumb-transparent breadcrumb-dot font-weight-bold p-0 my-2 font-size-sm">
           <li class="breadcrumb-item text-muted">
-            <a href="javascript:;" class='text-muted' onclick="javascript:MainApp.setPage(this);" attr-href="{{url('/')}}/headOffice/archive/documents"> Summary </a>
+            <a href="javascript:;" class='text-muted' onclick="javascript:MainApp.setPage(this);" attr-href="{{url('/')}}/headOffice/archive/documents"> Summarysss </a>
           </li>
           <li class="breadcrumb-item text-primary">
             <a href="javascript:;" class="text-primary" onclick="javascript:MainApp.setPage(this);" attr-href="{{url('/')}}/headOffice/archive/transaction/store"> Entry </a>
@@ -398,7 +398,7 @@
         memo_date: $(`#text_memo_date_${ObjectSuffix}`).val(),
         subject: $(`#text_subject_${ObjectSuffix}`).val(),
         date_effectivity: $(`#text_date_effectivity_${ObjectSuffix}`).val(),
-        date_expiration: (($('#text_checkbox_date_expiration_{{$ObjectSuffix}}').is(":checked"))? null:`"${$(`#text_date_expiration_${ObjectSuffix}`).val()}"`),
+        date_expiration: $(`#text_checkbox_date_expiration_${ObjectSuffix}`).is(":checked")? null : $(`#text_date_expiration_${ObjectSuffix}`).val(),
         remarks: $(`#text_remarks_${ObjectSuffix}`).val(),
         submitted_by: $(`#text_submitted_by_${ObjectSuffix}`).val()
       };
@@ -672,7 +672,7 @@
                 memo_date: "${moment(data.memo_date).format('Y-MM-DD')}"
                 subject: "${data.subject}"
                 date_effectivity: "${moment(data.date_effectivity).format('Y-MM-DD')}"
-                date_expiration: ${(data.date_expiration)? `"${moment(data.date_expiration).format('Y-MM-DD')}"` : null}
+                date_expiration: ${data.date_expiration ? `"${moment(data.date_expiration).format('Y-MM-DD')}"` : `null`}
                 category_id: "${data.category}"
                 branch_code: "${data.branch}"
                 remarks: "${data.remarks}"
