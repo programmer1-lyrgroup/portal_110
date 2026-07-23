@@ -1,0 +1,102 @@
+[1mdiff --git a/.env b/.env[m
+[1mindex 53711abf..5c121e68 100755[m
+[1m--- a/.env[m
+[1m+++ b/.env[m
+[36m@@ -2,7 +2,7 @@[m [mAPP_NAME=lyr/web-portal[m
+ APP_ENV=local[m
+ APP_KEY=base64:bAE315Ni85cYo0blt9RW0zk7m4LROxKkWCxQ03bLwWU=[m
+ APP_DEBUG=true[m
+[31m-DEBUGBAR_ENABLED=false[m
+[32m+[m[32mDEBUGBAR_ENABLED=true[m
+ APP_URL=http://localhost[m
+ [m
+ LOG_CHANNEL=stack[m
+[1mdiff --git a/app/Models/z010_DocumentArchive/Batch.php b/app/Models/z010_DocumentArchive/Batch.php[m
+[1mindex bfc7796b..fde69cbf 100644[m
+[1m--- a/app/Models/z010_DocumentArchive/Batch.php[m
+[1m+++ b/app/Models/z010_DocumentArchive/Batch.php[m
+[36m@@ -148,6 +148,9 @@[m [mclass Batch extends Model[m
+           ->join('batch_location', 'batches.id', '=', 'batch_location.batch_id')[m
+           ->join('locations', 'batch_location.location_id', '=', 'locations.id')[m
+           ->join('z005_business_units.branches', 'batches.branch_id', '=', 'branches.id')[m
+[32m+[m[32m          ->whereYear('document_date', 2022)[m
+[32m+[m[32m          ->orWhereYear('document_date', 2023)[m
+[32m+[m[32m          //   ->whereIn('bu_code_alpha', ['RF','IB'])[m
+           ->groupBy('month_year','branch_id')[m
+           ->orderBy('id', 'desc')[m
+           ->get();[m
+[1mdiff --git a/resources/views/in_house/DocumentArchive/HeadOffice/Transaction/Form/CreateRUD_document_entry.blade.php b/resources/views/in_house/DocumentArchive/HeadOffice/Transaction/Form/CreateRUD_document_entry.blade.php[m
+[1mindex c7516ed6..ddc3c0f6 100755[m
+[1m--- a/resources/views/in_house/DocumentArchive/HeadOffice/Transaction/Form/CreateRUD_document_entry.blade.php[m
+[1m+++ b/resources/views/in_house/DocumentArchive/HeadOffice/Transaction/Form/CreateRUD_document_entry.blade.php[m
+[36m@@ -416,7 +416,7 @@[m
+         await page_code.initiate_page();[m
+ [m
+         if (!(!document_id || !document_id.trim())) page_code.get_data_document_details(document_id);[m
+[31m-        [m
+[32m+[m
+         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ [m
+         $(`#save_form_validate_${ObjectSuffix}`).click(function(e){[m
+           document_entry_form.validate().then(async function (response) {[m
+[36m@@ -427,6 +427,8 @@[m
+               else $(`#save_form_${ObjectSuffix}`).prop('disabled', false).show();[m
+ [m
+               let data_form = await get_data_form();[m
+[32m+[m[32m              console.log('validated data');[m
+[32m+[m[32m              console.log(data_form);[m
+               $(`#div_modal_preview_form_${ObjectSuffix}`).modal('toggle');[m
+               $(`#preview_control_number_${ObjectSuffix}`).html(data_form.control_number);[m
+               $(`#preview_subject_${ObjectSuffix}`).html(data_form.subject);[m
+[36m@@ -520,6 +522,7 @@[m
+         });[m
+ [m
+         await get_data_api_document_categories().then( response => {[m
+[32m+[m[32m          console.log(response);[m
+           if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });[m
+           else {[m
+             let current_text = "";[m
+[36m@@ -654,6 +657,10 @@[m
+       // -- FOR SAVING DATA ------------------------------------------------------------------[m
+       // -------------------------------------------------------------------------------------[m
+       save_CreateRU_data : async function(data){[m
+[32m+[m[32m        const memoDateFormatted = moment(data.memo_date).format('Y-MM-DD');[m
+[32m+[m[32m        const dateEffectivityFormatted = moment(data.date_effectivity).format('Y-MM-DD');[m
+[32m+[m[32m        const dateExpirationFormatted = data.date_expiration ? moment(data.date_expiration).format('Y-MM-DD') : null;[m
+[32m+[m
+         await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {[m
+           method: "post",[m
+           headers: {[m
+[36m@@ -663,20 +670,20 @@[m
+           data: JSON.stringify({[m
+             query: `mutation {[m
+               HO_Archive_Document_Create ([m
+[31m-                control_no: "${data.control_number}"[m
+[31m-                file_visibility: "${data.file_visibility}"[m
+[31m-                ref_doc: "${data.reference_source}" [m
+[31m-                ref_no: "${data.reference_number}"[m
+[31m-                allow_dup_Refno: "N",[m
+[32m+[m[32m                control_no: ${JSON.stringify(data.control_number)}[m
+[32m+[m[32m                file_visibility: ${JSON.stringify(data.file_visibility)}[m
+[32m+[m[32m                ref_doc: ${JSON.stringify(data.reference_source)}[m
+[32m+[m[32m                ref_no: ${JSON.stringify(data.reference_number)}[m
+[32m+[m[32m                allow_dup_Refno: "N"[m
+                 location_id: ${parseInt(data.location_id)}[m
+[31m-                memo_date: "${moment(data.memo_date).format('Y-MM-DD')}"[m
+[31m-                subject: "${data.subject}"[m
+[31m-                date_effectivity: "${moment(data.date_effectivity).format('Y-MM-DD')}"[m
+[31m-                date_expiration: ${data.date_expiration ? `"${moment(data.date_expiration).format('Y-MM-DD')}"` : `null`}[m
+[31m-                category_id: "${data.category}"[m
+[31m-                branch_code: "${data.branch}"[m
+[31m-                remarks: "${data.remarks}"[m
+[31m-                submitted_by: "${data.submitted_by}"[m
+[32m+[m[32m                memo_date: ${JSON.stringify(memoDateFormatted)}[m
+[32m+[m[32m                subject: ${JSON.stringify(data.subject)}[m
+[32m+[m[32m                date_effectivity: ${JSON.stringify(dateEffectivityFormatted)}[m
+[32m+[m[32m                date_expiration: ${dateExpirationFormatted ? JSON.stringify(dateExpirationFormatted) : `null`}[m
+[32m+[m[32m                category_id: ${JSON.stringify(data.category)}[m
+[32m+[m[32m                branch_code: ${JSON.stringify(data.branch)}[m
+[32m+[m[32m                remarks: ${JSON.stringify(data.remarks)}[m
+[32m+[m[32m                submitted_by: ${JSON.stringify(data.submitted_by)}[m
+               ) {[m
+                 Level Message ID Status[m
+               }[m

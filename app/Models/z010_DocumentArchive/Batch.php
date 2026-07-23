@@ -148,6 +148,9 @@ class Batch extends Model
           ->join('batch_location', 'batches.id', '=', 'batch_location.batch_id')
           ->join('locations', 'batch_location.location_id', '=', 'locations.id')
           ->join('z005_business_units.branches', 'batches.branch_id', '=', 'branches.id')
+          ->whereYear('document_date', 2022)
+          ->orWhereYear('document_date', 2023)
+          //   ->whereIn('bu_code_alpha', ['RF','IB'])
           ->groupBy('month_year','branch_id')
           ->orderBy('id', 'desc')
           ->get();

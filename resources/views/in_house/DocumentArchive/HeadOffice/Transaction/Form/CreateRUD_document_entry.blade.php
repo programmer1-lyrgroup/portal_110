@@ -416,7 +416,7 @@
         await page_code.initiate_page();
 
         if (!(!document_id || !document_id.trim())) page_code.get_data_document_details(document_id);
-        
+
         // +++++ ON CLICK funtion ++++++++++++++++++++++++++++++ 
         $(`#save_form_validate_${ObjectSuffix}`).click(function(e){
           document_entry_form.validate().then(async function (response) {
@@ -427,6 +427,8 @@
               else $(`#save_form_${ObjectSuffix}`).prop('disabled', false).show();
 
               let data_form = await get_data_form();
+              console.log('validated data');
+              console.log(data_form);
               $(`#div_modal_preview_form_${ObjectSuffix}`).modal('toggle');
               $(`#preview_control_number_${ObjectSuffix}`).html(data_form.control_number);
               $(`#preview_subject_${ObjectSuffix}`).html(data_form.subject);
@@ -520,6 +522,7 @@
         });
 
         await get_data_api_document_categories().then( response => {
+          console.log(response);
           if (response.data.errors) Swal.fire({ title: "ERROR", text: response.data.errors[0].message, icon: 'error' });
           else {
             let current_text = "";
@@ -654,6 +657,10 @@
       // -- FOR SAVING DATA ------------------------------------------------------------------
       // -------------------------------------------------------------------------------------
       save_CreateRU_data : async function(data){
+        const memoDateFormatted = moment(data.memo_date).format('Y-MM-DD');
+        const dateEffectivityFormatted = moment(data.date_effectivity).format('Y-MM-DD');
+        const dateExpirationFormatted = data.date_expiration ? moment(data.date_expiration).format('Y-MM-DD') : null;
+
         await axios("{{url('/')}}/portal-gql-api/public/LYRApiGQL@2022", {
           method: "post",
           headers: {
@@ -663,20 +670,20 @@
           data: JSON.stringify({
             query: `mutation {
               HO_Archive_Document_Create (
-                control_no: "${data.control_number}"
-                file_visibility: "${data.file_visibility}"
-                ref_doc: "${data.reference_source}" 
-                ref_no: "${data.reference_number}"
-                allow_dup_Refno: "N",
+                control_no: ${JSON.stringify(data.control_number)}
+                file_visibility: ${JSON.stringify(data.file_visibility)}
+                ref_doc: ${JSON.stringify(data.reference_source)}
+                ref_no: ${JSON.stringify(data.reference_number)}
+                allow_dup_Refno: "N"
                 location_id: ${parseInt(data.location_id)}
-                memo_date: "${moment(data.memo_date).format('Y-MM-DD')}"
-                subject: "${data.subject}"
-                date_effectivity: "${moment(data.date_effectivity).format('Y-MM-DD')}"
-                date_expiration: ${data.date_expiration ? `"${moment(data.date_expiration).format('Y-MM-DD')}"` : `null`}
-                category_id: "${data.category}"
-                branch_code: "${data.branch}"
-                remarks: "${data.remarks}"
-                submitted_by: "${data.submitted_by}"
+                memo_date: ${JSON.stringify(memoDateFormatted)}
+                subject: ${JSON.stringify(data.subject)}
+                date_effectivity: ${JSON.stringify(dateEffectivityFormatted)}
+                date_expiration: ${dateExpirationFormatted ? JSON.stringify(dateExpirationFormatted) : `null`}
+                category_id: ${JSON.stringify(data.category)}
+                branch_code: ${JSON.stringify(data.branch)}
+                remarks: ${JSON.stringify(data.remarks)}
+                submitted_by: ${JSON.stringify(data.submitted_by)}
               ) {
                 Level Message ID Status
               }
